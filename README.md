@@ -159,7 +159,7 @@ Wire up your driver controller in `RobotContainer`. The example below uses an Xb
 the gyro drifts:
 
 ```java
-import frc.robot.subsystems.swervedrive.SwerveDriveSubsystem;
+import first.robot.subsystems.swervedrive.SwerveDriveSubsystem;
 import org.wpilib.command2.button.CommandXboxController;
 import yams.commands2.swerve.SwerveInputStream;
 

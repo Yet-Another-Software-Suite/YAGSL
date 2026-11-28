@@ -37,7 +37,7 @@ built from YAGSL's JSON configuration, with three ways to drive in teleop and th
 
 Commands v3 robots pick what to run with **opmodes**, chosen on the Driver Station like an autonomous routine.
 `Robot` extends `OpModeRobot`, which finds every `@Teleop` and `@Autonomous` class under
-`frc.robot.opmodes` and constructs the selected one; its bindings only exist while it's selected.
+`first.robot.opmodes` and constructs the selected one; its bindings only exist while it's selected.
 
 ### Teleop
 
@@ -161,7 +161,7 @@ rotation gains into the `PIDController`s in `SwerveDriveMechanism`.
 ```text
 build.gradle                                     # YAGSL_TESTING block compiles YAGSL from ../../yagsl/java
 vendordeps/                                      # CommandsV3, Phoenix6, REVLib, ReduxLib, StudicaLib, ThriftyLib
-src/main/java/frc/robot/
+src/main/java/first/robot/
 ├── Robot.java                                   # OpModeRobot: the swerve mechanism, battery sim
 ├── mechanisms/
 │   └── SwerveDriveMechanism.java                 # YAGSL config → YAMS SwerveDrive; drive styles, driveToPose
@@ -169,7 +169,7 @@ src/main/java/frc/robot/
     ├── teleop/                                   # Heading Control, Angular Velocity Control, Demo Mode
     └── auto/                                     # Leave Starting Area, Out And Back, Drive To Pose Square
 src/main/deploy/swerve/base/                      # YAGSL swerve config: replace with your own
-src/test/java/frc/robot/RobotTest.java            # simulation smoke test: builds every opmode and runs the robot
+src/test/java/first/robot/RobotTest.java          # simulation smoke test: builds every opmode and runs the robot
 ```
 
 ---
