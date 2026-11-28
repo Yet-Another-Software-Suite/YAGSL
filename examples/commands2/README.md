@@ -162,7 +162,7 @@ uncomment the fields in `RobotContainer`.
 ```text
 build.gradle                                     # YAGSL_TESTING block compiles YAGSL from ../../yagsl/java
 vendordeps/                                      # CommandsV2, Phoenix6, REVLib, ReduxLib, StudicaLib, ThriftyLib, PathPlanner
-src/main/java/frc/robot/
+src/main/java/first/robot/
 ├── Robot.java
 ├── RobotContainer.java                          # driver controls, autonomous chooser, battery sim
 └── subsystems/swervedrive/
@@ -172,7 +172,7 @@ src/main/java/com/pathplanner/lib/config/
 src/main/deploy/
 ├── swerve/base/                                  # YAGSL swerve config: replace with your own
 └── pathplanner/                                  # paths, autos, navgrid, and PathPlanner settings
-src/test/java/frc/robot/RobotContainerTest.java   # simulation smoke test: builds and runs the robot
+src/test/java/first/robot/RobotContainerTest.java # simulation smoke test: builds and runs the robot
 disabled-vision/                                  # Limelight/PhotonVision subsystems, waiting on 2027 releases
 ```
 
