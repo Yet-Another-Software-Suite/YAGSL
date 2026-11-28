@@ -108,6 +108,7 @@ Flag numbered headings (`## 1. ...`) for ordered steps as **Minor**. Flag a shor
 These apply to every page:
 
 * No em dashes. Use a comma, colon, parentheses or a new sentence.
+* Example robot code uses the `first.robot` package with `first/Main.java`, never `frc.robot`.
 * Say SystemCore, never RIO or roboRIO.
 * Configuration lives in JSON files under `deploy/swerve`; name the file every time a page changes a value, and link its Reference page.
 * Point readers to the config generator (config.yagsl.com) for new configurations instead of hand-writing JSON.
