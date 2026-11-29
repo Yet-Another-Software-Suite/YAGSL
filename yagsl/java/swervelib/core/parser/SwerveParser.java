@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.function.Supplier;
 import swervelib.core.parser.json.DeviceJson.VENDOR;
 import swervelib.core.parser.json.ModuleJson;
@@ -461,9 +462,16 @@ public class SwerveParser {
     Pair<Supplier<Rotation3d>, Object> gyro = swerveDriveJson.gyro.getGyro();
     config
         .withRotation(gyro.getFirst())
-        .withGyroHeadingAxis(GyroAxis.valueOf(swerveDriveJson.gyroAxis.toUpperCase()))
+        .withGyroHeadingAxis(parseGyroAxis(swerveDriveJson.gyroAxis))
         .withGyroInverted(swerveDriveJson.gyroInvert);
     return gyro.getSecond();
+  }
+
+  static GyroAxis parseGyroAxis(String rawAxis) {
+    if (rawAxis == null || rawAxis.isBlank()) {
+      return GyroAxis.Z;
+    }
+    return GyroAxis.valueOf(rawAxis.trim().toUpperCase(Locale.ROOT));
   }
 
   record ModuleGearings(
