@@ -469,7 +469,7 @@ public class SwerveParser {
 
   static GyroAxis parseGyroAxis(String rawAxis) {
     if (rawAxis == null || rawAxis.isBlank()) {
-      return GyroAxis.Z;
+      return GyroAxis.YAW;
     }
     return GyroAxis.valueOf(rawAxis.trim().toUpperCase(Locale.ROOT));
   }
