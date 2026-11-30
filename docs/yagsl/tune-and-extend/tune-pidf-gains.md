@@ -161,7 +161,7 @@ Then tune the azimuth, then the drive. [Practice in simulation](../get-started/p
 
 <figure><img src="../.gitbook/assets/yagsl-live-tuning-save.png" alt="The tuning values map to the JSON: azimuth/feedback/p to angle.p, azimuth/feedback/d to angle.d, drive/feedforward/v to drive.v and drive/feedback/p to drive.p. In simulation they go into pidfproperties_sim.json, on the real robot into pidfproperties.json."><figcaption><p>Where the live values belong.</p></figcaption></figure>
 
-[YAMS' live tuning page](https://yams.yassrobotics.com/documentation/understanding/live-tuning#swerve-drive) walks through each swerve tuning mode step by step.
+[Tune a swerve drive](https://yams.yassrobotics.com/documentation/how-to-tuning/live-tuning/swerve-drive) in the YAMS docs walks through each swerve tuning mode step by step.
 
 | Key (under `Tuning/swerve/`)                | What it does                                                                                                                     | Unit you type           |
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
