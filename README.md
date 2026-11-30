@@ -1,4 +1,5 @@
 # Yet Another Generic Swerve Library (YAGSL)
+[![CI](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/ci.yml/badge.svg)](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/ci.yml) [![Release](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/release.yml/badge.svg)](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/release.yml) [![Examples](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/build-examples.yml/badge.svg)](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/build-examples.yml)
 
 YAGSL is a plug-and-play swerve drive library for FRC robots. It reads a JSON description of your
 swerve drive and builds a [YAMS](https://github.com/Yet-Another-Software-Suite/YAMS) `SwerveDrive`
