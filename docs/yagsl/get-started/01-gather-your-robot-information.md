@@ -23,8 +23,13 @@ Every device's CAN bus is entered the same way, whichever vendor made it: leave 
 Measure in CAD if you can, for precision; otherwise, use this technique from Team 5010:
 
 1. Lay the robot on its side and rotate the wheels perpendicular to the direction you're measuring.
-2. Measure to the _outside_ of each wheel and subtract one wheel width to get the center-to-center measurement.
-3. Repeat in the other direction.
+2. Measure from the _outside_ of the front wheel to the _outside_ of the back wheel, and subtract one wheel width. That is the distance between the two modules' centers.
+3. Divide it by two. That is each module's X distance from the robot's center.
+4. Repeat from the left wheel to the right wheel for the Y distance.
+
+For example, 25.5 in from outside to outside with 1.5 in wide wheels is 24 in between the module centers, so each module is 12 in from the center, as in the picture above.
+
+Halving only works when the modules sit evenly around the robot's center, as they do on most robots. If yours don't, measure from the robot's center to each module's center instead.
 
 Record all four module locations (front-left, front-right, back-left, back-right) relative to the robot's center, in inches:
 
