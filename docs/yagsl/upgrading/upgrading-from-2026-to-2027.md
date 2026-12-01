@@ -96,7 +96,7 @@ YAGSL 2027 runs on the SystemCore, which has five CAN buses, `can_s0` to `can_s4
 <li>The SystemCore's own IMU: <code>systemcore_internal</code>. New.</li>
 <li>A gyro you read yourself: <code>custom</code>, given to <code>SwerveDriveConfig.withGyro(...)</code>. New.</li>
 </ul></td><td><ul>
-<li>Pigeon (gen 1): <code>pigeon</code></li>
+<li>Pigeon (gen 1): <code>pigeon</code>, and <code>pigeon_via_talonsrx</code> for one on a Talon SRX</li>
 <li>NavX and NavX2 on any port: <code>navx</code>, <code>navx_spi</code>, <code>navx_i2c</code>, <code>navx_usb</code>, <code>navx_mxp_serial</code></li>
 <li>ADIS16448, ADIS16470 and ADXRS450: <code>adis16448</code>, <code>adis16470</code>, <code>adxrs450</code></li>
 <li>Analog gyros: <code>analog</code></li>
@@ -132,8 +132,8 @@ YAGSL 2027 runs on the SystemCore, which has five CAN buses, `can_s0` to `can_s4
 </ul></li>
 </ul></td><td><ul>
 <li>No encoder: <code>none</code>. Every module needs one.</li>
-<li>An SRX Mag Encoder through a Talon SRX</li>
-<li>An analog encoder on a TalonFXS</li>
+<li>An SRX Mag Encoder through a Talon SRX: <code>srxmag_standalone</code>, <code>talonsrx_pwm</code>, <code>talonsrx_analog</code></li>
+<li>An analog encoder on a TalonFXS: <code>talonfxs_analog</code></li>
 <li>An AndyMark hex bore encoder on CAN, <code>andymarkhexbore_can</code>, not yet. Its DIO, analog and attached types work.</li>
 </ul></td></tr>
 </tbody></table>
