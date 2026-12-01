@@ -68,8 +68,8 @@ public class SwerveDriveMechanism implements Mechanism
     // Every drive and azimuth motor's config starts from a copy of this one, then YAGSL applies the JSON on top.
     var motorConfig = new SmartMotorControllerConfig(this).withSimulationPeriod(SIMULATION_PERIOD);
     drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg,
-                                           motorConfig, motorConfig);
-    // Use SwerveParser.createSwerveDriveDevices(directory, cfg, motorConfig, motorConfig) instead to also get the raw vendor devices (motor controllers,
+                                           motorConfig);
+    // Use SwerveParser.createSwerveDriveDevices(directory, cfg, motorConfig) instead to also get the raw vendor devices (motor controllers,
     // encoders, and the gyro) YAGSL created.
   }
 

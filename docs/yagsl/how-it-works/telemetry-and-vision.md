@@ -99,12 +99,12 @@ public void simulationPeriodic()
 }
 ```
 
-Each `simIterate()` simulates 20 ms by default, so the motors' physics only move once per robot loop. On the real robot the motor controllers close their loops every millisecond, so a high gain that works on the robot can ring or buzz in a 20 ms simulation. To simulate in 1 ms steps, give the parser a base motor config with `withSimulationPeriod(...)`, and call `simIterate()` that often from a `Notifier`. The Commands v3 example does this:
+Each `simIterate()` simulates 20 ms by default, so the motors' physics only move once per robot loop. On the real robot the motor controllers close their loops every millisecond, so a high gain that works on the robot can ring or buzz in a 20 ms simulation. To simulate in 1 ms steps, give the parser a base motor config with `withSimulationPeriod(...)`, which every drive and azimuth motor starts from, and call `simIterate()` that often from a `Notifier`. The Commands v3 example does this:
 
 ```java
 var motorConfig = new SmartMotorControllerConfig(this).withSimulationPeriod(Milliseconds.of(1));
 drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg,
-                                       motorConfig, motorConfig);
+                                       motorConfig);
 ```
 
 The `Notifier` runs on its own thread, so hold one lock in it and in the robot loop. See the Commands v3 tab of [Write the swerve code](../get-started/write-the-swerve-code.md).
