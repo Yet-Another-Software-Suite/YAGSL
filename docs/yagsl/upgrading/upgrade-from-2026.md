@@ -95,7 +95,7 @@ These have no WPILib `2027_alpha7` release yet, so some features go with them:
 | WPILib packages  | `edu.wpi.first.*`         | `org.wpilib.*`                               |
 | Deploy directory | `/home/lvuser/deploy`     | `/home/systemcore/deploy`                    |
 
-The easiest way to get a 2027 `build.gradle`, `settings.gradle` and `.wpilib/wpilib_preferences.json` is to create a new project with WPILib `2027_alpha7`, or start from `example-commands2.zip` or `example-commands3.zip` on the [releases page](https://github.com/Yet-Another-Software-Suite/YAGSL/releases). The 2027 `build.gradle` no longer needs `org.dyn4j:dyn4j`.
+The easiest way to get a 2027 `build.gradle`, `settings.gradle` and `.wpilib/wpilib_preferences.json` is to create a new project with WPILib `2027_alpha7`, or start from [`example-commands2.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands2.zip) or [`example-commands3.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands3.zip) from the latest release. The 2027 `build.gradle` no longer needs `org.dyn4j:dyn4j`.
 
 ### Vendordeps
 
