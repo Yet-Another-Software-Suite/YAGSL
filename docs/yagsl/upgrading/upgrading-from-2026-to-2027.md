@@ -87,56 +87,72 @@ Your old PID gains don't carry over, because they were in each vendor's own unit
 
 YAGSL 2027 runs on the SystemCore, which has five CAN buses, `can_s0` to `can_s4`. Only brushless motors are supported. Each device below shows its 2027 `type`, and the 2026 types it replaces.
 
-<table><thead><tr><th width="160">Device</th><th>Supported in 2027</th><th>Not supported</th></tr></thead><tbody>
-<tr><td>Gyros</td><td><ul>
-<li>Pigeon 2.0: <code>pigeon2_can</code> (was <code>pigeon2</code>)</li>
-<li>Redux Canandgyro: <code>canandgyro_can</code> (was <code>canandgyro</code>)</li>
-<li>NavX3 on CAN: <code>navx3_can</code> (was <code>navx3</code>). Its <code>canbus</code> is now used.</li>
-<li>NavX3 on a SystemCore USB port: <code>navx3_usb</code>, with the port (0 to 3) in <code>channel</code>. New.</li>
-<li>The SystemCore's own IMU: <code>systemcore_internal</code>. New.</li>
-<li>A gyro you read yourself: <code>custom</code>, given to <code>SwerveDriveConfig.withGyro(...)</code>. New.</li>
-</ul></td><td><ul>
-<li>Pigeon (gen 1): <code>pigeon</code>, and <code>pigeon_via_talonsrx</code> for one on a Talon SRX</li>
-<li>NavX and NavX2 on any port: <code>navx</code>, <code>navx_spi</code>, <code>navx_i2c</code>, <code>navx_usb</code>, <code>navx_mxp_serial</code></li>
-<li>ADIS16448, ADIS16470 and ADXRS450: <code>adis16448</code>, <code>adis16470</code>, <code>adxrs450</code></li>
-<li>Analog gyros: <code>analog</code></li>
-</ul></td></tr>
-<tr><td>Motor controllers</td><td><ul>
-<li>TalonFX with a Kraken X60: <code>talonfx_krakenx60</code> (was <code>talonfx</code>, <code>krakenx60</code>, <code>krakenx60foc</code>)</li>
-<li>TalonFX with a Kraken X44: <code>talonfx_krakenx44</code> (was <code>krakenx44</code>)</li>
-<li>TalonFX with a Falcon 500: <code>talonfx_falcon</code> (was <code>falcon</code>, <code>falcon500</code>, <code>falcon500foc</code>)</li>
-<li>SPARK MAX: <code>sparkmax_neo</code> (was <code>neo</code>, <code>sparkmax</code>, <code>sparkmax_neo</code>), <code>sparkmax_neo550</code> (was <code>neo550</code>), <code>sparkmax_vortex</code>, <code>sparkmax_minion</code>, <code>sparkmax_pulsar</code></li>
-<li>SPARK Flex: <code>sparkflex_vortex</code> (was <code>sparkflex</code>, <code>sparkflex_vortex</code>), <code>sparkflex_neo</code>, <code>sparkflex_neo550</code>, <code>sparkflex_minion</code>, <code>sparkflex_pulsar</code></li>
-<li>TalonFXS: <code>talonfxs_neo</code>, <code>talonfxs_neo550</code>, <code>talonfxs_vortex</code>, <code>talonfxs_minion</code>, <code>talonfxs_pulsar</code></li>
-<li>Thrifty Nova: <code>nova_neo</code>, <code>nova_neo550</code>, <code>nova_vortex</code>, <code>nova_minion</code>, <code>nova_pulsar</code></li>
-</ul></td><td><ul>
-<li>Talon SRX: <code>talonsrx</code></li>
-<li>SPARK MAX with a brushed motor: <code>sparkmax_brushed</code></li>
-</ul></td></tr>
-<tr><td>Absolute encoders</td><td><ul>
-<li>CANcoder: <code>cancoder_can</code> (was <code>cancoder</code>)</li>
-<li>Canandmag on CAN: <code>canandmag_can</code> (was <code>canandmag_can</code>, <code>canandcoder_can</code>)</li>
-<li>Spline encoder on CAN: <code>splineencoder_can</code>. New.</li>
-<li>In the angle motor's data port (SPARK MAX, SPARK Flex or Nova):
-<ul>
-<li>REV Through Bore: <code>revthroughbore_attached</code> (was <code>integrated</code>, <code>attached</code>, <code>sparkflex_integrated</code>, <code>sparkflex_attached</code>, <code>thrifty_nova_rev</code>)</li>
-<li>Canandmag: <code>canandmag_attached</code> (was <code>canandmag</code>, <code>canandcoder</code>, <code>sparkflex_canandmag</code>, <code>sparkflex_canandcoder</code>, <code>thrifty_nova_redux</code>)</li>
-<li>Analog: <code>analog_attached</code> and <code>analog5v_attached</code> (was <code>sparkmax_analog</code>, <code>sparkmax_analog5v</code>)</li>
-<li>SRX Mag Encoder: <code>srxmag_attached</code> (was <code>thrifty_nova_srx_mag</code>)</li>
-<li>New: <code>thrifty_attached</code>, <code>dutycycle_attached</code></li>
-</ul></li>
-<li>In a SystemCore SmartIO port, with the port in <code>channel</code> (it was <code>id</code>):
-<ul>
-<li>Duty cycle: <code>revthroughbore_dio</code> (was <code>throughbore</code>, <code>rev_hex</code>, <code>dutycycle</code>, <code>ctre_mag</code>), <code>andymarkhexbore_dio</code> (was <code>am_mag</code>), and new: <code>canandmag_dio</code></li>
-<li>Analog: <code>thrifty_analog</code>, <code>srxmag_analog</code> or <code>andymarkhexbore_analog</code> (was <code>thrifty</code>, <code>ma3</code>, <code>analog</code>)</li>
-</ul></li>
-</ul></td><td><ul>
-<li>No encoder: <code>none</code>. Every module needs one.</li>
-<li>An SRX Mag Encoder through a Talon SRX: <code>srxmag_standalone</code>, <code>talonsrx_pwm</code>, <code>talonsrx_analog</code></li>
-<li>An analog encoder on a TalonFXS: <code>talonfxs_analog</code></li>
-<li>An AndyMark hex bore encoder on CAN, <code>andymarkhexbore_can</code>, not yet. Its DIO, analog and attached types work.</li>
-</ul></td></tr>
-</tbody></table>
+{% tabs %}
+{% tab title="Gyros" %}
+**Supported in 2027**
+
+* Pigeon 2.0: `pigeon2_can` (was `pigeon2`)
+* Redux Canandgyro: `canandgyro_can` (was `canandgyro`)
+* NavX3 on CAN: `navx3_can` (was `navx3`). Its `canbus` is now used.
+* NavX3 on a SystemCore USB port: `navx3_usb`, with the port (0 to 3) in `channel`. New.
+* The SystemCore's own IMU: `systemcore_internal`. New.
+* A gyro you read yourself: `custom`, given to `SwerveDriveConfig.withGyro(...)`. New.
+
+**Not supported**
+
+* Pigeon (gen 1): `pigeon`, and `pigeon_via_talonsrx` for one on a Talon SRX
+* NavX and NavX2 on any port: `navx`, `navx_spi`, `navx_i2c`, `navx_usb`, `navx_mxp_serial`
+* ADIS16448, ADIS16470 and ADXRS450: `adis16448`, `adis16470`, `adxrs450`
+* Analog gyros: `analog`
+{% endtab %}
+
+{% tab title="Motor controllers" %}
+**Supported in 2027**
+
+* TalonFX with a Kraken X60: `talonfx_krakenx60` (was `talonfx`, `krakenx60`, `krakenx60foc`)
+* TalonFX with a Kraken X44: `talonfx_krakenx44` (was `krakenx44`)
+* TalonFX with a Falcon 500: `talonfx_falcon` (was `falcon`, `falcon500`, `falcon500foc`)
+* SPARK MAX:
+  * `sparkmax_neo` (was `neo`, `sparkmax`)
+  * `sparkmax_neo550` (was `neo550`)
+  * `sparkmax_vortex`, `sparkmax_minion`, `sparkmax_pulsar`: unchanged
+* SPARK Flex:
+  * `sparkflex_vortex` (was `sparkflex`)
+  * `sparkflex_neo`, `sparkflex_neo550`, `sparkflex_minion`, `sparkflex_pulsar`: unchanged
+* TalonFXS: `talonfxs_neo`, `talonfxs_neo550`, `talonfxs_vortex`, `talonfxs_minion`, `talonfxs_pulsar`, all unchanged
+* Thrifty Nova: `nova_neo`, `nova_neo550`, `nova_vortex`, `nova_minion`, `nova_pulsar`, all unchanged
+
+**Not supported**
+
+* Talon SRX: `talonsrx`
+* SPARK MAX with a brushed motor: `sparkmax_brushed`
+{% endtab %}
+
+{% tab title="Absolute encoders" %}
+**Supported in 2027**
+
+* CANcoder: `cancoder_can` (was `cancoder`)
+* Canandmag on CAN: `canandmag_can` (was `canandcoder_can`, or unchanged)
+* Spline encoder on CAN: `splineencoder_can`. New.
+* In the angle motor's data port (SPARK MAX, SPARK Flex or Nova):
+  * REV Through Bore: `revthroughbore_attached` (was `integrated`, `attached`, `sparkflex_integrated`, `sparkflex_attached`, `thrifty_nova_rev`)
+  * Canandmag: `canandmag_attached` (was `canandmag`, `canandcoder`, `sparkflex_canandmag`, `sparkflex_canandcoder`, `thrifty_nova_redux`)
+  * Analog: `analog_attached` and `analog5v_attached` (was `sparkmax_analog`, `sparkmax_analog5v`)
+  * SRX Mag Encoder: `srxmag_attached` (was `thrifty_nova_srx_mag`)
+  * New: `thrifty_attached`, `dutycycle_attached`
+* In a SystemCore SmartIO port, with the port in `channel` (it was `id`):
+  * Duty cycle: `revthroughbore_dio` (was `throughbore`, `rev_hex`, `dutycycle`, `ctre_mag`), `andymarkhexbore_dio` (was `am_mag`), and new: `canandmag_dio`
+  * Analog: `thrifty_analog`, `srxmag_analog` or `andymarkhexbore_analog` (was `thrifty`, `ma3`, `analog`)
+
+**Not supported**
+
+* No encoder: `none`. Every module needs one.
+* An SRX Mag Encoder through a Talon SRX: `srxmag_standalone`, `talonsrx_pwm`, `talonsrx_analog`
+* An analog encoder on a TalonFXS: `talonfxs_analog`
+* An AndyMark hex bore encoder on CAN, `andymarkhexbore_can`, not yet. Its DIO, analog and attached types work.
+{% endtab %}
+
+{% endtabs %}
 
 * A TalonFX or TalonFXS can't read an attached absolute encoder.
 * To keep a gyro YAGSL doesn't support, use the `custom` type and read it in your own code. See [Use a custom gyro](../tune-and-extend/use-a-custom-gyro.md).
