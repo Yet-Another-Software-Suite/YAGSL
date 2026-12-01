@@ -6,10 +6,10 @@ icon: folder-open
 
 YAGSL's repository has two complete robot projects under [`examples/`](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples), one for each command framework. Each one runs in simulation, so you can drive a swerve robot and try live tuning without a robot.
 
-| Example | Robot | Teleop and autonomous | Framework |
-| --- | --- | --- | --- |
-| [`commands2`](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples/commands2) | A swerve robot built from YAGSL's JSON configuration: Kraken X60s on TalonFXs, CANcoders and a Pigeon 2 | Field-relative driving, drive to a pose, PathPlanner autos and on-the-fly pathfinding | Commands v2 |
-| [`commands3`](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples/commands3) | The same swerve robot, as a YAMS `SwerveDrive` mechanism | Three teleop opmodes (Heading Control, Angular Velocity Control, Demo Mode) and three autos built from drive to a pose | Commands v3 |
+| Example | Robot | Teleop and autonomous | Framework | Download |
+| --- | --- | --- | --- | --- |
+| [`commands2`](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples/commands2) | A swerve robot built from YAGSL's JSON configuration: Kraken X60s on TalonFXs, CANcoders and a Pigeon 2 | Field-relative driving, drive to a pose, PathPlanner autos and on-the-fly pathfinding | Commands v2 | [`example-commands2.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands2.zip) |
+| [`commands3`](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples/commands3) | The same swerve robot, as a YAMS `SwerveDrive` mechanism | Three teleop opmodes (Heading Control, Angular Velocity Control, Demo Mode) and three autos built from drive to a pose | Commands v3 | [`example-commands3.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands3.zip) |
 
 <figure><img src=".gitbook/assets/datalog-1-2d-field.gif" alt="AdvantageScope's 2D Field tab replaying a YAGSL swerve robot's recorded run on the 2026 field: the robot's path is traced as a thin line as the timeline is scrubbed."><figcaption><p>A YAGSL swerve robot's recorded run, replayed in AdvantageScope.</p></figcaption></figure>
 
@@ -28,11 +28,19 @@ Both use a Pigeon 2, which simulates on every computer, and both have [live tuni
 
 {% tabs %}
 {% tab title="Download a release" %}
-Every [YAGSL release](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest) attaches both examples as ready-to-open projects: `example-commands2.zip` and `example-commands3.zip`. Download one, extract it, and open the folder in WPILib VS Code. It already uses the release's YAGSL and YAMS vendordeps, and its `build.gradle` already has the `YAGSL_TESTING` block removed, so it builds as it is.
+1. Download [`example-commands2.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands2.zip) for Commands v2, or [`example-commands3.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands3.zip) for Commands v3.
+2. Extract the zip.
+3. Open the extracted folder in WPILib VS Code.
+
+It's ready to run, with the YAGSL and YAMS vendordeps already installed.
 {% endtab %}
 
 {% tab title="From the repository" %}
-Clone [YAGSL's repository](https://github.com/Yet-Another-Software-Suite/YAGSL), and clone [YAMS's repository](https://github.com/Yet-Another-Software-Suite/YAMS) next to it, in the same parent folder: the examples build YAGSL and YAMS from their source. Open `examples/commands2` or `examples/commands3` in WPILib VS Code.
+1. Clone [YAGSL's repository](https://github.com/Yet-Another-Software-Suite/YAGSL).
+2. Clone [YAMS's repository](https://github.com/Yet-Another-Software-Suite/YAMS) into the same parent folder, next to it.
+3. Open `examples/commands2` or `examples/commands3` in WPILib VS Code.
+
+The examples build YAGSL and YAMS from those two clones.
 {% endtab %}
 {% endtabs %}
 
@@ -42,7 +50,7 @@ Clone [YAGSL's repository](https://github.com/Yet-Another-Software-Suite/YAGSL),
 {% step %}
 ### Simulate it
 
-Run **WPILib: Simulate Robot Code**, or `./gradlew simulateJava` in the example's folder.
+Run **WPILib: Simulate Robot Code**.
 
 **Check it:** the simulation GUI opens, and `Mechanisms/swerve/pose` appears in NetworkTables.
 {% endstep %}
@@ -50,7 +58,11 @@ Run **WPILib: Simulate Robot Code**, or `./gradlew simulateJava` in the example'
 {% step %}
 ### Drive it
 
-Connect a gamepad on port 0 and enable teleop (on Commands v3, pick a teleop opmode first). Each example's README lists its controls. Watch the robot on AdvantageScope's 2D Field tab, from `Mechanisms/swerve/pose`, as in [Set up AdvantageScope](tune-and-extend/set-up-advantagescope.md).
+1. Connect a gamepad on port 0.
+2. Enable teleop. On Commands v3, pick a teleop opmode first.
+3. Watch the robot on AdvantageScope's 2D Field tab, from `Mechanisms/swerve/pose`, as in [Set up AdvantageScope](tune-and-extend/set-up-advantagescope.md).
+
+The example's README lists its controls.
 
 **Check it:** pushing the left stick away from you drives the robot away from your driver station.
 {% endstep %}
@@ -60,7 +72,7 @@ Connect a gamepad on port 0 and enable teleop (on Commands v3, pick a teleop opm
 
 The [config generator](https://config.yagsl.com)'s Quick Start Guide walks through this with your own configuration. In short:
 
-1. Download the example for your command framework from the [latest release](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest). It is ready to use.
+1. Download [`example-commands2.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands2.zip) for Commands v2, or [`example-commands3.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands3.zip) for Commands v3. It is ready to use.
 2. Set your team number (**WPILib: Set Team Number**).
 3. Replace `src/main/deploy/swerve` with the configuration you generated at [config.yagsl.com](https://config.yagsl.com).
 4. Keep the hardware vendordeps in `vendordeps/` for the devices in your configuration, and remove the rest.
