@@ -101,7 +101,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 public class SwerveDriveMechanism implements Mechanism
 {
 
-  /** How much time each simulationPeriodic() simulates. The robot steps the simulation this often. */
+  /** How much time each simIterate() simulates. The robot steps the simulation this often. */
   public static final Time SIMULATION_PERIOD = Milliseconds.of(1);
 
   private final SwerveDrive drive;
@@ -146,15 +146,15 @@ public class SwerveDriveMechanism implements Mechanism
     drive.updateTelemetry();
   }
 
-  /** Call every SIMULATION_PERIOD in simulation. */
-  public void simulationPeriodic()
+  /** Call every SIMULATION_PERIOD in simulation. Holds this mechanism's lock, as the robot loop does. */
+  public synchronized void simIterate()
   {
     drive.simIterate();
   }
 }
 ```
 
-Call `periodic()` from your robot class, before the scheduler runs. In simulation, a `Notifier` calls `simulationPeriodic()` every millisecond: the motor controllers close their loops every millisecond on the real robot, so this simulates them much more closely than one 20 ms step per loop. The `Notifier` runs on its own thread, so both hold the same lock:
+Call `periodic()` from your robot class, before the scheduler runs. In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond: the motor controllers close their loops every millisecond on the real robot, so this simulates them much more closely than one 20 ms step per loop. The `Notifier` runs on its own thread, so the robot loop holds the mechanism's lock, as `simIterate()` does:
 
 ```java
 package first.robot;
@@ -173,33 +173,21 @@ public class Robot extends OpModeRobot
 
   private final Scheduler scheduler = Scheduler.getDefault();
 
-  private final Notifier simulationNotifier = new Notifier(this::stepSimulation);
+  private final Notifier simulationNotifier = new Notifier(swerve::simIterate);
 
-  private final Object driveLock = new Object();
-
-  public Robot()
+  @Override
+  public void simulationInit()
   {
-    if (isSimulation())
-    {
-      simulationNotifier.startPeriodic(SwerveDriveMechanism.SIMULATION_PERIOD.in(Seconds));
-    }
+    simulationNotifier.startPeriodic(SwerveDriveMechanism.SIMULATION_PERIOD.in(Seconds));
   }
 
   @Override
   public void robotPeriodic()
   {
-    synchronized (driveLock)
+    synchronized (swerve)
     {
       swerve.periodic();
       scheduler.run();
-    }
-  }
-
-  public void stepSimulation()
-  {
-    synchronized (driveLock)
-    {
-      swerve.simulationPeriodic();
     }
   }
 }

@@ -42,7 +42,7 @@ public class SwerveDriveMechanism implements Mechanism
    */
   private static final Angle    POSE_ROTATION_TOLERANCE    = Degrees.of(5);
   /**
-   * How much time each {@link #simulationPeriodic()} simulates. The robot steps the simulation this often with a
+   * How much time each {@link #simIterate()} simulates. The robot steps the simulation this often with a
    * {@link org.wpilib.system.Notifier}: the motor controllers close their loops every millisecond on the real robot, so a
    * 1 ms simulation behaves much more like it than one 20 ms step per robot loop.
    */
@@ -217,9 +217,10 @@ public class SwerveDriveMechanism implements Mechanism
 
   /**
    * Step the swerve drive simulation by {@link #SIMULATION_PERIOD}. Call it every {@link #SIMULATION_PERIOD} in
-   * simulation.
+   * simulation. It holds this mechanism's lock, which the robot loop also holds, as the robot's simulation
+   * {@link org.wpilib.system.Notifier} calls it from its own thread.
    */
-  public void simulationPeriodic()
+  public synchronized void simIterate()
   {
     drive.simIterate();
   }

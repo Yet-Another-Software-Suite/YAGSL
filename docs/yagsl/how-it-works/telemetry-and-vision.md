@@ -89,7 +89,7 @@ See [Determine Motor/Encoder Inversion](../fix-a-problem/determine-inversion.md)
 
 ## Simulation
 
-YAMS simulates the whole swerve drive using the same vendor simulation models as the real hardware, to varying degrees of fidelity per vendor. All you need to do is call `simIterate()` from your subsystem's `simulationPeriodic()` (in Commands v3, from your robot class's `simulationPeriodic()`):
+YAMS simulates the whole swerve drive using the same vendor simulation models as the real hardware, to varying degrees of fidelity per vendor. All you need to do is call `simIterate()` from your subsystem's `simulationPeriodic()` (in Commands v3, from your robot class's `simulationPeriodic()`, or from a `Notifier` as below):
 
 ```java
 @Override
@@ -107,7 +107,7 @@ drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(),
                                        motorConfig);
 ```
 
-The `Notifier` runs on its own thread, so hold one lock in it and in the robot loop. See the Commands v3 tab of [Write the swerve code](../get-started/write-the-swerve-code.md).
+The Commands v3 example starts it in `simulationInit()` with `new Notifier(swerve::simIterate)`. The `Notifier` runs on its own thread, so the mechanism's `simIterate()` is `synchronized`, and the robot loop holds the same lock. See the Commands v3 tab of [Write the swerve code](../get-started/write-the-swerve-code.md).
 
 {% hint style="info" %}
 [Cosine compensation](module-behaviors.md#cosine-compensation) is tuned for real hardware behavior and can look wrong in simulation. This is expected, not a bug in your config.

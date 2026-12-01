@@ -34,12 +34,7 @@ public class Robot extends OpModeRobot
   /**
    * Steps the swerve drive simulation every {@link SwerveDriveMechanism#SIMULATION_PERIOD}, on its own thread.
    */
-  private final Notifier simulationNotifier = new Notifier(this::stepSimulation);
-
-  /**
-   * Held while the robot loop or a simulation step runs, so the two threads never use the drive at the same time.
-   */
-  private final Object driveLock = new Object();
+  private final Notifier simulationNotifier = new Notifier(swerve::simIterate);
 
   /**
    * This function is run when the robot is first started up and should be used for any initialization code. How the
@@ -53,8 +48,6 @@ public class Robot extends OpModeRobot
     if (isSimulation())
     {
       DriverStationBackend.silenceJoystickConnectionAlert(true);
-      simulationNotifier.setName("Swerve simulation");
-      simulationNotifier.startPeriodic(SwerveDriveMechanism.SIMULATION_PERIOD.in(Seconds));
     }
   }
 
@@ -84,7 +77,9 @@ public class Robot extends OpModeRobot
   @Override
   public void robotPeriodic()
   {
-    synchronized (driveLock)
+    // Holds the swerve drive's lock, as SwerveDriveMechanism.simIterate() does, so the simulation Notifier's thread
+    // never steps the drive while the robot loop uses it.
+    synchronized (swerve)
     {
       swerve.periodic();
       scheduler.run();
@@ -92,15 +87,13 @@ public class Robot extends OpModeRobot
   }
 
   /**
-   * Step the swerve drive simulation by {@link SwerveDriveMechanism#SIMULATION_PERIOD}. The simulation
-   * {@link Notifier} calls this every {@link SwerveDriveMechanism#SIMULATION_PERIOD}, instead of once per 20 ms
-   * robot loop.
+   * This function is called once when the robot starts in simulation. Starts the {@link Notifier} that steps the
+   * swerve drive simulation every {@link SwerveDriveMechanism#SIMULATION_PERIOD}.
    */
-  public void stepSimulation()
+  @Override
+  public void simulationInit()
   {
-    synchronized (driveLock)
-    {
-      swerve.simulationPeriodic();
-    }
+    simulationNotifier.setName("Swerve simulation");
+    simulationNotifier.startPeriodic(SwerveDriveMechanism.SIMULATION_PERIOD.in(Seconds));
   }
 }

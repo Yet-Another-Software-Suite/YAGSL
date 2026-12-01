@@ -45,7 +45,7 @@ class RobotTest
         // The robot's simulation Notifier steps every 1 ms: do the same 20 steps a 20 ms loop holds.
         for (int step = 0; step < 20; step++)
         {
-          robot.stepSimulation();
+          robot.swerve.simIterate();
         }
         SimHooks.stepTiming(0.02);
       }
