@@ -22,6 +22,13 @@ YAGSL repository
 
 All PR's should be based off of and merged into `main`.
 
+## Next release
+
+Uses YAMS `2026.11.30`. See [Install YAGSL](../get-started/02-install-yagsl.md).
+
+* **Breaking: create the drive straight from its config folder.** `SwerveParser.createSwerveDrive(directory, config)` and `createSwerveDriveDevices(directory, config)` read the folder themselves, so there is no `SwerveParser.parse(directory)` to call first. `parse` and `parseDirectory` are no longer public, and `createSwerveDrive(config)` and `createSwerveDriveDevices(config)` are gone. See [Write the swerve code](../get-started/write-the-swerve-code.md). ([#98](https://github.com/Yet-Another-Software-Suite/YAGSL/pull/98))
+* The examples' heading command is `zeroOdometryHeading()`, calling YAMS's `zeroOdometryHeading()`. YAMS deprecates `zeroGyro()`: use `zeroOdometryHeading()`, or `resetOdometry(pose)` to set the whole pose. ([#98](https://github.com/Yet-Another-Software-Suite/YAGSL/pull/98))
+
 ## 2026.11.06
 
 Uses YAMS `2026.11.06`. See [Install YAGSL](../get-started/02-install-yagsl.md).
