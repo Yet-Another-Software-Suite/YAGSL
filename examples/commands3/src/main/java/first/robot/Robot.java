@@ -5,6 +5,7 @@
 package first.robot;
 
 import static org.wpilib.units.Units.MilliOhms;
+import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
 import first.robot.mechanisms.SwerveDriveMechanism;
@@ -12,6 +13,7 @@ import org.wpilib.command3.Scheduler;
 import org.wpilib.driverstation.internal.DriverStationBackend;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.math.interpolation.InterpolatingDoubleTreeMap;
+import org.wpilib.system.Notifier;
 import yams.core.motorcontrollers.simulation.BatterySim;
 
 /**
@@ -30,6 +32,16 @@ public class Robot extends OpModeRobot
   private final Scheduler scheduler = Scheduler.getDefault();
 
   /**
+   * Steps the swerve drive simulation every {@link SwerveDriveMechanism#SIMULATION_PERIOD}, on its own thread.
+   */
+  private final Notifier simulationNotifier = new Notifier(this::stepSimulation);
+
+  /**
+   * Held while the robot loop or a simulation step runs, so the two threads never use the drive at the same time.
+   */
+  private final Object driveLock = new Object();
+
+  /**
    * This function is run when the robot is first started up and should be used for any initialization code. How the
    * robot drives is up to the selected opmode: each teleop opmode runs its own drive command, and each autonomous
    * opmode its own routine.
@@ -41,6 +53,8 @@ public class Robot extends OpModeRobot
     if (isSimulation())
     {
       DriverStationBackend.silenceJoystickConnectionAlert(true);
+      simulationNotifier.setName("Swerve simulation");
+      simulationNotifier.startPeriodic(SwerveDriveMechanism.SIMULATION_PERIOD.in(Seconds));
     }
   }
 
@@ -70,16 +84,23 @@ public class Robot extends OpModeRobot
   @Override
   public void robotPeriodic()
   {
-    swerve.periodic();
-    scheduler.run();
+    synchronized (driveLock)
+    {
+      swerve.periodic();
+      scheduler.run();
+    }
   }
 
   /**
-   * This function is called periodically whilst in simulation.
+   * Step the swerve drive simulation by {@link SwerveDriveMechanism#SIMULATION_PERIOD}. The simulation
+   * {@link Notifier} calls this every {@link SwerveDriveMechanism#SIMULATION_PERIOD}, instead of once per 20 ms
+   * robot loop.
    */
-  @Override
-  public void simulationPeriodic()
+  public void stepSimulation()
   {
-    swerve.simulationPeriodic();
+    synchronized (driveLock)
+    {
+      swerve.simulationPeriodic();
+    }
   }
 }

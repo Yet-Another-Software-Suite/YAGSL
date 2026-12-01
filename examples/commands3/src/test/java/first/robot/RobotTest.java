@@ -42,7 +42,11 @@ class RobotTest
       for (int i = 0; i < 50; i++)
       {
         robot.robotPeriodic();
-        robot.simulationPeriodic();
+        // The robot's simulation Notifier steps every 1 ms: do the same 20 steps a 20 ms loop holds.
+        for (int step = 0; step < 20; step++)
+        {
+          robot.stepSimulation();
+        }
         SimHooks.stepTiming(0.02);
       }
     });

@@ -57,4 +57,54 @@ public class SwerveParser extends swervelib.core.parser.SwerveParser
         () -> new SmartMotorControllerConfig(swerveDriveConfig.getSubsystem()));
     return new SwerveDriveDevices<>(new SwerveDrive(swerveDriveConfig), hardware.gyro(), hardware.modules());
   }
+
+  /**
+   * {@link #createSwerveDrive(File, SwerveDriveConfig)}, starting every drive motor's config from a copy of
+   * {@code driveMotorConfig} and every azimuth motor's config from a copy of {@code azimuthMotorConfig}. Use it for
+   * settings the JSON doesn't cover, such as
+   * {@link yams.core.motorcontrollers.SmartMotorControllerConfig#withSimulationPeriod(org.wpilib.units.measure.Time)}.
+   * The JSON's settings (inversion, gearing, gains, current limits, idle mode, wrapping and telemetry) are applied on
+   * top of the copies.
+   *
+   * @param directory          Directory holding {@code swervedrive.json} and its {@code modules} folder.
+   * @param swerveDriveConfig  {@link SwerveDriveConfig} to apply to the created {@link SwerveDrive}.
+   * @param driveMotorConfig   Config each drive motor's config starts from, bound to the drive's Subsystem. It is
+   *                           copied, not changed.
+   * @param azimuthMotorConfig Config each azimuth motor's config starts from, bound to the same Subsystem. It is
+   *                           copied, not changed.
+   * @return Configured {@link SwerveDrive}.
+   * @throws UncheckedIOException if the directory or any of its configuration files can't be read.
+   */
+  public static SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig swerveDriveConfig,
+                                              SmartMotorControllerConfig driveMotorConfig,
+                                              SmartMotorControllerConfig azimuthMotorConfig)
+  {
+    return createSwerveDriveDevices(directory, swerveDriveConfig, driveMotorConfig, azimuthMotorConfig).swerveDrive();
+  }
+
+  /**
+   * {@link #createSwerveDriveDevices(File, SwerveDriveConfig)}, starting every drive and azimuth motor's config from
+   * a copy of a base config. See {@link #createSwerveDrive(File, SwerveDriveConfig, SmartMotorControllerConfig,
+   * SmartMotorControllerConfig)}.
+   *
+   * @param directory          Directory holding {@code swervedrive.json} and its {@code modules} folder.
+   * @param swerveDriveConfig  {@link SwerveDriveConfig} to apply to the created {@link SwerveDrive}.
+   * @param driveMotorConfig   Config each drive motor's config starts from. It is copied, not changed.
+   * @param azimuthMotorConfig Config each azimuth motor's config starts from. It is copied, not changed.
+   * @return {@link SwerveDriveDevices} containing the configured {@link SwerveDrive} and every raw device created for
+   * it.
+   * @throws UncheckedIOException if the directory or any of its configuration files can't be read.
+   */
+  public static SwerveDriveDevices<SwerveDrive> createSwerveDriveDevices(File directory,
+                                                                        SwerveDriveConfig swerveDriveConfig,
+                                                                        SmartMotorControllerConfig driveMotorConfig,
+                                                                        SmartMotorControllerConfig azimuthMotorConfig)
+  {
+    SwerveDriveHardware hardware = buildSwerveDrive(
+        directory,
+        swerveDriveConfig,
+        driveMotorConfig::clone,
+        azimuthMotorConfig::clone);
+    return new SwerveDriveDevices<>(new SwerveDrive(swerveDriveConfig), hardware.gyro(), hardware.modules());
+  }
 }

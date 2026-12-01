@@ -24,6 +24,11 @@ All PR's should be based off of and merged into `main`.
 
 ## Next release
 
+* `SwerveParser.createSwerveDrive(directory, config, driveMotorConfig, azimuthMotorConfig)` and the matching `createSwerveDriveDevices` start every drive and azimuth motor's config from a copy of a base `SmartMotorControllerConfig`, with the JSON applied on top. Use it for settings the JSON doesn't cover, such as `withSimulationPeriod(...)`. See [Simulation](../how-it-works/telemetry-and-vision.md#simulation).
+* The Commands v3 example simulates in 1 ms steps: its motors use a 1 ms simulation period, and a `Notifier` steps the drive every millisecond.
+
+## 2026.11.30
+
 Uses YAMS `2026.11.30`. See [Install YAGSL](../get-started/02-install-yagsl.md).
 
 * **Breaking: create the drive straight from its config folder.** `SwerveParser.createSwerveDrive(directory, config)` and `createSwerveDriveDevices(directory, config)` read the folder themselves, so there is no `SwerveParser.parse(directory)` to call first. `parse` and `parseDirectory` are no longer public, and `createSwerveDrive(config)` and `createSwerveDriveDevices(config)` are gone. See [Write the swerve code](../get-started/write-the-swerve-code.md). ([#98](https://github.com/Yet-Another-Software-Suite/YAGSL/pull/98))
