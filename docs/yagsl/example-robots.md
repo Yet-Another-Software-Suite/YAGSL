@@ -60,9 +60,17 @@ Connect a gamepad on port 0 and enable teleop (on Commands v3, pick a teleop opm
 
 The [config generator](https://config.yagsl.com)'s Quick Start Guide walks through this with your own configuration. In short:
 
-1. Download the example zip from the latest release: it is ready to use. Or copy the example's folder out of the repository, open its `build.gradle`, delete the block between `// YAGSL_TESTING` and `// END_YAGSL_TESTING` (it builds YAGSL and YAMS from source), and install YAGSL as in [Install YAGSL](get-started/02-install-yagsl.md).
+1. Download the example for your command framework from the [latest release](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest). It is ready to use.
 2. Set your team number (**WPILib: Set Team Number**).
 3. Replace `src/main/deploy/swerve` with the configuration you generated at [config.yagsl.com](https://config.yagsl.com).
 4. Keep the hardware vendordeps in `vendordeps/` for the devices in your configuration, and remove the rest.
+
+<details>
+
+<summary>Starting from the repository instead</summary>
+
+Copy the example's folder out of the repository and open its `build.gradle`. Delete the block between `// YAGSL_TESTING` and `// END_YAGSL_TESTING`, which builds YAGSL and YAMS from source. Then install YAGSL as in [Install YAGSL](get-started/02-install-yagsl.md), and carry on from step 2.
+
+</details>
 
 Each example's README covers the rest, such as what to customize before you drive. Then continue from [Practice in simulation](get-started/practice-in-simulation.md).
