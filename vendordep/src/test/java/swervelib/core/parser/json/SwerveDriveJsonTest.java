@@ -148,4 +148,26 @@ class SwerveDriveJsonTest {
     SwerveDriveJson obj = mapper.type(SwerveDriveJson.class).fromJson(json);
     assertEquals(3, obj.modules.length);
   }
+
+  // -- cosineCompensation ----------------------------------------------------
+
+  @Test
+  void testCosineCompensationDefaultsToTrue() throws Exception {
+    String json =
+        "{\"gyro\":{\"type\":\"pigeon2_can\",\"id\":1,\"canbus\":\"\"},"
+            + "\"gyroInvert\":false,"
+            + "\"modules\":[\"fl.json\",\"fr.json\",\"bl.json\",\"br.json\"]}";
+    SwerveDriveJson obj = mapper.type(SwerveDriveJson.class).fromJson(json);
+    assertTrue(obj.cosineCompensation);
+  }
+
+  @Test
+  void testCosineCompensationFalse() throws Exception {
+    String json =
+        "{\"gyro\":{\"type\":\"pigeon2_can\",\"id\":1,\"canbus\":\"\"},"
+            + "\"gyroInvert\":false,\"cosineCompensation\":false,"
+            + "\"modules\":[\"fl.json\",\"fr.json\",\"bl.json\",\"br.json\"]}";
+    SwerveDriveJson obj = mapper.type(SwerveDriveJson.class).fromJson(json);
+    assertFalse(obj.cosineCompensation);
+  }
 }

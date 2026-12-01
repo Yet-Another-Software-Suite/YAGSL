@@ -305,7 +305,7 @@ If you're on old gyro/motor hardware that's no longer supported, budget time to 
 
 ### Behavior changes that aren't JSON fields
 
-* **Cosine compensation** used to be toggleable per-module (`useCosineCompensator`, default `true`). It's now always applied by the parser. There's no way to disable it via config, but robot code can turn it off per module with `module.getConfig().withCosineCompensation(false)`.
+* **Cosine compensation** used to be toggleable per-module (`useCosineCompensator`, default `true`). It's now one setting for the whole drive: `cosineCompensation` in `swervedrive.json`, default `true`. Robot code can still turn it off for one module with `module.getConfig().withCosineCompensation(false)`.
 * **Creating the drive** changed from `new SwerveParser(dir).createSwerveDrive(maximumSpeed)` to `SwerveParser.createSwerveDrive(dir, new SwerveDriveConfig()...)`. See [Deploy and Drive](../get-started/05-deploy-and-drive.md).
 * **No odometry thread.** The old drive updated its odometry on its own thread. Now the pose only updates when you call `drive.updateTelemetry()`, so call it every loop.
 * **Maximum speed.** The old `maximumSpeed` argument is gone. YAGSL works out the maximum module speed from the drive motor's free speed and gearing, but doesn't set a maximum chassis speed. Without `SwerveDriveConfig.withMaximumChassisSpeed(...)`, `SwerveInputStream` scales the joysticks to 4 m/s and 1 rotation per second.

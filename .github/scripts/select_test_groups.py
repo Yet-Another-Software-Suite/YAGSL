@@ -35,12 +35,13 @@ JAVA_GROUPS = [
     # Every _attached absolute encoder type on each angle motor controller, in simulation.
     {"group": "attached-encoders", "test-filter": '--tests "swervelib.commands2.AttachedEncoder*"'},
     # Whole swerve drives built from JSON through the vendor reflection path: Novas, Falcons, a NavX3
-    # on CAN and over USB.
+    # on CAN and over USB, and swervedrive.json's cosineCompensation on SparkMaxes.
     {"group": "parser-devices",
      "test-filter": '--tests "swervelib.commands2.SwerveParserNovaTest"'
                     ' --tests "swervelib.commands2.SwerveParserFalconTest"'
                     ' --tests "swervelib.commands2.SwerveParserNavxTest"'
-                    ' --tests "swervelib.commands2.SwerveParserNavxUsbTest"'},
+                    ' --tests "swervelib.commands2.SwerveParserNavxUsbTest"'
+                    ' --tests "swervelib.commands2.SwerveParserCosineCompensationTest"'},
     # The JSON parser, schemas, CAN buses and reflection, without simulated drives.
     {"group": "parser", "test-filter": '--tests "swervelib.core.*"'},
 ]
