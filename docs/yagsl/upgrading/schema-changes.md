@@ -1,7 +1,7 @@
 # Schema changes
 
 {% hint style="info" %}
-Upgrading a robot project from the 2026 season? Follow [Upgrading from 2026 to 2027](upgrade-from-2026.md) instead. This page is for configurations made with the early builds of the rewritten YAGSL.
+Upgrading a robot project from the 2026 season? Follow [Upgrading from 2026 to 2027](upgrading-from-2026-to-2027.md) instead. This page is for configurations made with the early builds of the rewritten YAGSL.
 {% endhint %}
 
 This page covers the two breaking changes to YAGSL's configuration and entry point:
