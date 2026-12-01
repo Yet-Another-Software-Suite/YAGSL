@@ -31,10 +31,10 @@ class SwerveParserNavxUsbTest {
 
   @Test
   void navx3UsbGyroBuilds() {
-    SwerveParser.parse(configDir.toFile());
     SubsystemBase subsystem = new SubsystemBase() {};
     SwerveDriveDevices<SwerveDrive> devices =
-        SwerveParser.createSwerveDriveDevices(new SwerveDriveConfig().withSubsystem(subsystem));
+        SwerveParser.createSwerveDriveDevices(
+            configDir.toFile(), new SwerveDriveConfig().withSubsystem(subsystem));
 
     assertNotNull(devices.swerveDrive());
     assertInstanceOf(Navx.class, devices.gyro());

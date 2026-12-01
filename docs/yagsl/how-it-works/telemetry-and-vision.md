@@ -67,8 +67,7 @@ var cfg = new SwerveDriveConfig()
     .withSubsystem(this) // .withMechanism(this) for Commands v3
     .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-SwerveParser.parse(directory);
-drive = SwerveParser.createSwerveDrive(cfg);
+drive = SwerveParser.createSwerveDrive(directory, cfg);
 ```
 
 `withTelemetry("swerve", TelemetryVerbosity.HIGH)` is the short form. Passing a `SwerveDriveTelemetryConfig` (`yams.core.telemetry.SwerveDriveTelemetryConfig`) also lets you choose the DataLog name with `.withDataLogName(...)`; with the short form, YAGSL logs under `Swerve/`. The DataLog is on by default, so every run is recorded; see [View your DataLog in AdvantageScope](../tune-and-extend/view-your-datalog-in-advantagescope.md).

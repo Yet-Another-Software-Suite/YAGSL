@@ -10,7 +10,7 @@ description: >-
 Most robot code never needs this page. `SwerveDrive`, `SwerveModule`, and YAMS's `SmartMotorController` cover driving, telemetry, and the vast majority of per-motor configuration. Reach for `createSwerveDriveDevices` when you need to call a vendor-specific method (a CTRE `TalonFXConfigurator` option, a REV `SparkMax` signal, a `CANcoder`-specific setting) that `SmartMotorController` doesn't expose, or when you need real hardware, not a wrapper, for something like gyro angular rates (see the example below).
 {% endhint %}
 
-`SwerveParser.createSwerveDrive(config)` hands you back a fully-built `SwerveDrive`. Everything underneath it (drive/azimuth motor controllers, absolute encoders, the gyro) is wrapped and effectively private. `SwerveParser.createSwerveDriveDevices(config)` builds the exact same hardware, but also gives you the raw vendor objects it created along the way, alongside the `SwerveDrive` itself.
+`SwerveParser.createSwerveDrive(directory, config)` hands you back a fully-built `SwerveDrive`. Everything underneath it (drive/azimuth motor controllers, absolute encoders, the gyro) is wrapped and effectively private. `SwerveParser.createSwerveDriveDevices(directory, config)` builds the exact same hardware, but also gives you the raw vendor objects it created along the way, alongside the `SwerveDrive` itself.
 
 {% stepper %}
 {% step %}
@@ -23,8 +23,7 @@ import swervelib.commands2.SwerveParser;
 import swervelib.core.parser.SwerveParser.SwerveDriveDevices;
 import yams.commands2.swerve.SwerveDrive;
 
-SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(cfg);
+SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 
 drive = devices.swerveDrive();
 ```
@@ -36,8 +35,7 @@ import swervelib.commands3.SwerveParser;
 import swervelib.core.parser.SwerveParser.SwerveDriveDevices;
 import yams.commands3.swerve.SwerveDrive;
 
-SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(cfg);
+SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 
 drive = devices.swerveDrive();
 ```
@@ -121,8 +119,9 @@ private StatusSignal<AngularVelocity> gyroY;
 private StatusSignal<AngularVelocity> gyroZ;
 
 public SwerveDriveSubsystem() {
-  // ... parse and build cfg as usual ...
-  SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(cfg);
+  // ... build cfg as usual ...
+  SwerveDriveDevices<SwerveDrive> devices =
+      SwerveParser.createSwerveDriveDevices(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
   drive = devices.swerveDrive();
 
   gyro = (Pigeon2) devices.gyro();

@@ -36,7 +36,7 @@ Delete the old `vendordeps/yagsl.json` and install the new vendordep for your co
 | `yams.mechanisms.config.SwerveDriveConfig`                      | `yams.commands2.config.SwerveDriveConfig` or `yams.commands3.config.SwerveDriveConfig` |
 | `yams.mechanisms.swerve.utility.SwerveInputStream`              | `yams.commands2.swerve.SwerveInputStream` or `yams.commands3.swerve.SwerveInputStream` |
 | `yams.mechanisms.swerve.SwerveModule`                           | `yams.core.mechanisms.swerve.SwerveModule`                                             |
-| `SwerveParser.parse(dir).createSwerveDrive(cfg)`                | `SwerveParser.parse(dir);` then `SwerveParser.createSwerveDrive(cfg);`                 |
+| `SwerveParser.parse(dir).createSwerveDrive(cfg)`                | `SwerveParser.createSwerveDrive(dir, cfg)`                                             |
 | WPILib `edu.wpi.first.*`                                        | WPILib `org.wpilib.*`                                                                  |
 
 `parse(...)` now returns the command framework agnostic `swervelib.core.parser.SwerveParser`, which has no `createSwerveDrive`, so the two calls can no longer be chained:
@@ -50,8 +50,7 @@ import yams.commands2.swerve.SwerveDrive;
 
 var cfg = new SwerveDriveConfig().withSubsystem(this);
 
-SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-SwerveDrive drive = SwerveParser.createSwerveDrive(cfg);
+SwerveDrive drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 ```
 {% endtab %}
 
@@ -63,8 +62,7 @@ import yams.commands3.swerve.SwerveDrive;
 
 var cfg = new SwerveDriveConfig().withMechanism(this);
 
-SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-SwerveDrive drive = SwerveParser.createSwerveDrive(cfg);
+SwerveDrive drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 ```
 {% endtab %}
 {% endtabs %}
@@ -126,7 +124,7 @@ The JSON files are now read with WPILib's JSON library (avaje-jsonb) instead of 
 1. Install WPILib `2027_alpha7` and move the project to it.
 2. Remove `vendordeps/yagsl.json`. Install `yagsl_commands2.json` **or** `yagsl_commands3.json`, the matching YAMS vendordep, and the 2027 vendor libraries for the hardware you use.
 3. Update imports: `swervelib.parser.SwerveParser` to `swervelib.commands2.SwerveParser` (or `commands3`), and the YAMS classes to their `yams.commands2.*` / `yams.commands3.*` / `yams.core.*` packages.
-4. Split `SwerveParser.parse(dir).createSwerveDrive(cfg)` into two static calls.
+4. Replace `SwerveParser.parse(dir).createSwerveDrive(cfg)` with the static `SwerveParser.createSwerveDrive(dir, cfg)`.
 5. Check every `canbus`: CTRE devices on `can_s2` need `"2"`, and REV/Thrifty devices need `""` or a number.
 6. Replace `getGyroAngle()` with `getGyroRotation3d()`, and re-check the gyro direction.
 7. Deploy and confirm every device shows up before enabling.
@@ -308,7 +306,7 @@ If you're on old gyro/motor hardware that's no longer supported, budget time to 
 ### Behavior changes that aren't JSON fields
 
 * **Cosine compensation** used to be toggleable per-module (`useCosineCompensator`, default `true`). It's now always applied by the parser. There's no way to disable it via config, but robot code can turn it off per module with `module.getConfig().withCosineCompensation(false)`.
-* **Creating the drive** changed from `new SwerveParser(dir).createSwerveDrive(maximumSpeed)` to `SwerveParser.parse(dir)` followed by `SwerveParser.createSwerveDrive(new SwerveDriveConfig()...)`. See [Deploy and Drive](../get-started/05-deploy-and-drive.md).
+* **Creating the drive** changed from `new SwerveParser(dir).createSwerveDrive(maximumSpeed)` to `SwerveParser.createSwerveDrive(dir, new SwerveDriveConfig()...)`. See [Deploy and Drive](../get-started/05-deploy-and-drive.md).
 * **No odometry thread.** The old drive updated its odometry on its own thread. Now the pose only updates when you call `drive.updateTelemetry()`, so call it every loop.
 * **Maximum speed.** The old `maximumSpeed` argument is gone. YAGSL works out the maximum module speed from the drive motor's free speed and gearing, but doesn't set a maximum chassis speed. Without `SwerveDriveConfig.withMaximumChassisSpeed(...)`, `SwerveInputStream` scales the joysticks to 4 m/s and 1 rotation per second.
 * **Heading correction** was a JSON-configured PID run inside `SwerveDrive.drive()`. It's now built in your code with `SwerveInputStream`, with gains from `SwerveDriveConfig.withRotationController(PIDController)`. See `controllerproperties.json` above.

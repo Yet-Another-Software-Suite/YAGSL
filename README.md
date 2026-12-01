@@ -112,9 +112,8 @@ public class SwerveDriveSubsystem extends SubsystemBase
         .withRotationController(new PIDController(3, 0, 0))
         .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-    // parse(...) and createSwerveDrive(...) are static, and are called one after the other.
-    SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-    drive = SwerveParser.createSwerveDrive(cfg);
+    // Reads the JSON configuration in deploy/swerve/base and creates the drive from it.
+    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
   }
 
   public SwerveInputStream getAngularVelocityStream(DoubleSupplier x, DoubleSupplier y,
@@ -129,10 +128,10 @@ public class SwerveDriveSubsystem extends SubsystemBase
     return run(() -> drive.setFieldRelativeChassisSpeeds(stream.get()));
   }
 
-  /** Zero the gyro heading. Bind this to a button combo for field recovery. */
-  public Command zeroGyro()
+  /** Zero the odometry heading. Bind this to a button combo for field recovery. */
+  public Command zeroOdometryHeading()
   {
-    return runOnce(drive::zeroGyro);
+    return runOnce(drive::zeroOdometryHeading);
   }
 
   @Override
@@ -189,17 +188,16 @@ public class RobotContainer
     // Default drive command
     swerve.setDefaultCommand(swerve.driveFieldRelative(driveAngularVelocity));
 
-    // Zero the gyro with Menu + View — use this if the field-relative heading drifts
-    driverXbox.menu().and(driverXbox.view()).onTrue(swerve.zeroGyro());
+    // Zero the heading with Menu + View. Use this if the field-relative heading drifts.
+    driverXbox.menu().and(driverXbox.view()).onTrue(swerve.zeroOdometryHeading());
   }
 }
 ```
 
-> **Why bind `zeroGyro()` to a button combo?**  
+> **Why bind `zeroOdometryHeading()` to a button combo?**  
 > Gyros can drift or power on facing the wrong direction. A button combo (e.g., Start + Back, or
 > both bumpers) lets the driver instantly re-align field-relative control without touching the
-> Driver
-> Station. Always bind this — it has saved matches.
+> Driver Station. Always bind this: it has saved matches.
 
 ---
 

@@ -73,8 +73,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
         .withSubsystem(this)
         .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-    SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-    drive = SwerveParser.createSwerveDrive(cfg);
+    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 
     configurePathPlanner();
   }

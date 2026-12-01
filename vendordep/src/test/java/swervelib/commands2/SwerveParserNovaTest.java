@@ -80,10 +80,10 @@ class SwerveParserNovaTest {
   @Test
   void novaModulesBuildOnNova() {
     File dir = configDir.toFile();
-    SwerveParser.parse(dir);
     SubsystemBase subsystem = new SubsystemBase() {};
     SwerveDriveDevices<SwerveDrive> devices =
-        SwerveParser.createSwerveDriveDevices(new SwerveDriveConfig().withSubsystem(subsystem));
+        SwerveParser.createSwerveDriveDevices(
+            dir, new SwerveDriveConfig().withSubsystem(subsystem));
 
     assertNotNull(devices.swerveDrive());
     DCMotor neo = DCMotor.getNEO(1);
@@ -136,10 +136,10 @@ class SwerveParserNovaTest {
               + "}}");
     }
 
-    SwerveParser.parse(cancoderDir.toFile());
     SubsystemBase subsystem = new SubsystemBase() {};
     SwerveDriveDevices<SwerveDrive> devices =
-        SwerveParser.createSwerveDriveDevices(new SwerveDriveConfig().withSubsystem(subsystem));
+        SwerveParser.createSwerveDriveDevices(
+            cancoderDir.toFile(), new SwerveDriveConfig().withSubsystem(subsystem));
     assertNotNull(devices.swerveDrive());
     for (SwerveModuleDevices module : devices.modules()) {
       assertInstanceOf(Nova.class, module.azimuth());

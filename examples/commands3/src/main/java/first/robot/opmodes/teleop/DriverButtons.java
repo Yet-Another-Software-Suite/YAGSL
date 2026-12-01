@@ -34,7 +34,7 @@ final class DriverButtons
    * <ul>
    *   <li>Y (hold): drive to a demo point with YAMS' driveToPose.</li>
    *   <li>X (hold): lock the wheels in an X pattern so the robot cannot easily be pushed.</li>
-   *   <li>Menu + View: zero the gyro.</li>
+   *   <li>Menu + View: zero the odometry heading.</li>
    * </ul>
    *
    * @param robot      The robot instance to control.
@@ -45,7 +45,7 @@ final class DriverButtons
     driverXbox.y().whileTrue(robot.swerve.driveToPose(new Pose2d(Meters.of(3), Meters.of(3),
                                                                  Rotation2d.fromDegrees(180))));
     driverXbox.x().whileTrue(robot.swerve.lockPose());
-    driverXbox.menu().and(driverXbox.view()).onTrue(robot.swerve.zeroGyro());
+    driverXbox.menu().and(driverXbox.view()).onTrue(robot.swerve.zeroOdometryHeading());
   }
 
   /**
@@ -54,7 +54,7 @@ final class DriverButtons
    *   <li>Right Bumper (hold): increase drive speed scale from 50% to 100%.</li>
    *   <li>Y (hold): drive to a demo point with YAMS' driveToPose.</li>
    *   <li>X (hold): lock the wheels in an X pattern so the robot cannot easily be pushed.</li>
-   *   <li>Menu + View: zero the gyro.</li>
+   *   <li>Menu + View: zero the odometry heading.</li>
    * </ul>
    *
    * @param robot       The robot instance to control.

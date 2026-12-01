@@ -56,9 +56,8 @@ public class SwerveDriveMechanism implements Mechanism
         .withRotationController(new PIDController(3, 0, 0))
         .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-    SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-    drive = SwerveParser.createSwerveDrive(cfg);
-    // Use SwerveParser.createSwerveDriveDevices(cfg) instead to also get the raw vendor devices (motor controllers,
+    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
+    // Use SwerveParser.createSwerveDriveDevices(directory, cfg) instead to also get the raw vendor devices (motor controllers,
     // encoders, and the gyro) YAGSL created.
   }
 
@@ -145,13 +144,14 @@ public class SwerveDriveMechanism implements Mechanism
   }
 
   /**
-   * Zero the gyro, resetting the robot's heading to face away from the driver station (0deg, red alliance side).
+   * Zero the odometry heading, so the way the robot faces becomes field-relative "forward" (0deg, red alliance side).
+   * The gyro is not changed.
    *
-   * @return {@link Command} that zeroes the gyro.
+   * @return {@link Command} that zeroes the odometry heading.
    */
-  public Command zeroGyro()
+  public Command zeroOdometryHeading()
   {
-    return run(coroutine -> drive.zeroOdometryHeading()).named("Zero Gyro");
+    return run(coroutine -> drive.zeroOdometryHeading()).named("Zero Odometry Heading");
   }
 
   /**

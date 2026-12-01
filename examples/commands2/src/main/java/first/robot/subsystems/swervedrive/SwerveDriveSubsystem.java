@@ -70,12 +70,12 @@ public class SwerveDriveSubsystem extends SubsystemBase
         .withRotationController(new PIDController(3, 0, 0))
         .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-    SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-    SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(cfg);
+    File swerveDirectory = new File(Filesystem.getDeployDirectory(), "swerve/base");
+    SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(swerveDirectory, cfg);
     drive = devices.swerveDrive();
     gyro = (Pigeon2) devices.gyro();
     // You can also create the SwerveDrive without the ability to retrieve the devices like this.
-    // drive = SwerveParser.createSwerveDrive(cfg);
+    // drive = SwerveParser.createSwerveDrive(swerveDirectory, cfg);
 
     configurePathPlanner();
   }
@@ -134,13 +134,14 @@ public class SwerveDriveSubsystem extends SubsystemBase
   }
 
   /**
-   * Zero the gyro, resetting the robot's heading to face away from the driver station (0deg, red alliance side).
+   * Zero the odometry heading, so the way the robot faces becomes field-relative "forward" (0deg, red alliance side).
+   * The gyro is not changed.
    *
-   * @return {@link Command} that zeroes the gyro.
+   * @return {@link Command} that zeroes the odometry heading.
    */
-  public Command zeroGyro()
+  public Command zeroOdometryHeading()
   {
-    return Commands.runOnce(drive::zeroOdometryHeading, this).withName("Zero Gyro");
+    return Commands.runOnce(drive::zeroOdometryHeading, this).withName("Zero Odometry Heading");
   }
 
   public SwerveInputStream getAngularVelocityStream(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rot)

@@ -101,8 +101,7 @@ public SwerveDriveSubsystem() {
       .withGyroHeadingAxis(GyroAxis.YAW)
       .withGyroInverted(false);
 
-  SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-  drive = SwerveParser.createSwerveDrive(cfg);
+  drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 }
 ```
 {% endtab %}
@@ -128,8 +127,7 @@ public SwerveDriveMechanism() {
       .withGyroHeadingAxis(GyroAxis.YAW)
       .withGyroInverted(false);
 
-  SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-  drive = SwerveParser.createSwerveDrive(cfg);
+  drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 }
 ```
 {% endtab %}

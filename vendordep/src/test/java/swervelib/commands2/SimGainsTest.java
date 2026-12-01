@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Milliseconds;
 import static org.wpilib.units.Units.Seconds;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -279,10 +280,11 @@ abstract class SimGainsTest {
       throws IOException {
     // Time runs while the devices are created: vendor configuration calls wait on it.
     SimHooks.resumeTiming();
-    SwerveParser.parse(writeConfig(motor, driveGearing, azimuthGearing, pidf).toFile());
+    File configDirectory = writeConfig(motor, driveGearing, azimuthGearing, pidf).toFile();
     SubsystemBase subsystem = new SubsystemBase() {};
     SwerveDrive drive =
-        SwerveParser.createSwerveDrive(new SwerveDriveConfig().withSubsystem(subsystem));
+        SwerveParser.createSwerveDrive(
+            configDirectory, new SwerveDriveConfig().withSubsystem(subsystem));
     CommandScheduler.getInstance().unregisterSubsystem(subsystem);
     realTime = motor.startsWith("talonfx");
     if (realTime) {

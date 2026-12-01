@@ -30,8 +30,7 @@ import yams.commands2.swerve.SwerveDrive;
 
 var cfg = new SwerveDriveConfig().withSubsystem(this);
 
-SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-SwerveDrive drive = SwerveParser.createSwerveDrive(cfg);
+SwerveDrive drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 ```
 {% endtab %}
 
@@ -43,25 +42,22 @@ import yams.commands3.swerve.SwerveDrive;
 
 var cfg = new SwerveDriveConfig().withMechanism(this);
 
-SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-SwerveDrive drive = SwerveParser.createSwerveDrive(cfg);
+SwerveDrive drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 ```
 {% endtab %}
 {% endtabs %}
 
 | Method                                                            | Defined in                                                              | What it does                                                                                                                                                                                         |
 | ----------------------------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SwerveParser.parse(File directory)`                              | `swervelib.core.parser.SwerveParser`                                    | Reads the JSON directory into the static `swerveDriveJson`, `pidfPropertiesJson`, `physicalPropertiesJson` and `moduleJsons` fields. Throws `UncheckedIOException` if a file can't be read.          |
-| `SwerveParser.parseDirectory(File directory)`                     | `swervelib.core.parser.SwerveParser`                                    | Same, but throws the checked `IOException`.                                                                                                                                                          |
 | `SwerveParser.readJson(File file, Class<T> type)`                 | `swervelib.core.parser.SwerveParser`                                    | Reads one JSON file into one of the `swervelib.core.parser.json` classes.                                                                                                                            |
-| `SwerveParser.createSwerveDrive(SwerveDriveConfig config)`        | `swervelib.commands2.SwerveParser` / `swervelib.commands3.SwerveParser` | Builds the modules and gyro from the parsed JSON, applies them to your `SwerveDriveConfig`, and returns the framework's `SwerveDrive`.                                                               |
-| `SwerveParser.createSwerveDriveDevices(SwerveDriveConfig config)` | `swervelib.commands2.SwerveParser` / `swervelib.commands3.SwerveParser` | Same, but returns a `SwerveDriveDevices<SwerveDrive>` record: `swerveDrive()`, `gyro()` and `modules()` (one `SwerveModuleDevices` per module, with `drive()`, `azimuth()` and `absoluteEncoder()`). |
+| `SwerveParser.createSwerveDrive(File directory, SwerveDriveConfig config)`        | `swervelib.commands2.SwerveParser` / `swervelib.commands3.SwerveParser` | Reads the JSON in `directory`, builds the modules and gyro from it, applies them to your `SwerveDriveConfig`, and returns the framework's `SwerveDrive`. Throws `UncheckedIOException` if a file can't be read. |
+| `SwerveParser.createSwerveDriveDevices(File directory, SwerveDriveConfig config)` | `swervelib.commands2.SwerveParser` / `swervelib.commands3.SwerveParser` | Same, but returns a `SwerveDriveDevices<SwerveDrive>` record: `swerveDrive()`, `gyro()` and `modules()` (one `SwerveModuleDevices` per module, with `drive()`, `azimuth()` and `absoluteEncoder()`). |
 
 {% hint style="warning" %}
-`parse(...)` returns a core `swervelib.core.parser.SwerveParser`, which has no `createSwerveDrive`. The 2026 style chain `SwerveParser.parse(dir).createSwerveDrive(cfg)` and the older `new SwerveParser(dir).createSwerveDrive(cfg)` no longer compile. Call the two static methods one after the other, as shown above.
+`createSwerveDrive(directory, config)` reads the directory itself: there is no `SwerveParser.parse(dir)` to call first. The 2026 style chain `SwerveParser.parse(dir).createSwerveDrive(cfg)` and the older `new SwerveParser(dir).createSwerveDrive(cfg)` no longer compile.
 {% endhint %}
 
-`SwerveParser.createSwerveDriveDevices(config)` is the one place YAGSL hands back something other than YAMS objects: alongside the `SwerveDrive`, it returns the raw vendor motor controller/encoder/ gyro objects it built, for the rare case where you need to call a vendor-specific method `SmartMotorController` doesn't expose. `gyro()` is `null` for a `custom` gyro. See [How to access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
+`SwerveParser.createSwerveDriveDevices(directory, config)` is the one place YAGSL hands back something other than YAMS objects: alongside the `SwerveDrive`, it returns the raw vendor motor controller/encoder/ gyro objects it built, for the rare case where you need to call a vendor-specific method `SmartMotorController` doesn't expose. `gyro()` is `null` for a `custom` gyro. See [How to access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
 
 ## YAMS classes you get back
 

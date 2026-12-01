@@ -62,7 +62,7 @@ Every teleop opmode also shares standard driver button bindings (`opmodes/teleop
 | **Right Bumper** (hold)| Boost drive speed scale from 50% to 100% (*Heading Control* & *Angular Velocity Control* only)       |
 | **X** (hold)           | Lock the wheels in an X pattern so the robot cannot easily be pushed                                 |
 | **Y** (hold)           | Drive to a demo point (3m, 3m, 180°) with YAMS' `driveToPose`                                        |
-| **Menu + View**        | Zero the gyro (the robot is now facing away from you)                                                |
+| **Menu + View**        | Zero the heading (the robot is now facing away from you)                                               |
 
 ### Autonomous
 

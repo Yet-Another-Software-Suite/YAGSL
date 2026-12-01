@@ -94,7 +94,7 @@ src/main/deploy
 `pidfproperties_sim.json` starts as a copy of `pidfproperties.json`. YAGSL reads it in place of `pidfproperties.json` when the robot program runs in simulation, so you can tune simulation gains without touching the gains for your real robot.
 
 {% hint style="info" %}
-The folder name is up to you, as long as it matches the path you hand to `SwerveParser.parse(...)` in [step 4](write-the-swerve-code.md). This tutorial uses `swerve/base` throughout.
+The folder name is up to you, as long as it matches the path you hand to `SwerveParser.createSwerveDrive(...)` in [step 4](write-the-swerve-code.md). This tutorial uses `swerve/base` throughout.
 {% endhint %}
 
 Commit these files to your project's version control along with your code. They're part of your robot program, not a build artifact.
