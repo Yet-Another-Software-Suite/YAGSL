@@ -31,6 +31,10 @@ Manual tuning typically follows this process:
 2. Increase $$P$$ until the output **starts** to **oscillate** **around** the setpoint.
 3. Increase $$D$$ as much as possible **without** introducing **jittering** to the response.
 
+<figure><img src="../.gitbook/assets/yagsl-azimuth-kp-kd.gif" alt="A recording of AdvantageScope live tuning an MK4i L3 module's azimuth in simulation, with a SparkMax and a CANCoder, stepping the angle between 0 and 60 degrees. With kD at 0: kP 100000 oscillates about 10 degrees each way and never settles, kP 300 overshoots about 12 degrees then settles, kP 2 crawls and falls short, kP 1000 oscillates about 8 degrees each way, and kP 100 is fast with no overshoot. Then, with kP raised to 200: kD 15 wobbles about 8 degrees, kD 2.5 buzzes slightly, kD 0 overshoots about 6 degrees, and kD 1 is fast with no overshoot."><figcaption><p>Tuning kP, then kD, on an MK4i L3 azimuth in simulation. Sometimes kP is all you need. Optimal solutions (including power optimization) can involve feedforward, however.</p></figcaption></figure>
+
+In this recording, kP 100 alone is fast with no overshoot, so it needs no kD. Too much kD does not make it slow: it wobbles or buzzes. Start with a kP that overshoots a little, then add kD until the overshoot is gone.
+
 For the drive motor, also set the feedforward terms (`s`, `v`, `a`; see below) before fine-tuning `P`; a good feedforward means `P` only has to correct small errors.
 
 ## WPILib walkthrough
