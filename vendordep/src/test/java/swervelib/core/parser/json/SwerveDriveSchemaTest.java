@@ -108,6 +108,22 @@ class SwerveDriveSchemaTest {
   }
 
   @Test
+  void swervedriveSchema_acceptsCosineCompensationOff() throws IOException {
+    ObjectNode instance = (ObjectNode) getInstance("swervedrive.json");
+    instance.put("cosineCompensation", false);
+    Set<ValidationMessage> errors = getSchema("swervedrive.json").validate(instance);
+    assertTrue(errors.isEmpty(), () -> "expected cosineCompensation false to be valid, got " + errors);
+  }
+
+  @Test
+  void swervedriveSchema_rejectsCosineCompensationThatIsNotABoolean() throws IOException {
+    ObjectNode instance = (ObjectNode) getInstance("swervedrive.json");
+    instance.put("cosineCompensation", "off");
+    Set<ValidationMessage> errors = getSchema("swervedrive.json").validate(instance);
+    assertFalse(errors.isEmpty(), "expected a string cosineCompensation to be rejected");
+  }
+
+  @Test
   void swervedriveSchema_acceptsNavx3OnAUsbPort() throws IOException {
     ObjectNode instance = (ObjectNode) getInstance("swervedrive.json");
     ((ObjectNode) instance.get("gyro")).put("type", "navx3_usb").put("channel", 2);

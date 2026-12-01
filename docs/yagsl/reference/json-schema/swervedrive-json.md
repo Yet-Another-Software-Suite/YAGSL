@@ -20,6 +20,7 @@ Top-level drive configuration. Parsed into `swervelib.core.parser.json.SwerveDri
 | `gyro`       | [Device](device-types.md#gyro) | yes                  | The robot's gyroscope. See [Device type strings](device-types.md#gyro) for valid `type` values.                                                                                |
 | `gyroAxis`   | string enum                    | no (default `"yaw"`) | Which axis of the gyro points up through the robot and is read as the heading: `yaw`, `pitch`, or `roll`. Passed to YAMS as `SwerveDriveConfig.withGyroHeadingAxis(GyroAxis)`. |
 | `gyroInvert` | boolean                        | yes                  | Invert the gyroscope's heading reading. Passed to YAMS as `SwerveDriveConfig.withGyroInverted(boolean)`; the parser does not invert the gyro itself.                           |
+| `cosineCompensation` | boolean | no (default `true`) | Slow each module's wheel by the cosine of how far the module still has to turn, so it doesn't push the robot the wrong way while it turns. Set it to `false` to turn it off on every module. Passed to every module's `SwerveModuleConfig.withCosineCompensation(boolean)`. See [Cosine compensation](../../how-it-works/module-behaviors.md#cosine-compensation). |
 | `modules`    | string\[]                      | yes                  | Filenames (relative to the `modules/` directory) of each module's JSON file, minimum 3, listed clockwise from front-left by convention.                                        |
 
 ## `gyro` object

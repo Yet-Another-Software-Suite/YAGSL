@@ -56,6 +56,11 @@
       "type": "boolean",
       "description": "Invert the gyroscope readings."
     },
+    "cosineCompensation": {
+      "type": "boolean",
+      "default": true,
+      "description": "Slow each module's wheel by the cosine of how far the module still has to turn, so it doesn't push the robot the wrong way while it turns. Defaults to true. Set it to false to turn it off on every module."
+    },
     "modules": {
       "type": "array",
       "description": "Swerve module JSON files under the 'modules/' directory.",

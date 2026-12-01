@@ -16,7 +16,23 @@ Cosine compensation scales the speed of your wheel by the cosine of the angle de
 Cosine compensation is tuned for real hardware and can behave oddly in simulation, where the physics model doesn't reproduce the same wheel-slip behavior.
 {% endhint %}
 
-`SwerveModuleConfig` exposes this as `.withCosineCompensation(boolean)`. Today, `SwerveParser` always builds modules with cosine compensation **enabled** (`SwerveParser.createSwerveModule` hardcodes `.withCosineCompensation(true)`), and there is no JSON field to disable it. If you need it off (e.g. to compare behavior in simulation), you would need to construct the `SwerveModuleConfig` yourself rather than going through `SwerveParser`.
+YAGSL turns cosine compensation on for every module. To turn it off, set `cosineCompensation` to `false` in [`swervedrive.json`](../reference/json-schema/swervedrive-json.md), or uncheck **Use cosine compensation** under **Advanced** on the config generator's Properties tab:
+
+```json
+{
+  "gyroInvert": false,
+  "cosineCompensation": false,
+  "modules": ["frontleft.json", "frontright.json", "backleft.json", "backright.json"]
+}
+```
+
+To change it while the robot runs, or for one module only, set it on the module's YAMS config, `SwerveModuleConfig.withCosineCompensation(boolean)`. The module reads it every loop:
+
+```java
+for (SwerveModule module : drive.getModules()) {
+  module.getConfig().withCosineCompensation(false);
+}
+```
 
 ## Heading Correction / Heading-Snap Control
 
