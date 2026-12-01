@@ -14,7 +14,9 @@ This page covers the YAGSL/YAMS side of the wiring. For building paths/autos the
 **Commands v2 only.** PathplannerLib builds Commands v2 commands, so it needs the `yagsl_commands2.json` vendordep. There is no PathPlanner support for Commands v3 yet; on a Commands v3 robot, build autonomous routines from [driveToPose](drive-to-a-pose.md) instead, as the YAGSL `commands3` example does.
 {% endhint %}
 
-## 1. Install PathplannerLib
+{% stepper %}
+{% step %}
+### Install PathplannerLib
 
 For WPILib 2027 use PathPlanner's SystemCore alpha vendordep. In VS Code run **WPILib: Manage Vendor Libraries → Install new libraries (online)** (see [installing from a URL](../get-started/02-install-yagsl.md#alternative-install-from-a-url)) with:
 
@@ -25,16 +27,20 @@ https://3015rangerrobotics.github.io/pathplannerlib/PathplannerLibSystemCoreAlph
 {% hint style="danger" %}
 **Temporary workaround for PathplannerLib `2027.0.0-alpha-4`.** That release was built against an older WPILib `Alert` constructor, so on WPILib `2027_alpha7` its `RobotConfig` class throws "Alert already allocated" as it loads, which breaks every use of `RobotConfig`. Until PathPlanner ships a fix, copy [`src/main/java/com/pathplanner/lib/config/RobotConfig.java`](https://github.com/Yet-Another-Software-Suite/YAGSL/blob/main/examples/commands2/src/main/java/com/pathplanner/lib/config/RobotConfig.java) from the YAGSL `commands2` example into your project at the same path. It shadows the vendordep's class with a corrected copy. Delete it once you update to a fixed PathplannerLib.
 {% endhint %}
+{% endstep %}
 
-## 2. Export your robot config from the PathPlanner GUI
+{% step %}
+### Export your robot config from the PathPlanner GUI
 
 In the [PathPlanner GUI app](https://github.com/mjansen4857/pathplanner/releases), fill in your robot's mass, MOI, module offsets, wheel radius, and drive motor specs under its Robot Config tab, then export. This writes `deploy/pathplanner/settings.json`, which `RobotConfig.fromGUISettings()` reads at runtime, so you don't hand-write this file or duplicate its values in Java.
 
 {% hint style="warning" %}
 This is a **second, separate** description of your robot's physical properties from YAGSL's own `modules/physicalproperties.json`. Gear ratio and wheel diameter in particular exist in both places. If you change one (a wheel swap, a gearing change), update the other too, or PathPlanner's paths and YAGSL's own odometry will disagree about how far the robot actually travels. This is a common, JSON-invisible cause of drift, see the [PathPlanner section of Swerve Drive Drift](../fix-a-problem/swerve-drift-causes.md#pathplanner).
 {% endhint %}
+{% endstep %}
 
-## 3. Register `AutoBuilder` once, right after building the drive
+{% step %}
+### Register `AutoBuilder` once, right after building the drive
 
 Do this once, in your swerve subsystem's constructor, right after `SwerveParser.createSwerveDrive(...)` returns. After this call, `PathPlannerAuto` commands and GUI-defined paths just work, with no extra wiring per auto.
 
@@ -105,8 +111,10 @@ WPILib 2027 renamed `ChassisSpeeds` to `ChassisVelocities`, and that is the type
 {% hint style="warning" %}
 The `PPHolonomicDriveController` PID constants above are **independent** of `SwerveDriveConfig.withTranslationController()`/`withRotationController()` from [driveToPose](drive-to-a-pose.md). PathPlanner's `AutoBuilder` uses its own controller and never touches YAGSL's. Tune them separately; there's no reason they need matching gains.
 {% endhint %}
+{% endstep %}
 
-## 4. Run an auto
+{% step %}
+### Run an auto
 
 Build `"New Auto"` in the PathPlanner GUI and deploy. `AutoBuilder` can build a chooser of every auto in `deploy/pathplanner/autos` for you; publish it and return the selection as your autonomous command:
 
@@ -135,6 +143,8 @@ To run one specific auto instead, return `new PathPlannerAuto("New Auto")` (`com
 ```java
 new EventTrigger("EventMarker").whileTrue(Commands.print("Something"));
 ```
+{% endstep %}
+{% endstepper %}
 
 ## Optional: pathfind to a pose
 
@@ -161,4 +171,4 @@ Compare with YAMS' own [driveToPose](drive-to-a-pose.md), which drives straight 
 
 ## Troubleshooting
 
-If a PathPlanner auto drives the wrong distance, curves when it should be straight, or ends up in the wrong spot, see the [PathPlanner checklist in Swerve Drive Drift](../fix-a-problem/swerve-drift-causes.md#pathplanner) before re-tuning anything. Most of these trace back to the config mismatch in step 2, or PID gains that were never tuned past their defaults.
+If a PathPlanner auto drives the wrong distance, curves when it should be straight, or ends up in the wrong spot, see the [PathPlanner checklist in Swerve Drive Drift](../fix-a-problem/swerve-drift-causes.md#pathplanner) before re-tuning anything. Most of these trace back to the config mismatch in [Export your robot config from the PathPlanner GUI](#export-your-robot-config-from-the-pathplanner-gui), or PID gains that were never tuned past their defaults.

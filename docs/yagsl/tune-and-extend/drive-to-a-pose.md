@@ -10,7 +10,9 @@ description: Command the robot to a field-relative Pose2d without PathPlanner.
 `driveToPose` is **not compatible with AdvantageKit** replay (per its javadoc), because it reads gyro/pose state live inside the command rather than through a logged input.
 {% endhint %}
 
-## 1. Give the drive translation and rotation controllers
+{% stepper %}
+{% step %}
+### Give the drive translation and rotation controllers
 
 `SwerveParser` doesn't set these for you. There's no JSON field for them, since they're a robot-code concern, not a per-robot hardware description. Set them on the `SwerveDriveConfig` before calling `createSwerveDrive(...)`:
 
@@ -67,8 +69,10 @@ YAMS stops any module asked for less than 0.1 m/s (its default module velocity d
 {% endhint %}
 
 The rotation controller is the same one `SwerveInputStream`'s heading control uses (see [Heading Correction](../how-it-works/module-behaviors.md#heading-correction-heading-snap-control)). If you've already tuned heading control, you have a reasonable starting point for `driveToPose` too. Both controllers can be tuned live from a dashboard, see [live tuning](tune-pidf-gains.md#live-tuning).
+{% endstep %}
 
-## 2. Wrap it in a command that knows when to stop
+{% step %}
+### Wrap it in a command that knows when to stop
 
 `driveToPose(Pose2d)` never finishes on its own. It keeps correcting toward the target pose until something cancels it, the same way your teleop default command never finishes.
 
@@ -125,8 +129,10 @@ The tolerance overload ends as soon as the robot is inside the tolerance, even i
 {% endtabs %}
 
 If you'd rather hold at the pose indefinitely (for example while a button is held), skip the tolerance and let whatever takes over next interrupt it. That's exactly what a bare `drive.driveToPose(pose)` does.
+{% endstep %}
 
-## 3. Bind it
+{% step %}
+### Bind it
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -147,3 +153,5 @@ Pass a fixed pose for a known field feature, or a pose computed on the fly (from
 {% hint style="info" %}
 The pose is field-relative with the blue-alliance wall as the origin, `0°` facing the red alliance wall, the same convention `SwerveDrive.getPose()`/odometry already use. If you're computing poses per-alliance, flip them yourself for the red alliance; `driveToPose` does not.
 {% endhint %}
+{% endstep %}
+{% endstepper %}

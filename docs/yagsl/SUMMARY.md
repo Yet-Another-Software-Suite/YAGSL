@@ -1,6 +1,8 @@
 # Table of contents
 
 * [Welcome to YAGSL](README.md)
+* [Example Robots](example-robots.md)
+* [Upgrade a 2026 project to YAGSL 2027](upgrading/upgrade-from-2026.md)
 
 ## Get started
 
@@ -56,7 +58,6 @@
 
 ## Upgrading
 
-* [Upgrade a 2026 project to YAGSL 2027](upgrading/upgrade-from-2026.md)
 * [Schema changes](upgrading/schema-changes.md)
 * [Changelog](upgrading/changelog.md)
 
@@ -73,7 +74,6 @@
 ## Links and community
 
 * [Config Generator](https://config.yagsl.com)
-* [Example Code](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples)
 * [YAMS API Reference](https://yagsl.gitbook.io/yams/api-reference/java-reference)
 * [Discord](https://discord.gg/yass)
 * [Turkish Translation by 9024](https://callister.gitbook.io/yagsl-turkish)
