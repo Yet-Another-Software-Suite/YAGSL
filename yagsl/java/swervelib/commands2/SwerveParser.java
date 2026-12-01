@@ -1,5 +1,7 @@
 package swervelib.commands2;
 
+import java.io.File;
+import java.io.UncheckedIOException;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
@@ -19,30 +21,38 @@ public class SwerveParser extends swervelib.core.parser.SwerveParser
   }
 
   /**
-   * Create a {@link SwerveDrive} from the parsed JSON configuration.
+   * Read the swerve configuration in a directory and create a {@link SwerveDrive} from it.
    *
+   * @param directory         Directory holding {@code swervedrive.json} and its {@code modules} folder, such as
+   *                          {@code new File(Filesystem.getDeployDirectory(), "swerve/base")}.
    * @param swerveDriveConfig {@link SwerveDriveConfig} to apply to the created {@link SwerveDrive}.
    * @return Configured {@link SwerveDrive}.
+   * @throws UncheckedIOException if the directory or any of its configuration files can't be read.
    */
-  public static SwerveDrive createSwerveDrive(SwerveDriveConfig swerveDriveConfig)
+  public static SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig swerveDriveConfig)
   {
-    return createSwerveDriveDevices(swerveDriveConfig).swerveDrive();
+    return createSwerveDriveDevices(directory, swerveDriveConfig).swerveDrive();
   }
 
   /**
-   * Create a {@link SwerveDrive} from the parsed JSON configuration, exposing the raw vendor hardware devices created
-   * along the way (drive/azimuth motor controllers, absolute encoders, and the gyro) alongside it. Useful when code
-   * needs direct access to a vendor device for configuration that isn't exposed through
+   * Read the swerve configuration in a directory and create a {@link SwerveDrive} from it, exposing the raw vendor
+   * hardware devices created along the way (drive/azimuth motor controllers, absolute encoders, and the gyro) alongside
+   * it. Useful when code needs direct access to a vendor device for configuration that isn't exposed through
    * {@link yams.core.motorcontrollers.SmartMotorController} -- everything else should prefer
-   * {@link #createSwerveDrive(SwerveDriveConfig)}.
+   * {@link #createSwerveDrive(File, SwerveDriveConfig)}.
    *
+   * @param directory         Directory holding {@code swervedrive.json} and its {@code modules} folder, such as
+   *                          {@code new File(Filesystem.getDeployDirectory(), "swerve/base")}.
    * @param swerveDriveConfig {@link SwerveDriveConfig} to apply to the created {@link SwerveDrive}.
    * @return {@link SwerveDriveDevices} containing the configured {@link SwerveDrive} and every raw device created for
    * it.
+   * @throws UncheckedIOException if the directory or any of its configuration files can't be read.
    */
-  public static SwerveDriveDevices<SwerveDrive> createSwerveDriveDevices(SwerveDriveConfig swerveDriveConfig)
+  public static SwerveDriveDevices<SwerveDrive> createSwerveDriveDevices(File directory,
+                                                                        SwerveDriveConfig swerveDriveConfig)
   {
     SwerveDriveHardware hardware = buildSwerveDrive(
+        directory,
         swerveDriveConfig,
         () -> new SmartMotorControllerConfig(swerveDriveConfig.getSubsystem()));
     return new SwerveDriveDevices<>(new SwerveDrive(swerveDriveConfig), hardware.gyro(), hardware.modules());

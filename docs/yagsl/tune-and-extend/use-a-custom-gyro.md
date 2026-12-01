@@ -60,8 +60,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
         .withTelemetry("swerve", TelemetryVerbosity.HIGH)
         .withGyro(gyro::getRotation3d);
 
-    SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-    drive = SwerveParser.createSwerveDrive(cfg);
+    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
   }
 }
 ```
@@ -89,8 +88,7 @@ public class SwerveDriveMechanism implements Mechanism {
         .withTelemetry("swerve", TelemetryVerbosity.HIGH)
         .withGyro(gyro::getRotation3d);
 
-    SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-    drive = SwerveParser.createSwerveDrive(cfg);
+    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
   }
 }
 ```

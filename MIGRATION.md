@@ -371,15 +371,15 @@ SwerveDriveConfig cfg = new SwerveDriveConfig()
     .withRotationController(new PIDController(5, 0, 0))
     .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-SwerveParser.parse(directory);
-SwerveDrive drive = SwerveParser.createSwerveDrive(cfg);
+SwerveDrive drive = SwerveParser.createSwerveDrive(directory, cfg);
 ```
 
 For Commands v3, import the `commands3` classes and use `withMechanism(this)` instead of
 `withSubsystem(this)`.
 
-- `SwerveParser.parse(dir)` and `createSwerveDrive(cfg)` are static, and can't be chained.
-- `SwerveParser.createSwerveDriveDevices(cfg)` also returns the vendor devices YAGSL created: the
+- `SwerveParser.createSwerveDrive(dir, cfg)` is static: it reads the configuration directory and
+  creates the drive in one call. There is no `SwerveParser.parse(dir)` to call first.
+- `SwerveParser.createSwerveDriveDevices(dir, cfg)` also returns the vendor devices YAGSL created: the
   gyro, and each module's drive, angle and absolute encoder.
 - The old `maximumSpeed` and conversion factor arguments are gone. See
   [Behavior changes](#behavior-changes) for the maximum speed.
@@ -418,10 +418,11 @@ A Commands v3 `Mechanism` has no `periodic()`. Call `updateTelemetry()` from
 | `driveFieldOrientedAndRobotOriented(...)` | Removed. Add the two with `ChassisVelocities.toRobotRelative(...)` and `plus(...)`. |
 | `drive(ChassisSpeeds, SwerveModuleState[], Force[])` (PathPlanner) | `setRobotRelativeChassisSpeeds(ChassisVelocities, Force[])` |
 | `setModuleStates(SwerveModuleState[], boolean)` | `setSwerveModuleStates(SwerveModuleVelocity[])` |
-| `getPose()`, `resetOdometry(Pose2d)`, `zeroGyro()` | Same. `resetOdometry` also resets the gyro to the pose's heading. |
+| `getPose()`, `resetOdometry(Pose2d)` | Same. `resetOdometry` resets only the pose: the gyro keeps its reading. |
+| `zeroGyro()` | `zeroOdometryHeading()`, which turns the pose to face 0 and leaves the gyro alone. |
 | `getOdometryHeading()` | `getPose().getRotation()` |
 | `getYaw()`, `getPitch()`, `getRoll()`, `getGyroRotation3d()` | `getGyroRotation3d()` |
-| `getGyro()` | `createSwerveDriveDevices(cfg).gyro()` |
+| `getGyro()` | `createSwerveDriveDevices(dir, cfg).gyro()` |
 | `setGyro(Rotation3d)` | `resetOdometry(Pose2d)` |
 | `setGyroOffset(Rotation3d)` | `resetOdometry(Pose2d)`: the pose estimator keeps the offset between the gyro and the pose |
 | `addVisionMeasurement(...)`, `setVisionMeasurementStdDevs(...)` | Same |

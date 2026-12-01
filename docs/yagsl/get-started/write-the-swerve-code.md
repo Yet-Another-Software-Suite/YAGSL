@@ -40,8 +40,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
         .withRotationController(new PIDController(3, 0, 0))
         .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-    SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-    drive = SwerveParser.createSwerveDrive(cfg);
+    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
   }
 
   public SwerveInputStream getAngularVelocityStream(DoubleSupplier x, DoubleSupplier y,
@@ -56,10 +55,10 @@ public class SwerveDriveSubsystem extends SubsystemBase
     return run(() -> drive.setFieldRelativeChassisSpeeds(stream.get())).withName("Drive Field Relative");
   }
 
-  /** Zero the gyro heading. Bind this to a button combo for field recovery. */
-  public Command zeroGyro()
+  /** Zero the odometry heading. Bind this to a button combo for field recovery. */
+  public Command zeroOdometryHeading()
   {
-    return Commands.runOnce(drive::zeroGyro, this).withName("Zero Gyro");
+    return Commands.runOnce(drive::zeroOdometryHeading, this).withName("Zero Odometry Heading");
   }
 
   @Override
@@ -110,8 +109,7 @@ public class SwerveDriveMechanism implements Mechanism
         .withRotationController(new PIDController(3, 0, 0))
         .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-    SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-    drive = SwerveParser.createSwerveDrive(cfg);
+    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
   }
 
   /** The underlying YAMS SwerveDrive, used to build a SwerveInputStream. */
@@ -126,10 +124,10 @@ public class SwerveDriveMechanism implements Mechanism
     drive.setFieldRelativeChassisSpeeds(velocity);
   }
 
-  /** Zero the gyro heading. Bind this to a button combo for field recovery. */
-  public Command zeroGyro()
+  /** Zero the odometry heading. Bind this to a button combo for field recovery. */
+  public Command zeroOdometryHeading()
   {
-    return run(coroutine -> drive.zeroGyro()).named("Zero Gyro");
+    return run(coroutine -> drive.zeroOdometryHeading()).named("Zero Odometry Heading");
   }
 
   /** Call every loop. Commands v3 mechanisms have no periodic() hook of their own. */
@@ -224,8 +222,8 @@ public class RobotContainer
     // Utility mode is for live tuning: hold the drive idle so the default command doesn't fight it.
     RobotModeTriggers.utility().whileTrue(Commands.idle(swerve).withName("Live Tuning"));
 
-    // Zero the gyro with Menu + View. Use this if the field-relative heading drifts.
-    driverXbox.menu().and(driverXbox.view()).onTrue(swerve.zeroGyro());
+    // Zero the heading with Menu + View. Use this if the field-relative heading drifts.
+    driverXbox.menu().and(driverXbox.view()).onTrue(swerve.zeroOdometryHeading());
   }
 }
 ```
@@ -272,8 +270,8 @@ public class AngularVelocityTeleop implements OpMode
 
     RobotModeTriggers.teleop().whileTrue(driveCommand);
 
-    // Zero the gyro with Menu + View. Use this if the field-relative heading drifts.
-    driverXbox.menu().and(driverXbox.view()).onTrue(robot.swerve.zeroGyro());
+    // Zero the heading with Menu + View. Use this if the field-relative heading drifts.
+    driverXbox.menu().and(driverXbox.view()).onTrue(robot.swerve.zeroOdometryHeading());
   }
 }
 ```
@@ -281,7 +279,7 @@ public class AngularVelocityTeleop implements OpMode
 {% endtabs %}
 
 {% hint style="info" %}
-**Why bind `zeroGyro()` to a button combo?** Gyros can drift, or power on facing the wrong direction. A button combo (Menu + View, or both bumpers) lets the driver instantly re-align field-relative control without touching the Driver Station. Always bind this. It has saved matches. `zeroGyro()` is the same as YAMS's `zeroOdometryHeading()`: it turns the odometry's heading, which field-relative driving uses, to 0. The gyro itself keeps its reading.
+**Why bind `zeroOdometryHeading()` to a button combo?** Gyros can drift, or power on facing the wrong direction. A button combo (Menu + View, or both bumpers) lets the driver instantly re-align field-relative control without touching the Driver Station. Always bind this. It has saved matches. `zeroGyro()` is the same as YAMS's `zeroOdometryHeading()`: it turns the odometry's heading, which field-relative driving uses, to 0. The gyro itself keeps its reading.
 {% endhint %}
 
 Complete projects for both are in the [YAGSL examples](../../../examples).

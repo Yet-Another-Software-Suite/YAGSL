@@ -308,7 +308,7 @@ The others you are likely to meet: `Pose2d.kZero` and `Rotation2d.kZero` become 
 
 ### Creating the drive
 
-The drive is described by a `SwerveDriveConfig`, and the parser fills in the modules, the gyro and the maximum module speed. `parse` and `createSwerveDrive` are static and can't be chained.
+The drive is described by a `SwerveDriveConfig`, and the parser fills in the modules, the gyro and the maximum module speed. `createSwerveDrive` is static, and reads the configuration directory itself.
 
 ```java
 // Before (2026)
@@ -326,8 +326,7 @@ SwerveDriveConfig cfg = new SwerveDriveConfig()
     .withRotationController(new PIDController(5, 0, 0))
     .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-SwerveParser.parse(directory);
-SwerveDrive drive = SwerveParser.createSwerveDrive(cfg);
+SwerveDrive drive = SwerveParser.createSwerveDrive(directory, cfg);
 ```
 
 * Set the maximum chassis speed yourself. YAGSL works out the maximum module speed, but without `withMaximumChassisSpeed`, `SwerveInputStream` scales the joysticks to 4 m/s and 1 rotation per second.
@@ -383,7 +382,7 @@ drive.setGyroOffset(new Rotation3d());
 ```java
 // After (2027)
 Rotation2d heading = drive.getPose().getRotation();
-drive.resetOdometry(new Pose2d(drive.getPose().getTranslation(), Rotation2d.ZERO));
+drive.zeroOdometryHeading(); // or resetOdometry(pose) to set the whole pose
 ```
 
 `getGyroRotation3d()` returns the gyro's own attitude: its yaw is the heading, and its roll and pitch are the tilt. YAMS applies `gyroAxis` and `gyroInvert` to it, so check the heading increases counterclockwise before driving.
@@ -419,7 +418,7 @@ Heading, aim and translation-only control use the rotation PID from `SwerveDrive
 Cosine compensation slows a module's wheel while the module is still turning toward its angle, by the cosine of how far it has left to turn, so it doesn't push the robot the wrong way. YAGSL turns it on for every module, and the module files' `useCosineCompensator` is gone. To turn it off, set it on each module's config after creating the drive:
 
 ```java
-SwerveDrive drive = SwerveParser.createSwerveDrive(cfg);
+SwerveDrive drive = SwerveParser.createSwerveDrive(directory, cfg);
 
 // Turn cosine compensation off on every module.
 for (SwerveModule module : drive.getModules()) {
@@ -490,7 +489,8 @@ for (SwerveModule module : drive.getModules()) {
 **Gyro**
 
 * `setGyro(...)`, `setGyroOffset(...)` → `resetOdometry(Pose2d)`
-* `getGyro()` → [`createSwerveDriveDevices(cfg).gyro()`](#the-vendor-devices-yagsl-created)
+* `zeroGyro()` → `zeroOdometryHeading()`
+* `getGyro()` → [`createSwerveDriveDevices(directory, cfg).gyro()`](#the-vendor-devices-yagsl-created)
 
 **Encoders**
 
@@ -550,10 +550,10 @@ drive.setAzimuthAngles(Rotation2d.ZERO); // every wheel pointing forward
 
 ### The vendor devices YAGSL created
 
-`SwerveParser.createSwerveDriveDevices(cfg)` builds the drive like `createSwerveDrive(cfg)`, and also returns the vendor objects YAGSL created: the gyro, and each module's drive motor, angle motor and absolute encoder.
+`SwerveParser.createSwerveDriveDevices(directory, cfg)` builds the drive like `createSwerveDrive(directory, cfg)`, and also returns the vendor objects YAGSL created: the gyro, and each module's drive motor, angle motor and absolute encoder.
 
 ```java
-var devices = SwerveParser.createSwerveDriveDevices(cfg);
+var devices = SwerveParser.createSwerveDriveDevices(directory, cfg);
 SwerveDrive drive = devices.swerveDrive();
 Pigeon2 pigeon = (Pigeon2) devices.gyro();
 ```
@@ -584,7 +584,7 @@ SwerveInputStream input = SwerveInputStream.of(drive, () -> -controller.getLeftY
 * [ ] Install WPILib 2027 and the 2027 builds of your vendor libraries, and swap in the 2027 YAGSL vendordep.
 * [ ] Regenerate your `deploy/swerve` configuration with the config generator.
 * [ ] Apply the [import rules](#import-rules), and rename the WPILib swerve types.
-* [ ] Create the drive from a `SwerveDriveConfig` with `SwerveParser.parse(directory)` and `SwerveParser.createSwerveDrive(cfg)`, and set `withMaximumChassisSpeed`.
+* [ ] Create the drive from a `SwerveDriveConfig` with `SwerveParser.createSwerveDrive(directory, cfg)`, and set `withMaximumChassisSpeed`.
 * [ ] Call `drive.updateTelemetry()` every loop, and `drive.simIterate()` in simulation.
 * [ ] Replace `drive(...)` and `driveFieldOriented(...)` with `setRobotRelativeChassisSpeeds(...)` and `setFieldRelativeChassisSpeeds(...)`.
 * [ ] Read the heading from `getPose().getRotation()`, and replace gyro offsets with `resetOdometry(...)`.

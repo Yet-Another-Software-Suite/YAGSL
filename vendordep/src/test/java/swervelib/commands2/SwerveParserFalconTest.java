@@ -80,10 +80,10 @@ class SwerveParserFalconTest {
   @Test
   void falconModulesBuildOnTalonFX() {
     File dir = configDir.toFile();
-    SwerveParser.parse(dir);
     SubsystemBase subsystem = new SubsystemBase() {};
     SwerveDriveDevices<SwerveDrive> devices =
-        SwerveParser.createSwerveDriveDevices(new SwerveDriveConfig().withSubsystem(subsystem));
+        SwerveParser.createSwerveDriveDevices(
+            dir, new SwerveDriveConfig().withSubsystem(subsystem));
 
     assertNotNull(devices.swerveDrive());
     DCMotor falcon = DCMotor.getFalcon500(1);

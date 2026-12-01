@@ -192,5 +192,5 @@ Then tune the azimuth, then the drive. [Practice in simulation](../get-started/p
 | Gyro heading, absolute encoder | n/a                       | degrees                                   |
 
 {% hint style="info" %}
-The example README lists one known issue for this release: dashboard auto-align only drives correctly while the robot faces 0° (away from the blue driver station). Zero the gyro facing 0° before enabling `autoalign/enabled`. The `driveToPose` commands themselves are not affected.
+The example README lists one known issue for this release: dashboard auto-align only drives correctly while the robot faces 0° (away from the blue driver station). Zero the heading facing 0° before enabling `autoalign/enabled`. The `driveToPose` commands themselves are not affected.
 {% endhint %}

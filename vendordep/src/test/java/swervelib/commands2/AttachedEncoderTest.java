@@ -159,7 +159,6 @@ abstract class AttachedEncoderTest {
         working().containsKey(type) ^ failing().containsKey(type),
         type + " has to be working or failing");
     Path dir = writeConfig(type);
-    SwerveParser.parse(dir.toFile());
     SubsystemBase subsystem = new SubsystemBase() {};
     try {
       if (failing().containsKey(type)) {
@@ -168,7 +167,7 @@ abstract class AttachedEncoderTest {
                 Throwable.class,
                 () ->
                     SwerveParser.createSwerveDrive(
-                        new SwerveDriveConfig().withSubsystem(subsystem)));
+                        dir.toFile(), new SwerveDriveConfig().withSubsystem(subsystem)));
         Throwable cause = thrown;
         while (cause.getCause() != null && !(cause instanceof IllegalArgumentException)) {
           cause = cause.getCause();
@@ -180,7 +179,8 @@ abstract class AttachedEncoderTest {
       }
 
       SwerveDrive drive =
-          SwerveParser.createSwerveDrive(new SwerveDriveConfig().withSubsystem(subsystem));
+          SwerveParser.createSwerveDrive(
+              dir.toFile(), new SwerveDriveConfig().withSubsystem(subsystem));
       boolean feedback = working().get(type);
       for (SwerveModule module : drive.getModules()) {
         SmartMotorController azimuth = module.getAzimuthMotorController();

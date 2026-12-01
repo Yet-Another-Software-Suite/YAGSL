@@ -87,44 +87,35 @@ public class SwerveParser {
   }
 
   /**
-   * Parses a swerve configuration directory and creates a {@link SwerveParser}
-   * containing the parsed configuration.
+   * Read a swerve configuration directory into {@link #swerveDriveJson}, {@link #pidfPropertiesJson},
+   * {@link #physicalPropertiesJson} and {@link #moduleJsons}. Robot code doesn't call this: the command framework's
+   * {@code SwerveParser.createSwerveDrive(directory, config)} reads the directory itself. Package-private so the parser
+   * tests can check what was read.
    *
-   * @param directory the directory containing the swerve configuration files
-   * @return a {@link SwerveParser} containing the parsed configuration
-   * @throws UncheckedIOException if the directory or any of its configuration
-   *                              files
-   *                              cannot be read
+   * @param directory Directory holding {@code swervedrive.json} and its {@code modules} folder.
+   * @throws UncheckedIOException if the directory or any of its configuration files can't be read.
    */
-  public static SwerveParser parse(File directory) {
-    SwerveParser inst = new SwerveParser();
-
+  static void parse(File directory) {
+    checkDirectory(directory);
     try {
-      parseDirectory(directory);
+      swerveDriveJson = readJson(new File(directory, "swervedrive.json"), SwerveDriveJson.class);
+      var pidfFile = new File(directory, "modules/pidfproperties.json");
+      var simPidfFile = new File(directory, "modules/pidfproperties_sim.json");
+      if (simPidfFile.exists() && RobotBase.isSimulation()) {
+        pidfFile = simPidfFile;
+      }
+      pidfPropertiesJson = readJson(pidfFile, PIDFPropertiesJson.class);
+      physicalPropertiesJson = readJson(new File(directory, "modules/physicalproperties.json"),
+          PhysicalPropertiesJson.class);
+      moduleJsons = new ModuleJson[swerveDriveJson.modules.length];
+      for (int i = 0; i < moduleJsons.length; i++) {
+        moduleConfigs.put(swerveDriveJson.modules[i], i);
+        File moduleFile = new File(directory, "modules/" + swerveDriveJson.modules[i]);
+        assert moduleFile.exists();
+        moduleJsons[i] = readJson(moduleFile, ModuleJson.class);
+      }
     } catch (IOException e) {
       throw new UncheckedIOException("Failed to parse swerve directory: " + directory, e);
-    }
-
-    return inst;
-  }
-
-  public static void parseDirectory(File directory) throws IOException {
-    checkDirectory(directory);
-    swerveDriveJson = readJson(new File(directory, "swervedrive.json"), SwerveDriveJson.class);
-    var pidfFile = new File(directory, "modules/pidfproperties.json");
-    var simPidfFile = new File(directory, "modules/pidfproperties_sim.json");
-    if (simPidfFile.exists() && RobotBase.isSimulation()) {
-      pidfFile = simPidfFile;
-    }
-    pidfPropertiesJson = readJson(pidfFile, PIDFPropertiesJson.class);
-    physicalPropertiesJson = readJson(new File(directory, "modules/physicalproperties.json"),
-        PhysicalPropertiesJson.class);
-    moduleJsons = new ModuleJson[swerveDriveJson.modules.length];
-    for (int i = 0; i < moduleJsons.length; i++) {
-      moduleConfigs.put(swerveDriveJson.modules[i], i);
-      File moduleFile = new File(directory, "modules/" + swerveDriveJson.modules[i]);
-      assert moduleFile.exists();
-      moduleJsons[i] = readJson(moduleFile, ModuleJson.class);
     }
   }
 
@@ -155,18 +146,22 @@ public class SwerveParser {
   }
 
   /**
-   * Build the {@link SwerveModule}s and gyro from the parsed JSON configuration and apply them to the given
-   * {@link SwerveDriveConfig}, collecting the raw vendor hardware devices created along the way. The command-framework
-   * specific parsers create the {@code SwerveDrive} from the configured {@link SwerveDriveConfig} afterwards.
+   * Read the JSON configuration in a directory, build the {@link SwerveModule}s and gyro from it and apply them to the
+   * given {@link SwerveDriveConfig}, collecting the raw vendor hardware devices created along the way. The
+   * command-framework specific parsers create the {@code SwerveDrive} from the configured {@link SwerveDriveConfig}
+   * afterwards.
    *
+   * @param directory           Directory holding {@code swervedrive.json} and its {@code modules} folder.
    * @param swerveDriveConfig   {@link SwerveDriveConfig} to apply the modules, gyro, etc. to.
    * @param motorConfigSupplier Creates a new, empty {@link SmartMotorControllerConfig} bound to the swerve drive's
    *                            command-framework owner (Subsystem or Mechanism).
    * @param <C>                 {@link SmartMotorControllerConfig} type of the command framework.
    * @return {@link SwerveDriveHardware} containing the raw devices created for the swerve drive.
+   * @throws UncheckedIOException if the directory or any of its configuration files can't be read.
    */
   protected static <C extends SmartMotorControllerConfig<C>> SwerveDriveHardware buildSwerveDrive(
-      SwerveDriveConfig<?> swerveDriveConfig, Supplier<C> motorConfigSupplier) {
+      File directory, SwerveDriveConfig<?> swerveDriveConfig, Supplier<C> motorConfigSupplier) {
+    parse(directory);
     SwerveModule[] modules = new SwerveModule[swerveDriveJson.modules.length];
     SwerveModuleDevices[] moduleDevices = new SwerveModuleDevices[swerveDriveJson.modules.length];
     LinearVelocity maxModuleSpeed = null;
@@ -504,7 +499,7 @@ public class SwerveParser {
   }
 
   /**
-   * Raw hardware devices created by {@link #buildSwerveDrive(SwerveDriveConfig, Supplier)}.
+   * Raw hardware devices created by {@link #buildSwerveDrive(File, SwerveDriveConfig, Supplier)}.
    *
    * @param gyro    Raw gyro device (e.g. a {@code Pigeon2} instance), or {@code null} if the configured gyro type is
    *                {@code "custom"} (the caller is expected to supply/own their own gyro in that case).

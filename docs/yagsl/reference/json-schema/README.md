@@ -11,7 +11,7 @@ If you're setting up a robot for the first time, use the [Tutorial](../../get-st
 ```
 src/main/deploy
 └── swerve
-    └── base                       <- name is arbitrary, passed to `SwerveParser.parse(...)`
+    └── base                       <- name is arbitrary, passed to `SwerveParser.createSwerveDrive(...)`
         ├── swervedrive.json
         └── modules
             ├── frontleft.json
@@ -23,7 +23,7 @@ src/main/deploy
             └── pidfproperties_sim.json   (optional)
 ```
 
-`SwerveParser.parse(directory)` reads, in order:
+`SwerveParser.createSwerveDrive(directory, config)` reads, in order:
 
 1. `swervedrive.json`: top-level drive config, the gyro plus the list of module files.
 2. `modules/pidfproperties.json`: default PID + feedforward gains shared by every module. If `modules/pidfproperties_sim.json` also exists, it's used instead whenever `RobotBase.isSimulation()` is `true`, so you can tune sim and real gains independently.

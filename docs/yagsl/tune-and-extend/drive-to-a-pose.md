@@ -32,8 +32,7 @@ var cfg = new SwerveDriveConfig()
     .withRotationController(new PIDController(3, 0, 0))    // input: radians of heading error
     .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-drive = SwerveParser.createSwerveDrive(cfg);
+drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 ```
 {% endtab %}
 
@@ -52,8 +51,7 @@ var cfg = new SwerveDriveConfig()
     .withRotationController(new PIDController(3, 0, 0))    // input: radians of heading error
     .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-SwerveParser.parse(new File(Filesystem.getDeployDirectory(), "swerve/base"));
-drive = SwerveParser.createSwerveDrive(cfg);
+drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 ```
 {% endtab %}
 {% endtabs %}

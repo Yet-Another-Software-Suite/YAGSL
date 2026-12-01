@@ -48,7 +48,7 @@ alliance relative: pushing the left stick away from you drives away from your dr
 | **X** (hold)                  | `driveToPose`: drive to a demo point with PathPlanner's on-the-fly pathfinding                  |
 | **Y** (hold)                  | `driveToPoseYAMS`: drive straight to the same point with YAMS' `SwerveDrive.driveToPose`         |
 | **B** (hold)                  | Run the front-left module's SysId characterization routine                                      |
-| **Menu + View**               | Zero the gyro (the robot is now facing away from you)                                           |
+| **Menu + View**               | Zero the heading (the robot is now facing away from you)                                          |
 
 `X` and `Y` drive to the same placeholder pose (3m, 3m, 180°). Swap in a real target for your field.
 
