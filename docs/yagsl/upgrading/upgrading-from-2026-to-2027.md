@@ -66,10 +66,10 @@ To port the files by hand instead, see [The `swerve/` directory](#the-swerve-dir
 {% step %}
 ### Update the code
 
-1. Fix the imports, as in [Imports moved](#imports-moved) and [WPILib packages and types renamed](#wpilib-packages-and-types-renamed).
+1. Fix the imports with the [import rules](#import-rules), and rename the [WPILib types](#wpilib-types-renamed).
 2. Create the drive from a `SwerveDriveConfig`, as in [Creating the drive](#creating-the-drive), and set the maximum speed with `withMaximumChassisSpeed`.
 3. Call `drive.updateTelemetry()` every loop, as in [Update the drive every loop](#update-the-drive-every-loop).
-4. Change the driving, gyro and `SwerveInputStream` calls, as in the sections after it, and look up any other method in [Look up a renamed method](#look-up-a-renamed-method).
+4. Change the driving, gyro and `SwerveInputStream` calls, as in the sections after it, and any other method from [Renamed methods](#renamed-methods) and [Removed methods](#removed-methods).
 
 **Check it:** the project builds, and the robot drives in simulation.
 {% endstep %}
@@ -85,13 +85,58 @@ Your old PID gains don't carry over, because they were in each vendor's own unit
 
 ## Hardware
 
-YAGSL 2027 runs on the SystemCore, which has five CAN buses, `can_s0` to `can_s4`. Only brushless motors are supported.
+YAGSL 2027 runs on the SystemCore, which has five CAN buses, `can_s0` to `can_s4`. Only brushless motors are supported. Each device below shows its 2027 `type`, and the 2026 types it replaces.
 
-| Device | Supported in 2027 | Not supported |
-| --- | --- | --- |
-| Gyros | Pigeon 2.0 (`pigeon2_can`), Redux Canandgyro (`canandgyro_can`), NavX3 on CAN (`navx3_can`) or a SystemCore USB port (`navx3_usb`), and new: the SystemCore's own IMU (`systemcore_internal`) | Pigeon (gen 1); NavX and NavX2 on any port; ADIS16448, ADIS16470, ADXRS450 and analog gyros |
-| Motor controllers | TalonFX (Kraken X44, Kraken X60, Falcon 500), TalonFXS, SPARK MAX, SPARK Flex and Thrifty Nova, with a brushless motor | Talon SRX; SPARK MAX with a brushed motor |
-| Absolute encoders | CANcoder and Canandmag on CAN; an encoder in a SPARK MAX, SPARK Flex or Nova's data port, when that controller is the angle motor; a duty cycle or analog encoder in a SystemCore SmartIO port; and new: the Spline encoder on CAN | An SRX Mag Encoder through a Talon SRX; an analog encoder on a TalonFXS; an AndyMark hex bore encoder on CAN, `andymarkhexbore_can` (not yet: its DIO, analog and attached types work) |
+<table><thead><tr><th width="160">Device</th><th>Supported in 2027</th><th>Not supported</th></tr></thead><tbody>
+<tr><td>Gyros</td><td><ul>
+<li>Pigeon 2.0: <code>pigeon2_can</code> (was <code>pigeon2</code>)</li>
+<li>Redux Canandgyro: <code>canandgyro_can</code> (was <code>canandgyro</code>)</li>
+<li>NavX3 on CAN: <code>navx3_can</code> (was <code>navx3</code>). Its <code>canbus</code> is now used.</li>
+<li>NavX3 on a SystemCore USB port: <code>navx3_usb</code>, with the port (0 to 3) in <code>channel</code>. New.</li>
+<li>The SystemCore's own IMU: <code>systemcore_internal</code>. New.</li>
+<li>A gyro you read yourself: <code>custom</code>, given to <code>SwerveDriveConfig.withGyro(...)</code>. New.</li>
+</ul></td><td><ul>
+<li>Pigeon (gen 1): <code>pigeon</code></li>
+<li>NavX and NavX2 on any port: <code>navx</code>, <code>navx_spi</code>, <code>navx_i2c</code>, <code>navx_usb</code>, <code>navx_mxp_serial</code></li>
+<li>ADIS16448, ADIS16470 and ADXRS450: <code>adis16448</code>, <code>adis16470</code>, <code>adxrs450</code></li>
+<li>Analog gyros: <code>analog</code></li>
+</ul></td></tr>
+<tr><td>Motor controllers</td><td><ul>
+<li>TalonFX with a Kraken X60: <code>talonfx_krakenx60</code> (was <code>talonfx</code>, <code>krakenx60</code>, <code>krakenx60foc</code>)</li>
+<li>TalonFX with a Kraken X44: <code>talonfx_krakenx44</code> (was <code>krakenx44</code>)</li>
+<li>TalonFX with a Falcon 500: <code>talonfx_falcon</code> (was <code>falcon</code>, <code>falcon500</code>, <code>falcon500foc</code>)</li>
+<li>SPARK MAX: <code>sparkmax_neo</code> (was <code>neo</code>, <code>sparkmax</code>, <code>sparkmax_neo</code>), <code>sparkmax_neo550</code> (was <code>neo550</code>), <code>sparkmax_vortex</code>, <code>sparkmax_minion</code>, <code>sparkmax_pulsar</code></li>
+<li>SPARK Flex: <code>sparkflex_vortex</code> (was <code>sparkflex</code>, <code>sparkflex_vortex</code>), <code>sparkflex_neo</code>, <code>sparkflex_neo550</code>, <code>sparkflex_minion</code>, <code>sparkflex_pulsar</code></li>
+<li>TalonFXS: <code>talonfxs_neo</code>, <code>talonfxs_neo550</code>, <code>talonfxs_vortex</code>, <code>talonfxs_minion</code>, <code>talonfxs_pulsar</code></li>
+<li>Thrifty Nova: <code>nova_neo</code>, <code>nova_neo550</code>, <code>nova_vortex</code>, <code>nova_minion</code>, <code>nova_pulsar</code></li>
+</ul></td><td><ul>
+<li>Talon SRX: <code>talonsrx</code></li>
+<li>SPARK MAX with a brushed motor: <code>sparkmax_brushed</code></li>
+</ul></td></tr>
+<tr><td>Absolute encoders</td><td><ul>
+<li>CANcoder: <code>cancoder_can</code> (was <code>cancoder</code>)</li>
+<li>Canandmag on CAN: <code>canandmag_can</code> (was <code>canandmag_can</code>, <code>canandcoder_can</code>)</li>
+<li>Spline encoder on CAN: <code>splineencoder_can</code>. New.</li>
+<li>In the angle motor's data port (SPARK MAX, SPARK Flex or Nova):
+<ul>
+<li>REV Through Bore: <code>revthroughbore_attached</code> (was <code>integrated</code>, <code>attached</code>, <code>sparkflex_integrated</code>, <code>sparkflex_attached</code>, <code>thrifty_nova_rev</code>)</li>
+<li>Canandmag: <code>canandmag_attached</code> (was <code>canandmag</code>, <code>canandcoder</code>, <code>sparkflex_canandmag</code>, <code>sparkflex_canandcoder</code>, <code>thrifty_nova_redux</code>)</li>
+<li>Analog: <code>analog_attached</code> and <code>analog5v_attached</code> (was <code>sparkmax_analog</code>, <code>sparkmax_analog5v</code>)</li>
+<li>SRX Mag Encoder: <code>srxmag_attached</code> (was <code>thrifty_nova_srx_mag</code>)</li>
+<li>New: <code>thrifty_attached</code>, <code>dutycycle_attached</code></li>
+</ul></li>
+<li>In a SystemCore SmartIO port, with the port in <code>channel</code> (it was <code>id</code>):
+<ul>
+<li>Duty cycle: <code>revthroughbore_dio</code> (was <code>throughbore</code>, <code>rev_hex</code>, <code>dutycycle</code>, <code>ctre_mag</code>), <code>andymarkhexbore_dio</code> (was <code>am_mag</code>), and new: <code>canandmag_dio</code></li>
+<li>Analog: <code>thrifty_analog</code>, <code>srxmag_analog</code> or <code>andymarkhexbore_analog</code> (was <code>thrifty</code>, <code>ma3</code>, <code>analog</code>)</li>
+</ul></li>
+</ul></td><td><ul>
+<li>No encoder: <code>none</code>. Every module needs one.</li>
+<li>An SRX Mag Encoder through a Talon SRX</li>
+<li>An analog encoder on a TalonFXS</li>
+<li>An AndyMark hex bore encoder on CAN, <code>andymarkhexbore_can</code>, not yet. Its DIO, analog and attached types work.</li>
+</ul></td></tr>
+</tbody></table>
 
 * A TalonFX or TalonFXS can't read an attached absolute encoder.
 * To keep a gyro YAGSL doesn't support, use the `custom` type and read it in your own code. See [Use a custom gyro](../tune-and-extend/use-a-custom-gyro.md).
@@ -103,24 +148,17 @@ ReduxLib 2027 only opens devices through Linux SocketCAN, so a Canandgyro crashe
 
 ## The `swerve/` directory
 
-The config generator makes these files for you. This section is for porting them by hand, or for understanding what changed.
-
-The directory keeps its layout, minus `controllerproperties.json` (heading control moved to robot code, in [`SwerveInputStream`](#swerveinputstream)), plus an optional `modules/pidfproperties_sim.json` that replaces `pidfproperties.json` in simulation.
+The config generator makes these files for you. This section is for porting them by hand, or for understanding what changed. The directory keeps its layout, minus `controllerproperties.json` (heading control moved to [`SwerveInputStream`](#swerveinputstream) and `withRotationController`), plus an optional `modules/pidfproperties_sim.json`.
 
 {% hint style="danger" %}
 The parser ignores fields it doesn't know. An old file still loads, but every renamed field is silently dropped, and a missing `gyro`, `absoluteEncoder`, `inverted` or `location` fails at startup with a `NullPointerException`. Don't assume an old file works because it parses.
 {% endhint %}
 
-<details>
+### `swervedrive.json`
 
-<summary><code>swervedrive.json</code></summary>
-
-| 2026 | 2027 | Notes |
-| --- | --- | --- |
-| `imu: {type, id, canbus}` | `gyro: {type, id, canbus, channel}` | Renamed, with new [type strings](#device-types). `channel` is the USB port for `navx3_usb`. |
-| `invertedIMU` | `gyroInvert` | Renamed. Default `false`. |
-|  | `gyroAxis` | New. `"yaw"` (default), `"pitch"` or `"roll"`: the gyro axis used as the robot's heading. |
-| `modules` | `modules` | Unchanged. Each module's name is its file name without `.json`. |
+* `imu` is now `gyro`, with the new [type strings](#hardware). `channel` is the USB port for `navx3_usb`.
+* `invertedIMU` is now `gyroInvert`.
+* New: `gyroAxis`, `"yaw"` (the default), `"pitch"` or `"roll"`, the gyro axis that points up through the robot, for a gyro mounted on its side.
 
 ```json
 {
@@ -131,23 +169,13 @@ The parser ignores fields it doesn't know. An old file still loads, but every re
 }
 ```
 
-</details>
+### Module files
 
-<details>
-
-<summary>Module files (<code>frontleft.json</code> and the others)</summary>
-
-| 2026 | 2027 | Notes |
-| --- | --- | --- |
-| `drive`, `angle`: `{type, id, canbus}` | Same | New [type strings](#device-types). |
-| `encoder: {type, id, canbus}` | `absoluteEncoder: {type, id, channel, canbus}` | Renamed, and required. New [type strings](#device-types). DIO and analog encoders take their port in `channel`, not `id`. |
-| `absoluteEncoderOffset` | Same | Degrees, subtracted from the encoder reading, as before. |
-| `absoluteEncoderInverted` | Same | Default `false`. |
-|  | `absoluteEncoderGearRatio` | New. Default `1`. A reduction between the absolute encoder and the module, used when the module reads the encoder itself rather than through the angle motor controller. |
-| `conversionFactors: {drive: {gearRatio, diameter, factor}, angle: {gearRatio, factor}}` | `gearing: {drive: {gearRatio, diameter}, angle: {gearRatio}}` | Renamed, and `factor` is gone. Optional: it overrides `physicalproperties.json` for this module. `gearing.drive` replaces the shared drive gearing when its `gearRatio` isn't `0`, and a module that sets only `gearRatio` keeps the shared wheel diameter. |
-| `inverted: {drive, angle}` | Same |  |
-| `location: {front, left}` | Same | Inches from the robot's center. |
-| `useCosineCompensator` | Removed | Cosine compensation is always on; see [Behavior changes](#behavior-changes). |
+* `encoder` is now `absoluteEncoder`, and it's required. DIO and analog encoders take their port in `channel`, not `id`.
+* `conversionFactors` is now `gearing`, and `factor` is gone: give the gear ratio (X:1) and the wheel diameter in inches. It's optional, and overrides `physicalproperties.json` for this module.
+* New: `absoluteEncoderGearRatio`, default `1`, a reduction between the absolute encoder and the module, for an encoder the module reads itself.
+* `useCosineCompensator` is gone: see [Cosine compensation](#cosine-compensation).
+* `drive`, `angle`, `absoluteEncoderOffset` (degrees), `absoluteEncoderInverted`, `inverted` and `location` (inches) are unchanged, apart from the new type strings.
 
 ```json
 {
@@ -161,20 +189,12 @@ The parser ignores fields it doesn't know. An old file still loads, but every re
 }
 ```
 
-</details>
+### `modules/physicalproperties.json`
 
-<details>
-
-<summary><code>modules/physicalproperties.json</code></summary>
-
-| 2026 | 2027 | Notes |
-| --- | --- | --- |
-| `conversionFactors: {drive: {gearRatio, diameter, factor}, angle: {gearRatio, factor}}` | `gearing: {drive: {gearRatio, diameter}, angle: {gearRatio}}` | Renamed. `factor` is gone: give the gear ratio (X:1) and the wheel diameter in inches. |
-| `conversionFactor` (deprecated) | Removed |  |
-| `currentLimit: {drive, angle}` | `statorCurrentLimit: {drive, angle}` | Renamed. Default `40` and `20` A, as before, but now a stator limit on every motor controller. |
-| `rampRate: {drive, angle}` | Removed | No ramp is applied. The old default was 0.25 s. |
-| `optimalVoltage` | Removed | No voltage compensation is applied. The old default was 12 V. |
-| `friction`, `steerRotationalInertia`, `robotMass`, `wheelGripCoefficientOfFriction` | Removed | They configured the MapleSim simulation, which is gone. |
+* `conversionFactors` is now `gearing`, as in the module files. The deprecated `conversionFactor` is gone.
+* `currentLimit` is now `statorCurrentLimit`. The defaults are still `40` and `20` A, but it's now a stator limit on every motor controller. In 2026 it was a supply limit on a TalonFX or TalonFXS.
+* `rampRate` and `optimalVoltage` are gone: no ramp or voltage compensation is applied.
+* `friction`, `steerRotationalInertia`, `robotMass` and `wheelGripCoefficientOfFriction` are gone, with the MapleSim simulation they configured.
 
 ```json
 {
@@ -186,18 +206,12 @@ The parser ignores fields it doesn't know. An old file still loads, but every re
 }
 ```
 
-</details>
+### `modules/pidfproperties.json`
 
-<details>
-
-<summary><code>modules/pidfproperties.json</code></summary>
-
-| 2026 | 2027 | Notes |
-| --- | --- | --- |
-| `p`, `i`, `d` | Same | Different units: the closed loop outputs volts, from an error in rotations (meters for the drive). Retune them. |
-| `f` | Removed | It was not a general feedforward: SPARKs and the Nova ignored it, and the TalonFX and TalonFXS used it as kS. |
-| `iz`, `output: {min, max}` | Removed |  |
-|  | `s`, `v`, `a` | New. A `SimpleMotorFeedforward` for each motor, default `0`. When the drive's `v` is `0`, YAGSL works it out from the drive motor's free speed and gearing. |
+* `p`, `i` and `d` stay, in new units: the closed loop outputs volts, from an error in rotations (meters for the drive). Retune them.
+* `f` is gone: SPARKs and the Nova ignored it, and the TalonFX and TalonFXS used it as kS. So are `iz` and `output`.
+* New: `s`, `v` and `a`, a `SimpleMotorFeedforward` for each motor. When the drive's `v` is `0`, YAGSL works it out from the drive motor's free speed and gearing.
+* New: `pidfproperties_sim.json`, in the same format, replaces this file in simulation.
 
 ```json
 {
@@ -205,75 +219,6 @@ The parser ignores fields it doesn't know. An old file still loads, but every re
   "angle": { "p": 0, "i": 0, "d": 0, "s": 0, "v": 0, "a": 0 }
 }
 ```
-
-</details>
-
-### Device types
-
-Every `type` is now `<device>_<connection>`, or `<controller>_<motor>` for a motor controller, such as `pigeon2_can`, `sparkmax_neo` or `cancoder_can`. [Device Type Strings](../reference/json-schema/device-types.md) lists them all.
-
-<details>
-
-<summary>Old gyro types</summary>
-
-| 2026 | 2027 |
-| --- | --- |
-| `pigeon2` | `pigeon2_can` |
-| `canandgyro` | `canandgyro_can` |
-| `navx3` | `navx3_can`. Its `canbus` is now used. |
-|  | `navx3_usb`: a NavX3 on a SystemCore USB port, with the port (0 to 3) in `channel` |
-|  | `systemcore_internal`: the IMU built into the SystemCore |
-|  | `custom`: YAGSL builds no gyro, and you supply it with `SwerveDriveConfig.withGyro(...)` |
-
-</details>
-
-<details>
-
-<summary>Old motor controller types</summary>
-
-Controllers are `talonfx`, `talonfxs`, `sparkmax`, `sparkflex` and `nova`. Motors are `neo`, `neo2`, `neo550`, `vortex`, `minion`, `pulsar`, `krakenx44`, `krakenx60`, `falcon` and `falcon500`. A TalonFX only takes `krakenx44`, `krakenx60`, `falcon` and `falcon500`.
-
-| 2026 | 2027 |
-| --- | --- |
-| `neo`, `sparkmax`, `sparkmax_neo` | `sparkmax_neo` |
-| `neo550`, `sparkmax_neo550` | `sparkmax_neo550` |
-| `sparkmax_vortex`, `sparkmax_minion` | Same |
-| `sparkflex`, `sparkflex_vortex` | `sparkflex_vortex` |
-| `sparkflex_neo`, `sparkflex_neo550`, `sparkflex_minion` | Same |
-| `falcon`, `falcon500` | `talonfx_falcon` |
-| `talonfx`, `krakenx60` | `talonfx_krakenx60` |
-| `krakenx44` | `talonfx_krakenx44` |
-| `falcon500foc`, `krakenx60foc` | `talonfx_falcon` or `talonfx_krakenx60` |
-| `talonfxs_neo`, `talonfxs_neo550`, `talonfxs_vortex`, `talonfxs_minion` | Same |
-| `nova_neo`, `nova_neo550`, `nova_vortex`, `nova_minion` | Same |
-|  | `sparkmax_pulsar`, `sparkflex_pulsar`, `talonfxs_pulsar`, `nova_pulsar` |
-
-</details>
-
-<details>
-
-<summary>Old absolute encoder types</summary>
-
-`_attached` encoders plug into the angle motor controller's data port, and `_dio` and `_analog` encoders into a SystemCore SmartIO port, given in `channel`.
-
-| 2026 | 2027 |
-| --- | --- |
-| `cancoder` | `cancoder_can` |
-| `canandmag_can`, `canandcoder_can` | `canandmag_can` |
-| `integrated`, `attached`, `sparkflex_integrated`, `sparkflex_attached` | `revthroughbore_attached`, or the attached encoder's own type below |
-| `canandmag`, `canandcoder`, `sparkflex_canandmag`, `sparkflex_canandcoder` | `canandmag_attached` |
-| `sparkmax_analog` | `analog_attached` |
-| `sparkmax_analog5v` | `analog5v_attached` |
-| `thrifty_nova_rev` | `revthroughbore_attached` |
-| `thrifty_nova_redux` | `canandmag_attached` |
-| `thrifty_nova_srx_mag` | `srxmag_attached` |
-| `throughbore`, `rev_hex`, `dutycycle` (DIO, port in `id`) | `revthroughbore_dio`, port in `channel` |
-| `am_mag` (DIO) | `andymarkhexbore_dio` |
-| `ctre_mag` (DIO) | `revthroughbore_dio`: every `_dio` type reads a duty cycle encoder |
-| `thrifty`, `ma3`, `analog` (analog input, port in `id`) | `thrifty_analog`, `srxmag_analog` or `andymarkhexbore_analog`, port in `channel` |
-|  | `splineencoder_can`, `thrifty_attached`, `srxmag_attached`, `dutycycle_attached`, `canandmag_dio` |
-
-</details>
 
 ### CAN buses
 
@@ -290,20 +235,27 @@ In 2026 only CTRE devices read `canbus`. Now every device reads it the same way:
 
 * CTRE devices with an empty `canbus` are on `can_s0`, not Phoenix 6's SystemCore default `can_s2`. If yours are wired to `can_s2`, set `"canbus": "2"`.
 * REV, ThriftyBot and Studica devices only take a bus number or name.
-* A CTRE device on a CANivore keeps the CANivore's name.
 
 See [Put devices on a different CAN bus](../tune-and-extend/choose-a-can-bus.md).
 
 ## The code
 
-Each change below shows the 2026 code and what it becomes. [Look up a renamed method](#look-up-a-renamed-method) has every other rename.
+### Import rules
 
-### Imports moved
+`SwerveDrive` and `SwerveInputStream` moved to YAMS, and the parser has one package per command framework. Apply these rules in order, using `commands2` or `commands3` to match the vendordep you installed:
 
-`SwerveDrive` and `SwerveInputStream` moved to YAMS, and the parser has one package per command framework. Use `commands2` or `commands3` to match the vendordep you installed.
+1. `swervelib.parser.SwerveParser` becomes `swervelib.commands2.SwerveParser`.
+2. Every other `swervelib.parser.*` becomes `swervelib.core.parser.*`.
+3. `swervelib.SwerveDrive` and `swervelib.SwerveInputStream` become `yams.commands2.swerve.SwerveDrive` and `yams.commands2.swerve.SwerveInputStream`.
+4. `swervelib.SwerveModule` becomes `yams.core.mechanisms.swerve.SwerveModule`.
+5. The new `SwerveDriveConfig` comes from `yams.commands2.config`, `SwerveDriveTelemetryConfig` from `yams.core.telemetry`, and `TelemetryVerbosity` from `yams.core.telemetry.enums`.
+6. For WPILib, replace `edu.wpi.first.wpilibj2.command` with `org.wpilib.command2`, then `edu.wpi.first.` with `org.wpilib.`.
+
+Everything else in `swervelib` is gone: `SwerveController`, `SwerveDriveTest`, `math`, `imu`, `encoders`, `motors`, `simulation` and `telemetry`.
 
 ```java
 // Before (2026)
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import swervelib.SwerveDrive;
 import swervelib.SwerveInputStream;
 import swervelib.parser.SwerveParser;
@@ -311,16 +263,16 @@ import swervelib.parser.SwerveParser;
 
 ```java
 // After (2027)
+import org.wpilib.math.kinematics.ChassisVelocities;
 import swervelib.commands2.SwerveParser;
+import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
 import yams.commands2.swerve.SwerveInputStream;
 ```
 
-Any other `swervelib.parser.*` import becomes `swervelib.core.parser.*`, and `swervelib.SwerveModule` becomes `yams.core.mechanisms.swerve.SwerveModule`. The rest of `swervelib` is gone: `SwerveController`, `SwerveDriveTest`, `math`, `imu`, `encoders`, `motors`, `simulation` and `telemetry`.
+### WPILib types renamed
 
-### WPILib packages and types renamed
-
-Replace `edu.wpi.first.wpilibj2.command` with `org.wpilib.command2`, then `edu.wpi.first.` with `org.wpilib.`. The swerve types were renamed too:
+WPILib 2027 renamed the swerve types and their fields:
 
 ```java
 // Before (2026)
@@ -336,7 +288,7 @@ double forward = speeds.vx;
 SwerveModuleVelocity state = module.getState();
 ```
 
-The other renames you are likely to meet: `Pose2d.kZero` and `Rotation2d.kZero` become `Pose2d.ZERO` and `Rotation2d.ZERO`, `SwerveModulePosition.distanceMeters` becomes `distance`, `Translation2d.getAngle()` returns an `Optional<Rotation2d>`, and `DriverStation.getAlliance()` and `Alliance.Red` become `MatchState.getAlliance()` and `Alliance.RED`.
+The others you are likely to meet: `Pose2d.kZero` and `Rotation2d.kZero` become `Pose2d.ZERO` and `Rotation2d.ZERO`, `SwerveModulePosition.distanceMeters` becomes `distance`, `ChassisSpeeds.fromFieldRelativeSpeeds(...)` becomes `chassisVelocities.toRobotRelative(rotation)`, `Translation2d.getAngle()` returns an `Optional<Rotation2d>`, and `DriverStation.getAlliance()` and `Alliance.Red` become `MatchState.getAlliance()` and `Alliance.RED`.
 
 ### Creating the drive
 
@@ -351,7 +303,7 @@ SwerveDrive drive = new SwerveParser(directory).createSwerveDrive(maximumSpeed, 
 ```java
 // After (2027)
 SwerveDriveConfig cfg = new SwerveDriveConfig()
-    .withSubsystem(this)
+    .withSubsystem(this) // Commands v3: .withMechanism(this)
     .withStartingPose(startingPose)
     .withMaximumChassisSpeed(MetersPerSecond.of(4.5), RotationsPerSecond.of(1.5))
     .withTranslationController(new PIDController(5, 0, 0))
@@ -362,16 +314,14 @@ SwerveParser.parse(directory);
 SwerveDrive drive = SwerveParser.createSwerveDrive(cfg);
 ```
 
-On Commands v3, use `withMechanism(this)` in place of `withSubsystem(this)`. `SwerveDriveConfig` comes from `yams.commands2.config` (or `commands3`), and the telemetry classes from `yams.core.telemetry`. Don't set the modules, the gyro or the discretization time yourself. `SwerveParser.createSwerveDriveDevices(cfg)` also returns the vendor devices YAGSL created: see [Access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md). PathPlanner works with Commands v2 only; on Commands v3, use `driveToPose(...)`.
+* Set the maximum chassis speed yourself. YAGSL works out the maximum module speed, but without `withMaximumChassisSpeed`, `SwerveInputStream` scales the joysticks to 4 m/s and 1 rotation per second.
+* Don't set the modules, the gyro or the discretization time: the parser does.
+* Telemetry is set on the config. `SwerveDriveTelemetry.verbosity` still compiles, but does nothing. The levels are `LOW`, `MID` and `HIGH`, replacing `NONE`, `LOW`, `INFO`, `POSE`, `HIGH` and `MACHINE`, and the drive publishes under `Mechanisms/<telemetry name>`.
+* PathPlanner works with Commands v2 only. On Commands v3, use [`driveToPose(...)`](#driving-to-a-pose).
 
 ### Update the drive every loop
 
-The 2026 drive updated its odometry on its own thread. Now the pose only updates when you call `updateTelemetry()`.
-
-```java
-// Before (2026)
-// Nothing: the odometry thread updated the pose.
-```
+The 2026 drive updated its odometry on its own thread. Now the pose only updates when you call `updateTelemetry()`, so call it every loop, and `simIterate()` in simulation.
 
 ```java
 // After (2027), in the drive subsystem
@@ -388,9 +338,9 @@ public void simulationPeriodic() {
 
 A Commands v3 `Mechanism` has no `periodic()`: call `updateTelemetry()` from `Robot.robotPeriodic()`, and `simIterate()` from `Robot.simulationPeriodic()`.
 
-### Driving
+### Driving is closed loop, with a `ChassisVelocities`
 
-The driving methods take a `ChassisVelocities`, and open loop driving is gone.
+The driving methods take a `ChassisVelocities`, and open loop driving is gone: both motors always run closed loop.
 
 ```java
 // Before (2026)
@@ -406,7 +356,7 @@ drive.setRobotRelativeChassisSpeeds(robotRelativeSpeeds);
 
 ### The gyro
 
-Read the heading from the gyro's attitude or the pose, and set where the robot faces with the pose instead of a gyro offset.
+Read the heading from the pose, and set which way the robot faces with the pose instead of a gyro offset. The pose estimator keeps the offset between the gyro and the pose.
 
 ```java
 // Before (2026)
@@ -420,11 +370,11 @@ Rotation2d heading = drive.getPose().getRotation();
 drive.resetOdometry(new Pose2d(drive.getPose().getTranslation(), Rotation2d.ZERO));
 ```
 
-`getGyroRotation3d()` still returns the gyro's own attitude.
+`getGyroRotation3d()` returns the gyro's own attitude: its yaw is the heading, and its roll and pitch are the tilt. YAMS applies `gyroAxis` and `gyroInvert` to it, so check the heading increases counterclockwise before driving.
 
 ### `SwerveInputStream`
 
-Most of its methods gained a `with` prefix. `SwerveDrive.driveFieldOriented(...)` is gone: drive the stream's field relative speeds yourself.
+Its configuration methods gained a `with` prefix, and `SwerveDrive.driveFieldOriented(...)` is gone: drive the stream's field relative speeds yourself.
 
 ```java
 // Before (2026)
@@ -446,129 +396,131 @@ SwerveInputStream input = SwerveInputStream.of(drive, () -> -controller.getLeftY
 setDefaultCommand(run(() -> drive.setFieldRelativeChassisSpeeds(input.get())));
 ```
 
-Heading, aim and translation-only control use the rotation PID from `SwerveDriveConfig.withRotationController(...)`, which replaces `controllerproperties.json`'s `heading` PID, and throw if it isn't set.
+Heading, aim and translation-only control use the rotation PID from `SwerveDriveConfig.withRotationController(...)`, which replaces `controllerproperties.json`'s `heading` PID, and throw if it isn't set. There's no replacement for the old `SwerveController`'s slew rate limiters.
 
-### Look up a renamed method
+### Cosine compensation
 
-When the build can't find a method, look it up here.
+Cosine compensation slows a module's wheel while the module is still turning toward its angle, by the cosine of how far it has left to turn, so it doesn't push the robot the wrong way. YAGSL turns it on for every module, and the module files' `useCosineCompensator` is gone. To turn it off, set it on each module's config after creating the drive:
 
-<details>
+```java
+SwerveDrive drive = SwerveParser.createSwerveDrive(cfg);
 
-<summary><code>SwerveDrive</code></summary>
+// Turn cosine compensation off on every module.
+for (SwerveModule module : drive.getModules()) {
+  module.getConfig().withCosineCompensation(false);
+}
+```
 
-| 2026 | 2027 |
-| --- | --- |
-| `drive(ChassisSpeeds)`, `setChassisSpeeds(ChassisSpeeds)` | `setRobotRelativeChassisSpeeds(ChassisVelocities)` |
-| `driveFieldOriented(ChassisSpeeds)` | `setFieldRelativeChassisSpeeds(ChassisVelocities)` |
-| `drive(Translation2d, double, boolean fieldRelative, boolean isOpenLoop)` | Build a `ChassisVelocities` and call one of the two above. Open loop is gone. |
-| `drive(ChassisSpeeds, Translation2d centerOfRotation)` | `SwerveDriveConfig.withCenterOfRotation(...)` |
-| `driveFieldOrientedAndRobotOriented(...)` | Removed. Add the two with `ChassisVelocities.toRobotRelative(...)` and `plus(...)`. |
-| `drive(ChassisSpeeds, SwerveModuleState[], Force[])` (PathPlanner) | `setRobotRelativeChassisSpeeds(ChassisVelocities, Force[])` |
-| `setModuleStates(SwerveModuleState[], boolean)` | `setSwerveModuleStates(SwerveModuleVelocity[])` |
-| `getPose()`, `resetOdometry(Pose2d)`, `zeroGyro()` | Same. `resetOdometry` also resets the gyro to the pose's heading. |
-| `getOdometryHeading()` | `getPose().getRotation()` |
-| `getYaw()`, `getPitch()`, `getRoll()`, `getGyroRotation3d()` | `getGyroRotation3d()` |
-| `getGyro()` | `createSwerveDriveDevices(cfg).gyro()` |
-| `setGyro(Rotation3d)`, `setGyroOffset(Rotation3d)` | `resetOdometry(Pose2d)`: the pose estimator keeps the offset between the gyro and the pose |
-| `addVisionMeasurement(...)`, `setVisionMeasurementStdDevs(...)` | Same |
-| `getRobotVelocity()`, `getFieldVelocity()` | `getRobotRelativeSpeed()`, `getFieldRelativeSpeed()` |
-| `getStates()` | `getModuleStates()`. Also new: `getDesiredModuleStates()`, `getDesiredChassisSpeeds()`. |
-| `getModulePositions()`, `getModules()`, `lockPose()` | Same |
-| `getModuleMap()` | `getModule(String name)`, which returns an `Optional` |
-| `kinematics` | `getKinematics()` |
-| `field`, `postTrajectory(Trajectory)` | `getField2d()`, then `getObject(name).setTrajectory(...)` |
-| `setMotorIdleMode(boolean)` | Per motor: `module.getDriveMotorController().setZeroPower(MotorMode.BRAKE)` |
-| `setMaximumAttainableSpeeds(...)`, `setMaximumAllowableSpeeds(...)` | `SwerveDriveConfig.withMaximumChassisSpeed(...)`, `withMaximumModuleSpeed(...)` |
-| `getMaximumChassisVelocity()`, `getMaximumChassisAngularVelocity()` | `getConfig().getMaximumChassisLinearVelocity()`, `getMaximumChassisAngularVelocity()`, both `Optional` |
-| `setHeadingCorrection(...)`, `getSwerveController()` | Removed. Use `SwerveInputStream` heading control and `SwerveDriveConfig.withRotationController(...)`. |
-| `setChassisDiscretization(...)` | Set by the parser to 20 ms |
-| `setAngularVelocityCompensation(...)` | `SwerveDriveConfig.withGyroAngularVelocityScaleFactor(double)` |
-| `setCosineCompensator(boolean)` | Per module: `module.getConfig().withCosineCompensation(boolean)` |
-| `setModuleStateOptimization(boolean)` | `SwerveDriveConfig.withModuleStateOptimization(boolean)` |
-| `replaceSwerveModuleFeedforward(...)` | Per module: `module.getDriveMotorController().setFeedforward(kS, kV, kA, kG)` |
-| `pushOffsetsToEncoders()`, `restoreInternalOffset()`, `useExternalFeedbackSensor()`, `useInternalFeedbackSensor()` | Removed. The parser uses an absolute encoder attached to the angle motor controller as its feedback. |
-| `setModuleEncoderAutoSynchronize(...)`, `synchronizeModuleEncoders()` | Removed. `module.seedAzimuthEncoder()` reseeds a module's angle from its absolute encoder. |
-| `setAutoCenteringModules(boolean)`, `resetDriveEncoders()`, `setAngleMotorConversionFactor(...)`, `setDriveMotorConversionFactor(...)`, `updateCacheValidityPeriods(...)`, `setOdometryPeriod(...)`, `stopOdometryThread()` | Removed |
-| `getMapleSimDrive()`, `getSimulationDriveTrainPose()` | `getSimPose()` |
+`SwerveModule` comes from `yams.core.mechanisms.swerve`. The module reads the setting every loop, so it takes effect at once, and `true` turns it back on.
 
-New: the `driveToPose(Pose2d)` and `drive(Supplier<ChassisVelocities>)` commands, `driveToPoseSetpoint(...)`, `isNear(...)`, `setAzimuthAngles(Rotation2d)`, `stop()`, and `SwerveDriveConfig.withAntiTipping(...)`. See [Drive to a pose](../tune-and-extend/drive-to-a-pose.md).
+### Other behavior changes
 
-`drive(Supplier<ChassisVelocities>)` drives **robot-relative**, but `SwerveInputStream.get()` gives **field-relative** speeds. Drive a stream with `run(() -> drive.setFieldRelativeChassisSpeeds(stream.get()))`, as the examples do.
-
-</details>
-
-<details>
-
-<summary><code>SwerveModule</code></summary>
-
-| 2026 | 2027 |
-| --- | --- |
-| `getState()`, `getPosition()` | Same |
-| `setDesiredState(...)` | `setSwerveModuleState(SwerveModuleVelocity)` |
-| `setAngle(double)` | `setAzimuthAngle(Rotation2d)` |
-| `getDriveMotor()`, `getAngleMotor()` | `getDriveMotorController()`, `getAzimuthMotorController()` |
-| `getRawAbsolutePosition()` | `getRawAbsoluteEncoderAngle()` |
-| `getAbsolutePosition()` | `getConfig().getAbsoluteEncoderAngle()` |
-| `queueSynchronizeEncoders()` | `seedAzimuthEncoder()` |
-| `moduleNumber`, `configuration` | `getName()`, `getConfig()` |
-| `setAntiJitter(...)` | `getConfig().withVelocityDeadband(LinearVelocity)` |
-
-</details>
-
-<details>
-
-<summary><code>SwerveInputStream</code></summary>
-
-`SwerveInputStream` moved to YAMS, and most of its methods gained a `with` prefix.
-
-| 2026 | 2027 |
-| --- | --- |
-| `of(drive, x, y)` | Same. Also new: `of(drive, x, y, rotation)`. |
-| `copy()` | `clone()` |
-| `robotRelative(...)`, `allianceRelativeControl(...)` | `withRobotRelative(...)`, `withAllianceRelativeControl(...)` |
-| `translationHeadingOffset(...)` | `withTranslationHeadingOffset(Rotation2d[, BooleanSupplier])` |
-| `cubeRotationControllerAxis(...)`, `cubeTranslationControllerAxis(...)` | `withCubeRotationControllerAxis(...)`, `withCubeTranslationControllerAxis(...)` |
-| `withControllerRotationAxis(...)`, `withControllerHeadingAxis(...)` | Same |
-| `deadband(double)` | Same, or `withDeadband(double)` |
-| `scaleTranslation(...)`, `scaleRotation(...)` | `withScaleTranslation(...)`, `withScaleRotation(...)` |
-| `headingWhile(...)` | `withHeadingControl(BooleanSupplier)` |
-| `aim(...)` and `aimWhile(...)` | `withAim(Supplier<Pose2d>, BooleanSupplier)` |
-| `aimLookahead(...)`, `aimFeedforward(kS, kV, kA)`, `aimHeadingOffset(...)` | `withAimLookahead(...)`, `withAimFeedforward(SimpleMotorFeedforward)`, `withAimHeadingOffset(...)` |
-| `aimLock(Angle)` | Same |
-| `translationOnlyWhile(...)` | `withTranslationOnly(BooleanSupplier)` |
-| `translationOnlyHeading(...)` | Removed. The heading is captured when translation-only mode starts. |
-| `driveToPose(...)`, `driveToPoseEnabled(...)`, `atTargetPose(...)` | Removed. Use the `SwerveDrive.driveToPose(Pose2d)` command and `isNear(...)`. |
-
-Heading, aim and translation-only control use the rotation PID from `SwerveDriveConfig.withRotationController(...)`, which replaces `controllerproperties.json`'s `heading` PID. They throw if it isn't set. There's no replacement for the old `SwerveController`'s slew rate limiters.
-
-</details>
-
-### Behavior changes
-
-* **Closed loop only.** Open loop driving is gone: both motors always run closed loop.
-* **No odometry thread.** The pose only updates in `updateTelemetry()`; call it every loop.
-* **Maximum speed.** YAGSL works out the maximum module speed from the drive motor's free speed and gearing, but doesn't set a maximum chassis speed. Without `withMaximumChassisSpeed`, `SwerveInputStream` scales the joysticks to 4 m/s and 1 rotation per second.
 * **Current limits.** `statorCurrentLimit` is a stator limit on every motor controller. In 2026 `currentLimit` was a supply limit on a TalonFX or TalonFXS, and the smart current limit on a SPARK.
 * **No ramp and no voltage compensation.** The old 0.25 s ramp and 12 V compensation are gone.
 * **Drive feedforward.** When the drive's `v` is `0`, kV is 12 V divided by the wheel's speed at the motor's free speed. In 2026 it was 12 V divided by the maximum speed you passed in. The angle motor gets no automatic feedforward.
-* **Cosine compensation** is always on. Robot code can turn it off per module with `module.getConfig().withCosineCompensation(false)`.
 * **Idle modes.** Drive motors coast and angle motors brake.
 * **Absolute encoder feedback.** An absolute encoder attached to the angle motor controller, or a CANcoder with a TalonFX or TalonFXS angle motor, becomes the motor controller's feedback sensor. The exception is `analog_attached` or `analog5v_attached` on a SPARK, which YAMS can't use as feedback. Other encoders are read by the module.
-* **Gyro.** YAMS applies `gyroAxis` and `gyroInvert` to the gyro's full 3D attitude. Check that the heading increases counterclockwise before driving.
-* **Telemetry.** The drive publishes to NetworkTables under `Mechanisms/<telemetry name>` and logs to a DataLog. The verbosity levels are `LOW`, `MID` and `HIGH`, replacing `NONE`, `LOW`, `INFO`, `POSE`, `HIGH` and `MACHINE`.
-* **Simulation.** MapleSim is gone. YAMS simulates each motor with its vendor's simulation, and the examples add a simulated battery. `pidfproperties_sim.json` holds simulation gains.
+* **Simulation.** MapleSim is gone. YAMS simulates each motor with its vendor's simulation, and the examples add a simulated battery.
 * **Validation.** The old warnings for CAN IDs above 40 and for a module at the robot's center are gone.
+
+### Renamed methods
+
+| 2026 | 2027 |
+| --- | --- |
+| `drive(ChassisSpeeds)`, `setChassisSpeeds(...)`, `driveFieldOriented(...)` | `setRobotRelativeChassisSpeeds(...)`, `setFieldRelativeChassisSpeeds(...)` |
+| `setModuleStates(...)`, `getStates()` | `setSwerveModuleStates(...)`, `getModuleStates()` |
+| `getRobotVelocity()`, `getFieldVelocity()` | `getRobotRelativeSpeed()`, `getFieldRelativeSpeed()` |
+| `getYaw()`, `getPitch()`, `getRoll()`, `getOdometryHeading()` | `getGyroRotation3d()`, and `getPose().getRotation()` for the heading |
+| `kinematics`, `field`, `getModuleMap()` | `getKinematics()`, `getField2d()`, `getModule(String)` |
+| `getMapleSimDrive()`, `getSimulationDriveTrainPose()` | `getSimPose()` |
+| `SwerveModule`: `setDesiredState(...)`, `setAngle(double)` | `setSwerveModuleState(...)`, `setAzimuthAngle(Rotation2d)` |
+| `SwerveModule`: `getDriveMotor()`, `getAngleMotor()`, `moduleNumber`, `configuration` | `getDriveMotorController()`, `getAzimuthMotorController()`, `getName()`, `getConfig()` |
+| `SwerveModule`: `getRawAbsolutePosition()`, `queueSynchronizeEncoders()` | `getRawAbsoluteEncoderAngle()`, `seedAzimuthEncoder()` |
+| `SwerveInputStream`: `deadband`, `scaleTranslation`, `allianceRelativeControl` and the other settings | The same names with `with` in front: `withDeadband`, `withScaleTranslation`, `withAllianceRelativeControl` |
+| `SwerveInputStream`: `copy()`, `headingWhile(...)`, `aim(...)`/`aimWhile(...)`, `translationOnlyWhile(...)` | `clone()`, `withHeadingControl(...)`, `withAim(...)`, `withTranslationOnly(...)` |
+
+### Removed methods
+
+* **Settings that moved to `SwerveDriveConfig`:** `setMaximumAttainableSpeeds(...)` and `setMaximumAllowableSpeeds(...)` (`withMaximumChassisSpeed`, `withMaximumModuleSpeed`), `drive(ChassisSpeeds, Translation2d)` (`withCenterOfRotation`), `setAngularVelocityCompensation(...)` (`withGyroAngularVelocityScaleFactor`), `setModuleStateOptimization(...)` (`withModuleStateOptimization`), and `setHeadingCorrection(...)` (`SwerveInputStream` heading control with `withRotationController`). `setChassisDiscretization(...)` is set by the parser to 20 ms.
+* **Per motor now:** `setMotorIdleMode(boolean)` and `replaceSwerveModuleFeedforward(...)`. Use `module.getDriveMotorController().setZeroPower(MotorMode.BRAKE)` and `setFeedforward(kS, kV, kA, kG)`.
+* **Gyro:** `setGyro(...)` and `setGyroOffset(...)`, replaced by `resetOdometry(Pose2d)`, and `getGyro()`, replaced by [`createSwerveDriveDevices(cfg).gyro()`](#the-vendor-devices-yagsl-created).
+* **Encoders:** `pushOffsetsToEncoders()`, `restoreInternalOffset()`, `useExternalFeedbackSensor()`, `useInternalFeedbackSensor()`, `setModuleEncoderAutoSynchronize(...)` and `synchronizeModuleEncoders()`. The parser chooses the feedback sensor, and `module.seedAzimuthEncoder()` reseeds a module from its absolute encoder.
+* **Gone with no replacement:** `driveFieldOrientedAndRobotOriented(...)` (add the two with `ChassisVelocities.toRobotRelative(...)` and `plus(...)`), `postTrajectory(...)` (use `getField2d().getObject(name).setTrajectory(...)`), `setCosineCompensator(...)` (see [Cosine compensation](#cosine-compensation)), `getSwerveController()`, `setAutoCenteringModules(...)`, `resetDriveEncoders()`, the conversion factor setters, `updateCacheValidityPeriods(...)`, `setOdometryPeriod(...)` and `stopOdometryThread()`.
+* **`SwerveInputStream`:** `translationOnlyHeading(...)` (the heading is captured when translation-only mode starts), `aimLock(...)`, and `driveToPose(...)`, `driveToPoseEnabled(...)` and `atTargetPose(...)` (use [`driveToPose(...)`](#driving-to-a-pose) on the drive).
+
+## New methods
+
+### Driving to a pose
+
+`driveToPose(Pose2d)` is a command that drives to a pose with the translation and rotation controllers until it's interrupted. `driveToPose(Pose2d, Distance, Angle)` ends once the robot is within the tolerances, so it can be part of a sequence. `isNear(Pose2d, Distance, Angle)` checks the same tolerances, and `driveToPoseSetpoint(Pose2d)` returns the speeds toward the pose for your own command.
+
+```java
+driver.a().whileTrue(drive.driveToPose(new Pose2d(2, 4, Rotation2d.ZERO)));
+driver.b().onTrue(drive.driveToPose(new Pose2d(2, 4, Rotation2d.ZERO), Centimeters.of(5), Degrees.of(3)));
+```
+
+See [Drive to a pose](../tune-and-extend/drive-to-a-pose.md).
+
+### The `drive(...)` command
+
+`drive(Supplier<ChassisVelocities>)` is a command that drives with **robot relative** speeds until it's interrupted. `SwerveInputStream.get()` gives **field relative** speeds, so drive a stream with `run(() -> drive.setFieldRelativeChassisSpeeds(stream.get()))`, as the examples do.
+
+```java
+autoCommand = drive.drive(() -> new ChassisVelocities(1.0, 0, 0)).withTimeout(2); // forward for 2 s
+```
+
+### Stopping, and pointing the wheels
+
+`stop()` commands zero speed with the closed loop, so the wheels hold still. `lockPose()` still turns the wheels into an X. New: `setAzimuthAngles(Rotation2d)` turns every module to one angle without driving.
+
+```java
+drive.setAzimuthAngles(Rotation2d.ZERO); // every wheel pointing forward
+```
+
+### What the drive was asked to do
+
+`getDesiredChassisSpeeds()` and `getDesiredModuleStates()` return the last speeds and module states asked for, next to the measured `getRobotRelativeSpeed()` and `getModuleStates()`. Graph them together to see how closely the drive follows.
+
+### The vendor devices YAGSL created
+
+`SwerveParser.createSwerveDriveDevices(cfg)` builds the drive like `createSwerveDrive(cfg)`, and also returns the vendor objects YAGSL created: the gyro, and each module's drive motor, angle motor and absolute encoder.
+
+```java
+var devices = SwerveParser.createSwerveDriveDevices(cfg);
+SwerveDrive drive = devices.swerveDrive();
+Pigeon2 pigeon = (Pigeon2) devices.gyro();
+```
+
+See [Access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
+
+### Anti-tipping
+
+`SwerveDriveConfig.withAntiTipping(kP, threshold, maxCorrectionSpeed)` drives the robot back under itself when its pitch or roll, from the gyro, passes the threshold.
+
+```java
+cfg.withAntiTipping(MetersPerSecond.of(2), Degrees.of(8), MetersPerSecond.of(1));
+```
+
+### Heading from a supplier
+
+`SwerveInputStream.withHeading(Supplier<Angle>)` turns the robot to a heading you supply, such as toward a game piece, using the rotation controller. `SwerveInputStream.of(drive, x, y, rotation)` takes the rotation axis in the same call as the translation axes.
+
+```java
+SwerveInputStream input = SwerveInputStream.of(drive, () -> -controller.getLeftY(), () -> -controller.getLeftX(), () -> -controller.getRightX())
+    .withHeading(() -> Degrees.of(90))
+    .withHeadingControl(controller.y());
+```
 
 ## Quick checklist
 
+* [ ] Replace any unsupported hardware, and give every module an absolute encoder.
 * [ ] Install WPILib 2027 and the 2027 builds of your vendor libraries, and swap in the 2027 YAGSL vendordep.
 * [ ] Regenerate your `deploy/swerve` configuration with the config generator.
-* [ ] Change the `swervelib` imports to their `swervelib.commands2` (or `commands3`), `swervelib.core` and `yams` packages.
-* [ ] Replace `edu.wpi.first.*` with `org.wpilib.*`, and `ChassisSpeeds`/`SwerveModuleState` with `ChassisVelocities`/`SwerveModuleVelocity`.
+* [ ] Apply the [import rules](#import-rules), and rename the WPILib swerve types.
 * [ ] Create the drive from a `SwerveDriveConfig` with `SwerveParser.parse(directory)` and `SwerveParser.createSwerveDrive(cfg)`, and set `withMaximumChassisSpeed`.
 * [ ] Call `drive.updateTelemetry()` every loop, and `drive.simIterate()` in simulation.
 * [ ] Replace `drive(...)` and `driveFieldOriented(...)` with `setRobotRelativeChassisSpeeds(...)` and `setFieldRelativeChassisSpeeds(...)`.
 * [ ] Read the heading from `getPose().getRotation()`, and replace gyro offsets with `resetOdometry(...)`.
 * [ ] Add the `with` prefix to the `SwerveInputStream` methods, and set `withRotationController(...)` if you use heading or aim control.
-* [ ] Look up any other method the build can't find in [Look up a renamed method](#look-up-a-renamed-method).
+* [ ] Change any other method the build can't find, from [Renamed methods](#renamed-methods) and [Removed methods](#removed-methods).
 * [ ] Retune the drive and check it on the robot.
