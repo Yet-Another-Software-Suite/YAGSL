@@ -175,25 +175,25 @@ In a module's JSON file, "Angle motor" is `inverted.angle`, "Drive motor" is `in
 
 | Vendor      | Module                                     | Angle motor | Absolute encoder | Drive motor |
 | ----------- | ------------------------------------------ | ----------- | ---------------- | ----------- |
-| SDS         | MK4                                        | —           | —                | Inverted    |
-| SDS         | MK4i                                       | Inverted    | —                | Inverted    |
-| SDS         | MK4n                                       | Inverted    | —                | Inverted    |
-| SDS         | MK4c                                       | —           | —                | Inverted    |
-| SDS         | MK5i                                       | —           | —                | Inverted    |
-| SDS         | MK5n                                       | —           | —                | Inverted    |
-| REV         | MAXSwerve                                  | —           | Inverted         | —           |
-| REV         | EasySwerve (Motors on bottom)              | —           | —                | Inverted    |
-| REV         | EasySwerve (Motors on top)                 | Inverted    | —                | —           |
-| REV         | EasySwerve, Spiky Wheel (Motors on bottom) | —           | —                | Inverted    |
-| REV         | EasySwerve, Spiky Wheel (Motors on top)    | Inverted    | —                | —           |
-| Thrifty Bot | Thrifty Swerve                             | —           | —                | Inverted    |
-| WCP         | Swerve X2 (Standard)                       | —           | —                | Inverted    |
-| WCP         | Swerve X2i / X2c                           | Inverted    | —                | Inverted    |
-| WCP         | Swerve X2t                                 | —           | —                | Inverted    |
-| WCP         | Swerve X2S / X2St                          | —           | Inverted         | Inverted    |
-| WCP         | Swerve X                                   | Inverted    | —                | Inverted    |
-| WCP         | Swerve X Flipped                           | Inverted    | —                | Inverted    |
-| WCP         | Swerve XS                                  | —           | Inverted         | —           |
+| SDS         | MK4                                        | Not inverted           | Not inverted                | Inverted    |
+| SDS         | MK4i                                       | Inverted    | Not inverted                | Inverted    |
+| SDS         | MK4n                                       | Inverted    | Not inverted                | Inverted    |
+| SDS         | MK4c                                       | Not inverted           | Not inverted                | Inverted    |
+| SDS         | MK5i                                       | Not inverted           | Not inverted                | Inverted    |
+| SDS         | MK5n                                       | Not inverted           | Not inverted                | Inverted    |
+| REV         | MAXSwerve                                  | Not inverted           | Inverted         | Not inverted           |
+| REV         | EasySwerve (Motors on bottom)              | Not inverted           | Not inverted                | Inverted    |
+| REV         | EasySwerve (Motors on top)                 | Inverted    | Not inverted                | Not inverted           |
+| REV         | EasySwerve, Spiky Wheel (Motors on bottom) | Not inverted           | Not inverted                | Inverted    |
+| REV         | EasySwerve, Spiky Wheel (Motors on top)    | Inverted    | Not inverted                | Not inverted           |
+| Thrifty Bot | Thrifty Swerve                             | Not inverted           | Not inverted                | Inverted    |
+| WCP         | Swerve X2 (Standard)                       | Not inverted           | Not inverted                | Inverted    |
+| WCP         | Swerve X2i / X2c                           | Inverted    | Not inverted                | Inverted    |
+| WCP         | Swerve X2t                                 | Not inverted           | Not inverted                | Inverted    |
+| WCP         | Swerve X2S / X2St                          | Not inverted           | Inverted         | Inverted    |
+| WCP         | Swerve X                                   | Inverted    | Not inverted                | Inverted    |
+| WCP         | Swerve X Flipped                           | Inverted    | Not inverted                | Inverted    |
+| WCP         | Swerve XS                                  | Not inverted           | Inverted         | Not inverted           |
 
 They're a starting point, not a guarantee: check every module with [Determine inversion](../fix-a-problem/determine-inversion.md) before you drive.
 

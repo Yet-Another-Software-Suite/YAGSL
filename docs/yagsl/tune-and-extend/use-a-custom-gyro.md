@@ -132,7 +132,7 @@ import yams.core.mechanisms.config.enums.GyroAxis;
 {% step %}
 ### Verify it
 
-Follow the normal [gyro CCW+ check](../fix-a-problem/determine-inversion.md#2-confirm-the-gyro-reads-ccw). `Mechanisms/swerve/gyro` in NetworkTables still populates and behaves exactly like a parser-built gyro, since YAMS only ever sees a `Supplier<Rotation3d>` regardless of where it came from. If it increases while the robot rotates counter-clockwise, you're done; if not, flip `withGyroInverted(...)` from step 3 rather than `gyroInvert` in the JSON (which, again, is ignored).
+Follow the normal [gyro CCW+ check](../fix-a-problem/determine-inversion.md#confirm-the-gyro-reads-ccw). `Mechanisms/swerve/gyro` in NetworkTables still populates and behaves exactly like a parser-built gyro, since YAMS only ever sees a `Supplier<Rotation3d>` regardless of where it came from. If it increases while the robot rotates counter-clockwise, you're done; if not, flip `withGyroInverted(...)` from step 3 rather than `gyroInvert` in the JSON (which, again, is ignored).
 
 In your own code, read the robot's attitude back with `drive.getGyroRotation3d()`, which has the axis, inversion and offset applied. For just the heading, use `drive.getGyroRotation3d().toRotation2d()`. (`SwerveDrive.getGyroAngle()` no longer exists.)
 
