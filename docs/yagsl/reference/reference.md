@@ -9,4 +9,4 @@ Lookup material: exact JSON field names and types, supported hardware, and the Y
 * [Vendordeps and offline install](vendordep-installation.md): what each YAGSL vendordep contains, pinning a release, offline installs, and which vendor library each device type needs.
 * [API Reference](api-reference.md): the `swervelib` packages, the `SwerveParser` entry points, and where to find docs for `SwerveDrive`, `SwerveModule`, and friends (they're YAMS classes).
 
-Upgrading from an older YAGSL? See [Upgrade a 2026 project to YAGSL 2027](../upgrading/upgrade-from-2026.md) and the [Changelog](../upgrading/changelog.md).
+Upgrading from an older YAGSL? See [Upgrading from 2026 to 2027](../upgrading/upgrade-from-2026.md) and the [Changelog](../upgrading/changelog.md).
