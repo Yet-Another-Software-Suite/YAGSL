@@ -66,10 +66,10 @@ To port the files by hand instead, see [The `swerve/` directory](#the-swerve-dir
 {% step %}
 ### Update the code
 
-1. Fix the imports, as in [Packages and renamed types](#packages-and-renamed-types).
+1. Fix the imports, as in [Imports moved](#imports-moved) and [WPILib packages and types renamed](#wpilib-packages-and-types-renamed).
 2. Create the drive from a `SwerveDriveConfig`, as in [Creating the drive](#creating-the-drive), and set the maximum speed with `withMaximumChassisSpeed`.
-3. Call `drive.updateTelemetry()` every loop, as in [Updating every loop](#updating-every-loop).
-4. Change the methods that were renamed: look each one up in [Methods](#methods).
+3. Call `drive.updateTelemetry()` every loop, as in [Update the drive every loop](#update-the-drive-every-loop).
+4. Change the driving, gyro and `SwerveInputStream` calls, as in the sections after it, and look up any other method in [Look up a renamed method](#look-up-a-renamed-method).
 
 **Check it:** the project builds, and the robot drives in simulation.
 {% endstep %}
@@ -105,7 +105,7 @@ ReduxLib 2027 only opens devices through Linux SocketCAN, so a Canandgyro crashe
 
 The config generator makes these files for you. This section is for porting them by hand, or for understanding what changed.
 
-The directory keeps its layout, minus `controllerproperties.json` (heading control moved to robot code, in [`SwerveInputStream`](#methods)), plus an optional `modules/pidfproperties_sim.json` that replaces `pidfproperties.json` in simulation.
+The directory keeps its layout, minus `controllerproperties.json` (heading control moved to robot code, in [`SwerveInputStream`](#swerveinputstream)), plus an optional `modules/pidfproperties_sim.json` that replaces `pidfproperties.json` in simulation.
 
 {% hint style="danger" %}
 The parser ignores fields it doesn't know. An old file still loads, but every renamed field is silently dropped, and a missing `gyro`, `absoluteEncoder`, `inverted` or `location` fails at startup with a `NullPointerException`. Don't assume an old file works because it parses.
@@ -296,52 +296,60 @@ See [Put devices on a different CAN bus](../tune-and-extend/choose-a-can-bus.md)
 
 ## The code
 
-### Packages and renamed types
+Each change below shows the 2026 code and what it becomes. [Look up a renamed method](#look-up-a-renamed-method) has every other rename.
 
-Change the YAGSL imports with these rules:
+### Imports moved
 
-| 2026 | 2027 |
-| --- | --- |
-| `swervelib.parser.SwerveParser` | `swervelib.commands2.SwerveParser` (or `commands3`) |
-| any other `swervelib.parser.*` | `swervelib.core.parser.*` |
-| `swervelib.SwerveDrive`, `swervelib.SwerveInputStream` | `yams.commands2.swerve.SwerveDrive`, `yams.commands2.swerve.SwerveInputStream` (or `yams.commands3`) |
-| `swervelib.SwerveModule` | `yams.core.mechanisms.swerve.SwerveModule` |
+`SwerveDrive` and `SwerveInputStream` moved to YAMS, and the parser has one package per command framework. Use `commands2` or `commands3` to match the vendordep you installed.
 
-Everything else in `swervelib` is gone: `SwerveController`, `SwerveDriveTest`, `math`, `imu`, `encoders`, `motors`, `simulation` and `telemetry`. Set telemetry on the `SwerveDriveConfig` instead of `SwerveDriveTelemetry.verbosity` (which still compiles, but does nothing).
+```java
+// Before (2026)
+import swervelib.SwerveDrive;
+import swervelib.SwerveInputStream;
+import swervelib.parser.SwerveParser;
+```
 
-For WPILib, replace `edu.wpi.first.wpilibj2.command` with `org.wpilib.command2`, then `edu.wpi.first.` with `org.wpilib.`. The swerve types were renamed too:
+```java
+// After (2027)
+import swervelib.commands2.SwerveParser;
+import yams.commands2.swerve.SwerveDrive;
+import yams.commands2.swerve.SwerveInputStream;
+```
 
-| WPILib 2026 | WPILib 2027 |
-| --- | --- |
-| `ChassisSpeeds` (`vxMetersPerSecond`, `vyMetersPerSecond`, `omegaRadiansPerSecond`) | `ChassisVelocities` (`vx`, `vy`, `omega`) |
-| `ChassisSpeeds.fromFieldRelativeSpeeds(...)` | `chassisVelocities.toRobotRelative(rotation)` |
-| `SwerveModuleState` (`speedMetersPerSecond`, `angle`) | `SwerveModuleVelocity` (`velocity`, `angle`) |
-| `SwerveModulePosition.distanceMeters` | `SwerveModulePosition.distance` |
-| `toSwerveModuleStates`, `toChassisSpeeds`, `desaturateWheelSpeeds` | `toSwerveModuleVelocities`, `toChassisVelocities`, `desaturateWheelVelocities` |
-| `Pose2d.kZero`, `Rotation2d.kZero` | `Pose2d.ZERO`, `Rotation2d.ZERO` |
-| `Translation2d.getAngle()` returns `Rotation2d` | Returns `Optional<Rotation2d>` |
-| `DriverStation.getAlliance()`, `DriverStation.Alliance.Red` | `MatchState.getAlliance()`, `Alliance.RED` |
+Any other `swervelib.parser.*` import becomes `swervelib.core.parser.*`, and `swervelib.SwerveModule` becomes `yams.core.mechanisms.swerve.SwerveModule`. The rest of `swervelib` is gone: `SwerveController`, `SwerveDriveTest`, `math`, `imu`, `encoders`, `motors`, `simulation` and `telemetry`.
+
+### WPILib packages and types renamed
+
+Replace `edu.wpi.first.wpilibj2.command` with `org.wpilib.command2`, then `edu.wpi.first.` with `org.wpilib.`. The swerve types were renamed too:
+
+```java
+// Before (2026)
+ChassisSpeeds speeds = new ChassisSpeeds(1.0, 0, 0);
+double forward = speeds.vxMetersPerSecond;
+SwerveModuleState state = module.getState();
+```
+
+```java
+// After (2027)
+ChassisVelocities speeds = new ChassisVelocities(1.0, 0, 0);
+double forward = speeds.vx;
+SwerveModuleVelocity state = module.getState();
+```
+
+The other renames you are likely to meet: `Pose2d.kZero` and `Rotation2d.kZero` become `Pose2d.ZERO` and `Rotation2d.ZERO`, `SwerveModulePosition.distanceMeters` becomes `distance`, `Translation2d.getAngle()` returns an `Optional<Rotation2d>`, and `DriverStation.getAlliance()` and `Alliance.Red` become `MatchState.getAlliance()` and `Alliance.RED`.
 
 ### Creating the drive
 
-In 2026 the drive was made in one call:
+The drive is described by a `SwerveDriveConfig`, and the parser fills in the modules, the gyro and the maximum module speed. `parse` and `createSwerveDrive` are static and can't be chained.
 
 ```java
+// Before (2026)
 SwerveDriveTelemetry.verbosity = TelemetryVerbosity.HIGH;
 SwerveDrive drive = new SwerveParser(directory).createSwerveDrive(maximumSpeed, startingPose);
 ```
 
-Now you describe the drive in a `SwerveDriveConfig`, and the parser fills in the rest:
-
-{% tabs %}
-{% tab title="Commands v2" %}
 ```java
-import swervelib.commands2.SwerveParser;
-import yams.commands2.config.SwerveDriveConfig;
-import yams.commands2.swerve.SwerveDrive;
-import yams.core.telemetry.SwerveDriveTelemetryConfig;
-import yams.core.telemetry.enums.TelemetryVerbosity;
-
+// After (2027)
 SwerveDriveConfig cfg = new SwerveDriveConfig()
     .withSubsystem(this)
     .withStartingPose(startingPose)
@@ -353,43 +361,20 @@ SwerveDriveConfig cfg = new SwerveDriveConfig()
 SwerveParser.parse(directory);
 SwerveDrive drive = SwerveParser.createSwerveDrive(cfg);
 ```
-{% endtab %}
 
-{% tab title="Commands v3" %}
+On Commands v3, use `withMechanism(this)` in place of `withSubsystem(this)`. `SwerveDriveConfig` comes from `yams.commands2.config` (or `commands3`), and the telemetry classes from `yams.core.telemetry`. Don't set the modules, the gyro or the discretization time yourself. `SwerveParser.createSwerveDriveDevices(cfg)` also returns the vendor devices YAGSL created: see [Access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md). PathPlanner works with Commands v2 only; on Commands v3, use `driveToPose(...)`.
+
+### Update the drive every loop
+
+The 2026 drive updated its odometry on its own thread. Now the pose only updates when you call `updateTelemetry()`.
+
 ```java
-import swervelib.commands3.SwerveParser;
-import yams.commands3.config.SwerveDriveConfig;
-import yams.commands3.swerve.SwerveDrive;
-import yams.core.telemetry.SwerveDriveTelemetryConfig;
-import yams.core.telemetry.enums.TelemetryVerbosity;
-
-SwerveDriveConfig cfg = new SwerveDriveConfig()
-    .withMechanism(this)
-    .withStartingPose(startingPose)
-    .withMaximumChassisSpeed(MetersPerSecond.of(4.5), RotationsPerSecond.of(1.5))
-    .withTranslationController(new PIDController(5, 0, 0))
-    .withRotationController(new PIDController(5, 0, 0))
-    .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
-
-SwerveParser.parse(directory);
-SwerveDrive drive = SwerveParser.createSwerveDrive(cfg);
+// Before (2026)
+// Nothing: the odometry thread updated the pose.
 ```
-{% endtab %}
-{% endtabs %}
 
-* `parse` and `createSwerveDrive` are static, and can't be chained.
-* The parser sets the modules, the maximum module speed, a 20 ms discretization time, and the gyro, its axis and inversion. Don't set those yourself.
-* `SwerveParser.createSwerveDriveDevices(cfg)` also returns the vendor devices YAGSL created. See [Access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
-* PathPlanner works with Commands v2 only; on Commands v3, use `driveToPose(...)`.
-
-### Updating every loop
-
-The 2026 drive updated its odometry on its own thread. Now the pose only updates when you call `drive.updateTelemetry()`, so call it every loop, and `drive.simIterate()` in simulation:
-
-{% tabs %}
-{% tab title="Commands v2" %}
 ```java
-// In the drive subsystem
+// After (2027), in the drive subsystem
 @Override
 public void periodic() {
   drive.updateTelemetry();
@@ -400,16 +385,72 @@ public void simulationPeriodic() {
   drive.simIterate();
 }
 ```
-{% endtab %}
 
-{% tab title="Commands v3" %}
-A Commands v3 `Mechanism` has no `periodic()`. Call `updateTelemetry()` from `Robot.robotPeriodic()`, and `simIterate()` from `Robot.simulationPeriodic()`.
-{% endtab %}
-{% endtabs %}
+A Commands v3 `Mechanism` has no `periodic()`: call `updateTelemetry()` from `Robot.robotPeriodic()`, and `simIterate()` from `Robot.simulationPeriodic()`.
 
-### Methods
+### Driving
 
-Look up an old method here when the build can't find it.
+The driving methods take a `ChassisVelocities`, and open loop driving is gone.
+
+```java
+// Before (2026)
+drive.drive(new Translation2d(x, y), rotation, true, false); // field relative, closed loop
+drive.drive(robotRelativeSpeeds);
+```
+
+```java
+// After (2027)
+drive.setFieldRelativeChassisSpeeds(new ChassisVelocities(x, y, rotation));
+drive.setRobotRelativeChassisSpeeds(robotRelativeSpeeds);
+```
+
+### The gyro
+
+Read the heading from the gyro's attitude or the pose, and set where the robot faces with the pose instead of a gyro offset.
+
+```java
+// Before (2026)
+Rotation2d heading = drive.getYaw();
+drive.setGyroOffset(new Rotation3d());
+```
+
+```java
+// After (2027)
+Rotation2d heading = drive.getPose().getRotation();
+drive.resetOdometry(new Pose2d(drive.getPose().getTranslation(), Rotation2d.ZERO));
+```
+
+`getGyroRotation3d()` still returns the gyro's own attitude.
+
+### `SwerveInputStream`
+
+Most of its methods gained a `with` prefix. `SwerveDrive.driveFieldOriented(...)` is gone: drive the stream's field relative speeds yourself.
+
+```java
+// Before (2026)
+SwerveInputStream input = SwerveInputStream.of(drive, () -> -controller.getLeftY(), () -> -controller.getLeftX())
+    .withControllerRotationAxis(() -> -controller.getRightX())
+    .deadband(0.1)
+    .scaleTranslation(0.8)
+    .allianceRelativeControl(true);
+setDefaultCommand(driveFieldOriented(input));
+```
+
+```java
+// After (2027)
+SwerveInputStream input = SwerveInputStream.of(drive, () -> -controller.getLeftY(), () -> -controller.getLeftX())
+    .withControllerRotationAxis(() -> -controller.getRightX())
+    .withDeadband(0.1)
+    .withScaleTranslation(0.8)
+    .withAllianceRelativeControl();
+setDefaultCommand(run(() -> drive.setFieldRelativeChassisSpeeds(input.get())));
+```
+
+Heading, aim and translation-only control use the rotation PID from `SwerveDriveConfig.withRotationController(...)`, which replaces `controllerproperties.json`'s `heading` PID, and throw if it isn't set.
+
+### Look up a renamed method
+
+When the build can't find a method, look it up here.
 
 <details>
 
@@ -517,3 +558,17 @@ Heading, aim and translation-only control use the rotation PID from `SwerveDrive
 * **Telemetry.** The drive publishes to NetworkTables under `Mechanisms/<telemetry name>` and logs to a DataLog. The verbosity levels are `LOW`, `MID` and `HIGH`, replacing `NONE`, `LOW`, `INFO`, `POSE`, `HIGH` and `MACHINE`.
 * **Simulation.** MapleSim is gone. YAMS simulates each motor with its vendor's simulation, and the examples add a simulated battery. `pidfproperties_sim.json` holds simulation gains.
 * **Validation.** The old warnings for CAN IDs above 40 and for a module at the robot's center are gone.
+
+## Quick checklist
+
+* [ ] Install WPILib 2027 and the 2027 builds of your vendor libraries, and swap in the 2027 YAGSL vendordep.
+* [ ] Regenerate your `deploy/swerve` configuration with the config generator.
+* [ ] Change the `swervelib` imports to their `swervelib.commands2` (or `commands3`), `swervelib.core` and `yams` packages.
+* [ ] Replace `edu.wpi.first.*` with `org.wpilib.*`, and `ChassisSpeeds`/`SwerveModuleState` with `ChassisVelocities`/`SwerveModuleVelocity`.
+* [ ] Create the drive from a `SwerveDriveConfig` with `SwerveParser.parse(directory)` and `SwerveParser.createSwerveDrive(cfg)`, and set `withMaximumChassisSpeed`.
+* [ ] Call `drive.updateTelemetry()` every loop, and `drive.simIterate()` in simulation.
+* [ ] Replace `drive(...)` and `driveFieldOriented(...)` with `setRobotRelativeChassisSpeeds(...)` and `setFieldRelativeChassisSpeeds(...)`.
+* [ ] Read the heading from `getPose().getRotation()`, and replace gyro offsets with `resetOdometry(...)`.
+* [ ] Add the `with` prefix to the `SwerveInputStream` methods, and set `withRotationController(...)` if you use heading or aim control.
+* [ ] Look up any other method the build can't find in [Look up a renamed method](#look-up-a-renamed-method).
+* [ ] Retune the drive and check it on the robot.
