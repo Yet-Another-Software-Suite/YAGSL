@@ -110,7 +110,7 @@ drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(),
 The Commands v3 example starts it in `simulationInit()` with `new Notifier(swerve::simIterate)`. The `Notifier` runs on its own thread, so the mechanism's `simIterate()` is `synchronized`, and the robot loop holds the same lock. See the Commands v3 tab of [Write the swerve code](../get-started/write-the-swerve-code.md).
 
 {% hint style="info" %}
-[Cosine compensation](module-behaviors.md#cosine-compensation) is tuned for real hardware behavior and can look wrong in simulation. This is expected, not a bug in your config.
+[Cosine compensation](module-behaviors.md#cosine-compensation) is tuned for real hardware behavior and can look wrong in simulation. This is expected, not a bug in your config. To compare without it, set `cosineCompensation` to `false` in `swervedrive.json`.
 {% endhint %}
 
 If `modules/pidfproperties_sim.json` exists in your config directory, YAGSL reads it in place of `modules/pidfproperties.json` while running in simulation, so simulation gains can differ from the real robot's. The config generator includes one in every download.

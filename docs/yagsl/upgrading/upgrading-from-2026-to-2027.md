@@ -190,7 +190,7 @@ The parser ignores fields it doesn't know. An old file still loads, but every re
 * `encoder` is now `absoluteEncoder`, and it's required. DIO and analog encoders take their port in `channel`, not `id`.
 * `conversionFactors` is now `gearing`, and `factor` is gone: give the gear ratio (X:1) and the wheel diameter in inches. It's optional, and overrides `physicalproperties.json` for this module.
 * New: `absoluteEncoderGearRatio`, default `1`, a reduction between the absolute encoder and the module, for an encoder the module reads itself.
-* `useCosineCompensator` is gone: see [Cosine compensation](#cosine-compensation).
+* `useCosineCompensator` is gone: use `cosineCompensation` in `swervedrive.json`. See [Cosine compensation](#cosine-compensation).
 * `drive`, `angle`, `absoluteEncoderOffset` (degrees), `absoluteEncoderInverted`, `inverted` and `location` (inches) are unchanged, apart from the new type strings.
 
 ```json
@@ -415,7 +415,13 @@ Heading, aim and translation-only control use the rotation PID from `SwerveDrive
 
 ### Cosine compensation
 
-Cosine compensation slows a module's wheel while the module is still turning toward its angle, by the cosine of how far it has left to turn, so it doesn't push the robot the wrong way. YAGSL turns it on for every module, and the module files' `useCosineCompensator` is gone. To turn it off, set it on each module's config after creating the drive:
+Cosine compensation slows a module's wheel while the module is still turning toward its angle, by the cosine of how far it has left to turn, so it doesn't push the robot the wrong way. The module files' `useCosineCompensator` is gone. It's one setting for the whole drive now, `cosineCompensation` in `swervedrive.json`, and it's on unless you set it to `false`:
+
+```json
+"cosineCompensation": false,
+```
+
+To turn it off for one module, or while the robot runs, set it on the module's config after creating the drive:
 
 ```java
 SwerveDrive drive = SwerveParser.createSwerveDrive(directory, cfg);

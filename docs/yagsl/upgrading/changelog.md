@@ -24,8 +24,9 @@ All PR's should be based off of and merged into `main`.
 
 ## Next release
 
+* `swervedrive.json` takes `cosineCompensation`, default `true`. Set it to `false` to turn cosine compensation off on every module. The config generator has it under **Advanced** on the Properties tab. See [swervedrive.json](../reference/json-schema/swervedrive-json.md).
 * `SwerveParser.createSwerveDrive(directory, config, motorConfig)` and the matching `createSwerveDriveDevices` start every drive and azimuth motor's config from a copy of a base `SmartMotorControllerConfig`, with the JSON applied on top. `createSwerveDrive(directory, config, driveMotorConfig, azimuthMotorConfig)` takes a separate base for each. Use it for settings the JSON doesn't cover, such as `withSimulationPeriod(...)`. See [Simulation](../how-it-works/telemetry-and-vision.md#simulation).
-* The Commands v3 example simulates in 1 ms steps: its motors use a 1 ms simulation period, and a `Notifier` steps the drive every millisecond.
+* The Commands v3 example simulates in 1 ms steps: its motors use a 1 ms simulation period, and a `Notifier` started in `simulationInit()` steps the drive every millisecond.
 
 ## 2026.11.30
 

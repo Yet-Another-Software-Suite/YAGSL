@@ -420,7 +420,7 @@ public class SwerveParser {
     SwerveModuleConfig config = new SwerveModuleConfig(
         hardware.driveMotorController,
         hardware.azimuthMotorController)
-        .withCosineCompensation(true)
+        .withCosineCompensation(swerveDriveJson.cosineCompensation)
         //.withOptimization(true)
         .withAbsoluteEncoderOffset(
             Degrees.of(moduleJson.absoluteEncoderOffset))
