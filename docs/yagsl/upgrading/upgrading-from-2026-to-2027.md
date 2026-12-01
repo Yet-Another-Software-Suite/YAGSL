@@ -441,28 +441,79 @@ for (SwerveModule module : drive.getModules()) {
 
 ### Renamed methods
 
-| 2026 | 2027 |
-| --- | --- |
-| `drive(ChassisSpeeds)`, `setChassisSpeeds(...)`, `driveFieldOriented(...)` | `setRobotRelativeChassisSpeeds(...)`, `setFieldRelativeChassisSpeeds(...)` |
-| `setModuleStates(...)`, `getStates()` | `setSwerveModuleStates(...)`, `getModuleStates()` |
-| `getRobotVelocity()`, `getFieldVelocity()` | `getRobotRelativeSpeed()`, `getFieldRelativeSpeed()` |
-| `getYaw()`, `getPitch()`, `getRoll()`, `getOdometryHeading()` | `getGyroRotation3d()`, and `getPose().getRotation()` for the heading |
-| `kinematics`, `field`, `getModuleMap()` | `getKinematics()`, `getField2d()`, `getModule(String)` |
-| `getMapleSimDrive()`, `getSimulationDriveTrainPose()` | `getSimPose()` |
-| `SwerveModule`: `setDesiredState(...)`, `setAngle(double)` | `setSwerveModuleState(...)`, `setAzimuthAngle(Rotation2d)` |
-| `SwerveModule`: `getDriveMotor()`, `getAngleMotor()`, `moduleNumber`, `configuration` | `getDriveMotorController()`, `getAzimuthMotorController()`, `getName()`, `getConfig()` |
-| `SwerveModule`: `getRawAbsolutePosition()`, `queueSynchronizeEncoders()` | `getRawAbsoluteEncoderAngle()`, `seedAzimuthEncoder()` |
-| `SwerveInputStream`: `deadband`, `scaleTranslation`, `allianceRelativeControl` and the other settings | The same names with `with` in front: `withDeadband`, `withScaleTranslation`, `withAllianceRelativeControl` |
-| `SwerveInputStream`: `copy()`, `headingWhile(...)`, `aim(...)`/`aimWhile(...)`, `translationOnlyWhile(...)` | `clone()`, `withHeadingControl(...)`, `withAim(...)`, `withTranslationOnly(...)` |
+**`SwerveDrive`**
+
+* `drive(ChassisSpeeds)`, `setChassisSpeeds(...)` → `setRobotRelativeChassisSpeeds(...)`
+* `driveFieldOriented(...)` → `setFieldRelativeChassisSpeeds(...)`
+* `setModuleStates(...)` → `setSwerveModuleStates(...)`
+* `getStates()` → `getModuleStates()`
+* `getRobotVelocity()`, `getFieldVelocity()` → `getRobotRelativeSpeed()`, `getFieldRelativeSpeed()`
+* `getYaw()`, `getPitch()`, `getRoll()` → `getGyroRotation3d()`
+* `getOdometryHeading()` → `getPose().getRotation()`
+* `kinematics`, `field` → `getKinematics()`, `getField2d()`
+* `getModuleMap()` → `getModule(String)`
+* `getMapleSimDrive()`, `getSimulationDriveTrainPose()` → `getSimPose()`
+
+**`SwerveModule`**
+
+* `setDesiredState(...)` → `setSwerveModuleState(...)`
+* `setAngle(double)` → `setAzimuthAngle(Rotation2d)`
+* `getDriveMotor()`, `getAngleMotor()` → `getDriveMotorController()`, `getAzimuthMotorController()`
+* `getRawAbsolutePosition()` → `getRawAbsoluteEncoderAngle()`
+* `queueSynchronizeEncoders()` → `seedAzimuthEncoder()`
+* `moduleNumber`, `configuration` → `getName()`, `getConfig()`
+
+**`SwerveInputStream`**
+
+* Every setting gained `with` in front, such as `deadband` → `withDeadband`, `scaleTranslation` → `withScaleTranslation`, and `allianceRelativeControl` → `withAllianceRelativeControl`.
+* `copy()` → `clone()`
+* `headingWhile(...)` → `withHeadingControl(...)`
+* `aim(...)`, `aimWhile(...)` → `withAim(...)`
+* `translationOnlyWhile(...)` → `withTranslationOnly(...)`
 
 ### Removed methods
 
-* **Settings that moved to `SwerveDriveConfig`:** `setMaximumAttainableSpeeds(...)` and `setMaximumAllowableSpeeds(...)` (`withMaximumChassisSpeed`, `withMaximumModuleSpeed`), `drive(ChassisSpeeds, Translation2d)` (`withCenterOfRotation`), `setAngularVelocityCompensation(...)` (`withGyroAngularVelocityScaleFactor`), `setModuleStateOptimization(...)` (`withModuleStateOptimization`), and `setHeadingCorrection(...)` (`SwerveInputStream` heading control with `withRotationController`). `setChassisDiscretization(...)` is set by the parser to 20 ms.
-* **Per motor now:** `setMotorIdleMode(boolean)` and `replaceSwerveModuleFeedforward(...)`. Use `module.getDriveMotorController().setZeroPower(MotorMode.BRAKE)` and `setFeedforward(kS, kV, kA, kG)`.
-* **Gyro:** `setGyro(...)` and `setGyroOffset(...)`, replaced by `resetOdometry(Pose2d)`, and `getGyro()`, replaced by [`createSwerveDriveDevices(cfg).gyro()`](#the-vendor-devices-yagsl-created).
-* **Encoders:** `pushOffsetsToEncoders()`, `restoreInternalOffset()`, `useExternalFeedbackSensor()`, `useInternalFeedbackSensor()`, `setModuleEncoderAutoSynchronize(...)` and `synchronizeModuleEncoders()`. The parser chooses the feedback sensor, and `module.seedAzimuthEncoder()` reseeds a module from its absolute encoder.
-* **Gone with no replacement:** `driveFieldOrientedAndRobotOriented(...)` (add the two with `ChassisVelocities.toRobotRelative(...)` and `plus(...)`), `postTrajectory(...)` (use `getField2d().getObject(name).setTrajectory(...)`), `setCosineCompensator(...)` (see [Cosine compensation](#cosine-compensation)), `getSwerveController()`, `setAutoCenteringModules(...)`, `resetDriveEncoders()`, the conversion factor setters, `updateCacheValidityPeriods(...)`, `setOdometryPeriod(...)` and `stopOdometryThread()`.
-* **`SwerveInputStream`:** `translationOnlyHeading(...)` (the heading is captured when translation-only mode starts), `aimLock(...)`, and `driveToPose(...)`, `driveToPoseEnabled(...)` and `atTargetPose(...)` (use [`driveToPose(...)`](#driving-to-a-pose) on the drive).
+**Set on `SwerveDriveConfig` instead**
+
+* `setMaximumAttainableSpeeds(...)`, `setMaximumAllowableSpeeds(...)` → `withMaximumChassisSpeed(...)`, `withMaximumModuleSpeed(...)`
+* `drive(ChassisSpeeds, Translation2d)` → `withCenterOfRotation(...)`
+* `setAngularVelocityCompensation(...)` → `withGyroAngularVelocityScaleFactor(...)`
+* `setModuleStateOptimization(...)` → `withModuleStateOptimization(...)`
+* `setHeadingCorrection(...)` → `withRotationController(...)`, with `SwerveInputStream` heading control
+* `setChassisDiscretization(...)`: the parser sets 20 ms
+
+**Set on each motor instead**
+
+* `setMotorIdleMode(boolean)` → `module.getDriveMotorController().setZeroPower(MotorMode.BRAKE)`
+* `replaceSwerveModuleFeedforward(...)` → `module.getDriveMotorController().setFeedforward(kS, kV, kA, kG)`
+
+**Gyro**
+
+* `setGyro(...)`, `setGyroOffset(...)` → `resetOdometry(Pose2d)`
+* `getGyro()` → [`createSwerveDriveDevices(cfg).gyro()`](#the-vendor-devices-yagsl-created)
+
+**Encoders**
+
+The parser chooses each module's feedback sensor, so these are gone:
+
+* `pushOffsetsToEncoders()`, `restoreInternalOffset()`
+* `useExternalFeedbackSensor()`, `useInternalFeedbackSensor()`
+* `setModuleEncoderAutoSynchronize(...)`, `synchronizeModuleEncoders()`: `module.seedAzimuthEncoder()` reseeds a module from its absolute encoder
+
+**`SwerveInputStream`**
+
+* `driveToPose(...)`, `driveToPoseEnabled(...)`, `atTargetPose(...)` → [`driveToPose(...)`](#driving-to-a-pose) on the drive
+* `translationOnlyHeading(...)`: the heading is captured when translation-only mode starts
+* `aimLock(...)`
+
+**Other**
+
+* `driveFieldOrientedAndRobotOriented(...)`: add the two with `ChassisVelocities.toRobotRelative(...)` and `plus(...)`
+* `postTrajectory(...)` → `getField2d().getObject(name).setTrajectory(...)`
+* `setCosineCompensator(...)`: see [Cosine compensation](#cosine-compensation)
+* `getSwerveController()`, `setAutoCenteringModules(...)` and `resetDriveEncoders()`
+* The conversion factor setters
+* `updateCacheValidityPeriods(...)`, `setOdometryPeriod(...)` and `stopOdometryThread()`
 
 ## New methods
 
