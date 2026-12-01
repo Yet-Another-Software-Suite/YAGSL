@@ -19,7 +19,7 @@ YAGSL 2027 is built on WPILib 2027 (`2027_alpha7`, Java 25) and runs on the Syst
 | are setting up YAGSL for the first time          | [**Your first swerve robot**](get-started/tutorial.md), seven steps from a bare WPILib project to a driving robot         |
 | have a robot that isn't driving right            | [**Find your problem**](fix-a-problem/fix-a-problem.md), which matches what your robot is doing to the page that fixes it |
 | have a driving robot and want to do more with it | [**Tune and extend**](tune-and-extend/how-to.md): PIDF tuning, drive to a pose, PathPlanner and more                      |
-| are upgrading a 2026 project                     | [**Upgrade a 2026 project to YAGSL 2027**](upgrading/upgrade-from-2026.md), before you do anything else                   |
+| are upgrading a 2026 project                     | [**Upgrading from 2026 to 2027**](upgrading/upgrading-from-2026-to-2027.md), before you do anything else                   |
 | need an exact JSON field, device type or API     | [**Reference**](reference/reference.md)                                                                                   |
 
 {% embed url="https://www.youtube.com/watch?v=4Tcyn_oj_G0&list=PLdhNPDifsCMLLe5pZoyHGXrMMVxNpJOxP" %}

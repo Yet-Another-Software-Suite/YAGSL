@@ -2,7 +2,7 @@
 
 * [Welcome to YAGSL](README.md)
 * [Example Robots](example-robots.md)
-* [Upgrade a 2026 project to YAGSL 2027](upgrading/upgrade-from-2026.md)
+* [Upgrading from 2026 to 2027](upgrading/upgrading-from-2026-to-2027.md)
 
 ## Get started
 
