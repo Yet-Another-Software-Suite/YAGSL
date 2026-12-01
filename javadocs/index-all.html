@@ -148,10 +148,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="swervelib/core/parser/json/modules/BoolMotorJson.html#%3Cinit%3E()" class="member-name-link">BoolMotorJson()</a> - Constructor for class swervelib.core.parser.json.modules.<a href="swervelib/core/parser/json/modules/BoolMotorJson.html" title="class in swervelib.core.parser.json.modules">BoolMotorJson</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="swervelib/core/parser/SwerveParser.html#buildSwerveDrive(yams.core.mechanisms.config.SwerveDriveConfig,java.util.function.Supplier)" class="member-name-link">buildSwerveDrive(SwerveDriveConfig, Supplier)</a> - Static method in class swervelib.core.parser.<a href="swervelib/core/parser/SwerveParser.html" title="class in swervelib.core.parser">SwerveParser</a></dt>
+<dt><a href="swervelib/core/parser/SwerveParser.html#buildSwerveDrive(java.io.File,yams.core.mechanisms.config.SwerveDriveConfig,java.util.function.Supplier)" class="member-name-link">buildSwerveDrive(File, SwerveDriveConfig, Supplier)</a> - Static method in class swervelib.core.parser.<a href="swervelib/core/parser/SwerveParser.html" title="class in swervelib.core.parser">SwerveParser</a></dt>
 <dd>
-<div class="block">Build the <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/swerve/SwerveModule.html" title="class or interface in yams.core.mechanisms.swerve" class="external-link"><code>SwerveModule</code></a>s and gyro from the parsed JSON configuration and apply them to the given
-<a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link"><code>SwerveDriveConfig</code></a>, collecting the raw vendor hardware devices created along the way.</div>
+<div class="block">Read the JSON configuration in a directory, build the <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/swerve/SwerveModule.html" title="class or interface in yams.core.mechanisms.swerve" class="external-link"><code>SwerveModule</code></a>s and gyro from it and apply them to the
+given <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link"><code>SwerveDriveConfig</code></a>, collecting the raw vendor hardware devices created along the way.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:C">C</h2>
@@ -201,23 +201,25 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Create objects if the vendordep exists.</div>
 </dd>
-<dt><a href="swervelib/commands2/SwerveParser.html#createSwerveDrive(yams.commands2.config.SwerveDriveConfig)" class="member-name-link">createSwerveDrive(SwerveDriveConfig)</a> - Static method in class swervelib.commands2.<a href="swervelib/commands2/SwerveParser.html" title="class in swervelib.commands2">SwerveParser</a></dt>
+<dt><a href="swervelib/commands2/SwerveParser.html#createSwerveDrive(java.io.File,yams.commands2.config.SwerveDriveConfig)" class="member-name-link">createSwerveDrive(File, SwerveDriveConfig)</a> - Static method in class swervelib.commands2.<a href="swervelib/commands2/SwerveParser.html" title="class in swervelib.commands2">SwerveParser</a></dt>
 <dd>
-<div class="block">Create a <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/commands2/swerve/SwerveDrive.html" title="class or interface in yams.commands2.swerve" class="external-link"><code>SwerveDrive</code></a> from the parsed JSON configuration.</div>
+<div class="block">Read the swerve configuration in a directory and create a <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/commands2/swerve/SwerveDrive.html" title="class or interface in yams.commands2.swerve" class="external-link"><code>SwerveDrive</code></a> from it.</div>
 </dd>
-<dt><a href="swervelib/commands3/SwerveParser.html#createSwerveDrive(yams.commands3.config.SwerveDriveConfig)" class="member-name-link">createSwerveDrive(SwerveDriveConfig)</a> - Static method in class swervelib.commands3.<a href="swervelib/commands3/SwerveParser.html" title="class in swervelib.commands3">SwerveParser</a></dt>
+<dt><a href="swervelib/commands3/SwerveParser.html#createSwerveDrive(java.io.File,yams.commands3.config.SwerveDriveConfig)" class="member-name-link">createSwerveDrive(File, SwerveDriveConfig)</a> - Static method in class swervelib.commands3.<a href="swervelib/commands3/SwerveParser.html" title="class in swervelib.commands3">SwerveParser</a></dt>
 <dd>
-<div class="block">Create a <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/commands3/swerve/SwerveDrive.html" title="class or interface in yams.commands3.swerve" class="external-link"><code>SwerveDrive</code></a> from the parsed JSON configuration.</div>
+<div class="block">Read the swerve configuration in a directory and create a <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/commands3/swerve/SwerveDrive.html" title="class or interface in yams.commands3.swerve" class="external-link"><code>SwerveDrive</code></a> from it.</div>
 </dd>
-<dt><a href="swervelib/commands2/SwerveParser.html#createSwerveDriveDevices(yams.commands2.config.SwerveDriveConfig)" class="member-name-link">createSwerveDriveDevices(SwerveDriveConfig)</a> - Static method in class swervelib.commands2.<a href="swervelib/commands2/SwerveParser.html" title="class in swervelib.commands2">SwerveParser</a></dt>
+<dt><a href="swervelib/commands2/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands2.config.SwerveDriveConfig)" class="member-name-link">createSwerveDriveDevices(File, SwerveDriveConfig)</a> - Static method in class swervelib.commands2.<a href="swervelib/commands2/SwerveParser.html" title="class in swervelib.commands2">SwerveParser</a></dt>
 <dd>
-<div class="block">Create a <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/commands2/swerve/SwerveDrive.html" title="class or interface in yams.commands2.swerve" class="external-link"><code>SwerveDrive</code></a> from the parsed JSON configuration, exposing the raw vendor hardware devices created
-along the way (drive/azimuth motor controllers, absolute encoders, and the gyro) alongside it.</div>
+<div class="block">Read the swerve configuration in a directory and create a <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/commands2/swerve/SwerveDrive.html" title="class or interface in yams.commands2.swerve" class="external-link"><code>SwerveDrive</code></a> from it, exposing the raw vendor
+hardware devices created along the way (drive/azimuth motor controllers, absolute encoders, and the gyro) alongside
+it.</div>
 </dd>
-<dt><a href="swervelib/commands3/SwerveParser.html#createSwerveDriveDevices(yams.commands3.config.SwerveDriveConfig)" class="member-name-link">createSwerveDriveDevices(SwerveDriveConfig)</a> - Static method in class swervelib.commands3.<a href="swervelib/commands3/SwerveParser.html" title="class in swervelib.commands3">SwerveParser</a></dt>
+<dt><a href="swervelib/commands3/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands3.config.SwerveDriveConfig)" class="member-name-link">createSwerveDriveDevices(File, SwerveDriveConfig)</a> - Static method in class swervelib.commands3.<a href="swervelib/commands3/SwerveParser.html" title="class in swervelib.commands3">SwerveParser</a></dt>
 <dd>
-<div class="block">Create a <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/commands3/swerve/SwerveDrive.html" title="class or interface in yams.commands3.swerve" class="external-link"><code>SwerveDrive</code></a> from the parsed JSON configuration, exposing the raw vendor hardware devices created
-along the way (drive/azimuth motor controllers, absolute encoders, and the gyro) alongside it.</div>
+<div class="block">Read the swerve configuration in a directory and create a <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/commands3/swerve/SwerveDrive.html" title="class or interface in yams.commands3.swerve" class="external-link"><code>SwerveDrive</code></a> from it, exposing the raw vendor
+hardware devices created along the way (drive/azimuth motor controllers, absolute encoders, and the gyro) alongside
+it.</div>
 </dd>
 <dt><a href="swervelib/core/parser/json/DeviceJson.VENDOR.html#CTRE" class="member-name-link">CTRE</a> - Enum constant in enum class swervelib.core.parser.json.<a href="swervelib/core/parser/json/DeviceJson.VENDOR.html" title="enum class in swervelib.core.parser.json">DeviceJson.VENDOR</a></dt>
 <dd>
@@ -724,13 +726,6 @@ port.</div>
 <dd>
 <div class="block">Proportional Gain for PID.</div>
 </dd>
-<dt><a href="swervelib/core/parser/SwerveParser.html#parse(java.io.File)" class="member-name-link">parse(File)</a> - Static method in class swervelib.core.parser.<a href="swervelib/core/parser/SwerveParser.html" title="class in swervelib.core.parser">SwerveParser</a></dt>
-<dd>
-<div class="block">Parses a swerve configuration directory and creates a <a href="swervelib/core/parser/SwerveParser.html" title="class in swervelib.core.parser"><code>SwerveParser</code></a>
-containing the parsed configuration.</div>
-</dd>
-<dt><a href="swervelib/core/parser/SwerveParser.html#parseDirectory(java.io.File)" class="member-name-link">parseDirectory(File)</a> - Static method in class swervelib.core.parser.<a href="swervelib/core/parser/SwerveParser.html" title="class in swervelib.core.parser">SwerveParser</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="swervelib/core/parser/deserializer/ReflectionsManager.VENDOR.html#PHOENIX5" class="member-name-link">PHOENIX5</a> - Enum constant in enum class swervelib.core.parser.deserializer.<a href="swervelib/core/parser/deserializer/ReflectionsManager.VENDOR.html" title="enum class in swervelib.core.parser.deserializer">ReflectionsManager.VENDOR</a></dt>
 <dd>
 <div class="block">CTRE Phoenix 5 and 6</div>
@@ -1044,7 +1039,7 @@ alongside the <code>SwerveDrive</code> it built.</div>
 </dd>
 <dt><a href="swervelib/core/parser/SwerveParser.SwerveDriveHardware.html" class="type-name-link" title="class in swervelib.core.parser">SwerveParser.SwerveDriveHardware</a> - Record Class in <a href="swervelib/core/parser/package-summary.html">swervelib.core.parser</a></dt>
 <dd>
-<div class="block">Raw hardware devices created by <a href="swervelib/core/parser/SwerveParser.html#buildSwerveDrive(yams.core.mechanisms.config.SwerveDriveConfig,java.util.function.Supplier)"><code>SwerveParser.buildSwerveDrive(SwerveDriveConfig, Supplier)</code></a>.</div>
+<div class="block">Raw hardware devices created by <a href="swervelib/core/parser/SwerveParser.html#buildSwerveDrive(java.io.File,yams.core.mechanisms.config.SwerveDriveConfig,java.util.function.Supplier)"><code>SwerveParser.buildSwerveDrive(File, SwerveDriveConfig, Supplier)</code></a>.</div>
 </dd>
 <dt><a href="swervelib/core/parser/SwerveParser.SwerveModuleDevices.html" class="type-name-link" title="class in swervelib.core.parser">SwerveParser.SwerveModuleDevices</a> - Record Class in <a href="swervelib/core/parser/package-summary.html">swervelib.core.parser</a></dt>
 <dd>
