@@ -2,6 +2,7 @@ package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Inches;
+import static org.wpilib.units.Units.Milliseconds;
 
 import java.io.File;
 import java.util.List;
@@ -17,7 +18,9 @@ import org.wpilib.smartdashboard.Field2d;
 import org.wpilib.system.Filesystem;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.Distance;
+import org.wpilib.units.measure.Time;
 import swervelib.commands3.SwerveParser;
+import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.config.SwerveDriveConfig;
 import yams.commands3.swerve.SwerveDrive;
 import yams.core.telemetry.SwerveDriveTelemetryConfig;
@@ -38,6 +41,12 @@ public class SwerveDriveMechanism implements Mechanism
    * How close {@link #driveToPose(Pose2d)} has to get to its target, in heading, before it ends.
    */
   private static final Angle    POSE_ROTATION_TOLERANCE    = Degrees.of(5);
+  /**
+   * How much time each {@link #simIterate()} simulates. The robot steps the simulation this often with a
+   * {@link org.wpilib.system.Notifier}: the motor controllers close their loops every millisecond on the real robot, so a
+   * 1 ms simulation behaves much more like it than one 20 ms step per robot loop.
+   */
+  public static final Time  SIMULATION_PERIOD          = Milliseconds.of(1);
 
   private final SwerveDrive drive;
 
@@ -56,8 +65,11 @@ public class SwerveDriveMechanism implements Mechanism
         .withRotationController(new PIDController(3, 0, 0))
         .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
-    // Use SwerveParser.createSwerveDriveDevices(directory, cfg) instead to also get the raw vendor devices (motor controllers,
+    // Every drive and azimuth motor's config starts from a copy of this one, then YAGSL applies the JSON on top.
+    var motorConfig = new SmartMotorControllerConfig(this).withSimulationPeriod(SIMULATION_PERIOD);
+    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg,
+                                           motorConfig);
+    // Use SwerveParser.createSwerveDriveDevices(directory, cfg, motorConfig) instead to also get the raw vendor devices (motor controllers,
     // encoders, and the gyro) YAGSL created.
   }
 
@@ -204,9 +216,11 @@ public class SwerveDriveMechanism implements Mechanism
   }
 
   /**
-   * Step the swerve drive simulation. Call every loop in simulation.
+   * Step the swerve drive simulation by {@link #SIMULATION_PERIOD}. Call it every {@link #SIMULATION_PERIOD} in
+   * simulation. The robot's simulation {@link org.wpilib.system.Notifier} calls it from its own thread: the YAMS
+   * {@link SwerveDrive} holds its own lock, so the robot loop can use the drive at the same time.
    */
-  public void simulationPeriodic()
+  public void simIterate()
   {
     drive.simIterate();
   }

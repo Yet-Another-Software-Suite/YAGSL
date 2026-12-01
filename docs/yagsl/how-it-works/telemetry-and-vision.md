@@ -89,7 +89,7 @@ See [Determine Motor/Encoder Inversion](../fix-a-problem/determine-inversion.md)
 
 ## Simulation
 
-YAMS simulates the whole swerve drive using the same vendor simulation models as the real hardware, to varying degrees of fidelity per vendor. All you need to do is call `simIterate()` from your subsystem's `simulationPeriodic()` (in Commands v3, from your robot class's `simulationPeriodic()`):
+YAMS simulates the whole swerve drive using the same vendor simulation models as the real hardware, to varying degrees of fidelity per vendor. All you need to do is call `simIterate()` from your subsystem's `simulationPeriodic()` (in Commands v3, from your robot class's `simulationPeriodic()`, or from a `Notifier` as below):
 
 ```java
 @Override
@@ -98,6 +98,16 @@ public void simulationPeriodic()
   drive.simIterate();
 }
 ```
+
+Each `simIterate()` simulates 20 ms by default, so the motors' physics only move once per robot loop. On the real robot the motor controllers close their loops every millisecond, so a high gain that works on the robot can ring or buzz in a 20 ms simulation. To simulate in 1 ms steps, give the parser a base motor config with `withSimulationPeriod(...)`, which every drive and azimuth motor starts from, and call `simIterate()` that often from a `Notifier`. The Commands v3 example does this:
+
+```java
+var motorConfig = new SmartMotorControllerConfig(this).withSimulationPeriod(Milliseconds.of(1));
+drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg,
+                                       motorConfig);
+```
+
+The Commands v3 example starts it in `simulationInit()` with `new Notifier(swerve::simIterate)`. The `Notifier` runs on its own thread. The YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time. See the Commands v3 tab of [Write the swerve code](../get-started/write-the-swerve-code.md).
 
 {% hint style="info" %}
 [Cosine compensation](module-behaviors.md#cosine-compensation) is tuned for real hardware behavior and can look wrong in simulation. This is expected, not a bug in your config. To compare without it, set `cosineCompensation` to `false` in `swervedrive.json`.

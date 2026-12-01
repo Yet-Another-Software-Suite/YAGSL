@@ -5,6 +5,7 @@
 package first.robot;
 
 import static org.wpilib.units.Units.MilliOhms;
+import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
 import first.robot.mechanisms.SwerveDriveMechanism;
@@ -12,6 +13,7 @@ import org.wpilib.command3.Scheduler;
 import org.wpilib.driverstation.internal.DriverStationBackend;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.math.interpolation.InterpolatingDoubleTreeMap;
+import org.wpilib.system.Notifier;
 import yams.core.motorcontrollers.simulation.BatterySim;
 
 /**
@@ -28,6 +30,11 @@ public class Robot extends OpModeRobot
   public final SwerveDriveMechanism  swerve     = new SwerveDriveMechanism();
 
   private final Scheduler scheduler = Scheduler.getDefault();
+
+  /**
+   * Steps the swerve drive simulation every {@link SwerveDriveMechanism#SIMULATION_PERIOD}, on its own thread.
+   */
+  private final Notifier simulationNotifier = new Notifier(swerve::simIterate);
 
   /**
    * This function is run when the robot is first started up and should be used for any initialization code. How the
@@ -75,11 +82,13 @@ public class Robot extends OpModeRobot
   }
 
   /**
-   * This function is called periodically whilst in simulation.
+   * This function is called once when the robot starts in simulation. Starts the {@link Notifier} that steps the
+   * swerve drive simulation every {@link SwerveDriveMechanism#SIMULATION_PERIOD}.
    */
   @Override
-  public void simulationPeriodic()
+  public void simulationInit()
   {
-    swerve.simulationPeriodic();
+    simulationNotifier.setName("Swerve simulation");
+    simulationNotifier.startPeriodic(SwerveDriveMechanism.SIMULATION_PERIOD.in(Seconds));
   }
 }

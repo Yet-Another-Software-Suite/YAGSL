@@ -161,6 +161,26 @@ public class SwerveParser {
    */
   protected static <C extends SmartMotorControllerConfig<C>> SwerveDriveHardware buildSwerveDrive(
       File directory, SwerveDriveConfig<?> swerveDriveConfig, Supplier<C> motorConfigSupplier) {
+    return buildSwerveDrive(directory, swerveDriveConfig, motorConfigSupplier, motorConfigSupplier);
+  }
+
+  /**
+   * {@link #buildSwerveDrive(File, SwerveDriveConfig, Supplier)}, starting the drive and azimuth motor configs from
+   * separate suppliers, such as copies of a base config. The JSON's settings (inversion, gearing, gains, current
+   * limits, idle mode, wrapping and telemetry) are applied on top of what each supplied config already sets.
+   *
+   * @param directory                  Directory holding {@code swervedrive.json} and its {@code modules} folder.
+   * @param swerveDriveConfig          {@link SwerveDriveConfig} to apply the modules, gyro, etc. to.
+   * @param driveMotorConfigSupplier   Creates the config each drive motor starts from, bound to the swerve drive's
+   *                                   command-framework owner (Subsystem or Mechanism).
+   * @param azimuthMotorConfigSupplier Creates the config each azimuth motor starts from, bound to the same owner.
+   * @param <C>                        {@link SmartMotorControllerConfig} type of the command framework.
+   * @return {@link SwerveDriveHardware} containing the raw devices created for the swerve drive.
+   * @throws UncheckedIOException if the directory or any of its configuration files can't be read.
+   */
+  protected static <C extends SmartMotorControllerConfig<C>> SwerveDriveHardware buildSwerveDrive(
+      File directory, SwerveDriveConfig<?> swerveDriveConfig, Supplier<C> driveMotorConfigSupplier,
+      Supplier<C> azimuthMotorConfigSupplier) {
     parse(directory);
     SwerveModule[] modules = new SwerveModule[swerveDriveJson.modules.length];
     SwerveModuleDevices[] moduleDevices = new SwerveModuleDevices[swerveDriveJson.modules.length];
@@ -171,9 +191,9 @@ public class SwerveParser {
 
       ModuleGearings gearings = resolveGearings(moduleJson);
 
-      C driveConfig = createDriveMotorConfig(motorConfigSupplier.get(), swerveDriveConfig, moduleJson, gearings.drive, i);
+      C driveConfig = createDriveMotorConfig(driveMotorConfigSupplier.get(), swerveDriveConfig, moduleJson, gearings.drive, i);
 
-      C azimuthConfig = createAzimuthMotorConfig(motorConfigSupplier.get(), swerveDriveConfig, moduleJson,
+      C azimuthConfig = createAzimuthMotorConfig(azimuthMotorConfigSupplier.get(), swerveDriveConfig, moduleJson,
           gearings.azimuth, i);
 
       ModuleHardware hardware = createModuleHardware(moduleJson, azimuthConfig, driveConfig, swerveDriveConfig);
