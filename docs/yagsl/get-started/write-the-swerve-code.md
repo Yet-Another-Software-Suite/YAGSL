@@ -146,15 +146,15 @@ public class SwerveDriveMechanism implements Mechanism
     drive.updateTelemetry();
   }
 
-  /** Call every SIMULATION_PERIOD in simulation. Holds this mechanism's lock, as the robot loop does. */
-  public synchronized void simIterate()
+  /** Call every SIMULATION_PERIOD in simulation. */
+  public void simIterate()
   {
     drive.simIterate();
   }
 }
 ```
 
-Call `periodic()` from your robot class, before the scheduler runs. In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond: the motor controllers close their loops every millisecond on the real robot, so this simulates them much more closely than one 20 ms step per loop. The `Notifier` runs on its own thread, so the robot loop holds the mechanism's lock, as `simIterate()` does:
+Call `periodic()` from your robot class, before the scheduler runs. In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond: the motor controllers close their loops every millisecond on the real robot, so this simulates them much more closely than one 20 ms step per loop. The `Notifier` runs on its own thread. The YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time:
 
 ```java
 package first.robot;
@@ -184,11 +184,8 @@ public class Robot extends OpModeRobot
   @Override
   public void robotPeriodic()
   {
-    synchronized (swerve)
-    {
-      swerve.periodic();
-      scheduler.run();
-    }
+    swerve.periodic();
+    scheduler.run();
   }
 }
 ```

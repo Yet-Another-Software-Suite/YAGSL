@@ -77,13 +77,8 @@ public class Robot extends OpModeRobot
   @Override
   public void robotPeriodic()
   {
-    // Holds the swerve drive's lock, as SwerveDriveMechanism.simIterate() does, so the simulation Notifier's thread
-    // never steps the drive while the robot loop uses it.
-    synchronized (swerve)
-    {
-      swerve.periodic();
-      scheduler.run();
-    }
+    swerve.periodic();
+    scheduler.run();
   }
 
   /**

@@ -217,10 +217,10 @@ public class SwerveDriveMechanism implements Mechanism
 
   /**
    * Step the swerve drive simulation by {@link #SIMULATION_PERIOD}. Call it every {@link #SIMULATION_PERIOD} in
-   * simulation. It holds this mechanism's lock, which the robot loop also holds, as the robot's simulation
-   * {@link org.wpilib.system.Notifier} calls it from its own thread.
+   * simulation. The robot's simulation {@link org.wpilib.system.Notifier} calls it from its own thread: the YAMS
+   * {@link SwerveDrive} holds its own lock, so the robot loop can use the drive at the same time.
    */
-  public synchronized void simIterate()
+  public void simIterate()
   {
     drive.simIterate();
   }

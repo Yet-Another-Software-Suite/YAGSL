@@ -107,7 +107,7 @@ drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(),
                                        motorConfig);
 ```
 
-The Commands v3 example starts it in `simulationInit()` with `new Notifier(swerve::simIterate)`. The `Notifier` runs on its own thread, so the mechanism's `simIterate()` is `synchronized`, and the robot loop holds the same lock. See the Commands v3 tab of [Write the swerve code](../get-started/write-the-swerve-code.md).
+The Commands v3 example starts it in `simulationInit()` with `new Notifier(swerve::simIterate)`. The `Notifier` runs on its own thread. The YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time. See the Commands v3 tab of [Write the swerve code](../get-started/write-the-swerve-code.md).
 
 {% hint style="info" %}
 [Cosine compensation](module-behaviors.md#cosine-compensation) is tuned for real hardware behavior and can look wrong in simulation. This is expected, not a bug in your config. To compare without it, set `cosineCompensation` to `false` in `swervedrive.json`.
