@@ -23,6 +23,11 @@ public class SwerveDriveJson
    */
   public boolean  gyroInvert;
   /**
+   * Slow each module's wheel by the cosine of how far the module still has to turn. Passed to every module's
+   * {@link yams.core.mechanisms.config.SwerveModuleConfig#withCosineCompensation(boolean)}. Defaults to {@code true}.
+   */
+  public boolean  cosineCompensation = true;
+  /**
    * Module JSONs in order clockwise order starting from front left.
    */
   public String[] modules;

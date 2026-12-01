@@ -69,5 +69,5 @@ The JSON Schema file requires all four fields (`type`, `id`, `channel`, `canbus`
 An `_attached` encoder has no `id`, `channel` or `canbus` of its own: it is read through the module's `angle` motor controller, so it needs a SparkMAX, SparkFlex or Thrifty Nova angle motor. See [Device type strings](device-types.md#absolute-encoders) for which encoders each one accepts.
 
 {% hint style="info" %}
-There is no per-module `useCosineCompensator` toggle anymore. Cosine compensation is always applied by the parser. See [Module Behaviors](../../how-it-works/module-behaviors.md) for what it does.
+There is no per-module `useCosineCompensator` toggle anymore. Cosine compensation is on for every module unless [`swervedrive.json`](swervedrive-json.md) sets `cosineCompensation` to `false`. See [Module Behaviors](../../how-it-works/module-behaviors.md#cosine-compensation) for what it does.
 {% endhint %}

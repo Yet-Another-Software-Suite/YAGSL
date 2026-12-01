@@ -24,6 +24,10 @@ All PR's should be based off of and merged into `main`.
 
 ## Next release
 
+* `swervedrive.json` takes `cosineCompensation`, default `true`. Set it to `false` to turn cosine compensation off on every module. The config generator has it under **Advanced** on the Properties tab. See [swervedrive.json](../reference/json-schema/swervedrive-json.md).
+
+## 2026.11.30
+
 Uses YAMS `2026.11.30`. See [Install YAGSL](../get-started/02-install-yagsl.md).
 
 * **Breaking: create the drive straight from its config folder.** `SwerveParser.createSwerveDrive(directory, config)` and `createSwerveDriveDevices(directory, config)` read the folder themselves, so there is no `SwerveParser.parse(directory)` to call first. `parse` and `parseDirectory` are no longer public, and `createSwerveDrive(config)` and `createSwerveDriveDevices(config)` are gone. See [Write the swerve code](../get-started/write-the-swerve-code.md). ([#98](https://github.com/Yet-Another-Software-Suite/YAGSL/pull/98))
