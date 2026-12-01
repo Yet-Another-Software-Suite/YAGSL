@@ -28,7 +28,7 @@ Both use a Pigeon 2, which simulates on every computer, and both have [live tuni
 
 {% tabs %}
 {% tab title="Download a release" %}
-Every [YAGSL release](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest) attaches both examples as ready-to-open projects: `example-commands2.zip` and `example-commands3.zip`. Download one, extract it, and open the folder in WPILib VS Code. It already uses the release's YAGSL and YAMS vendordeps.
+Every [YAGSL release](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest) attaches both examples as ready-to-open projects: `example-commands2.zip` and `example-commands3.zip`. Download one, extract it, and open the folder in WPILib VS Code. It already uses the release's YAGSL and YAMS vendordeps, and its `build.gradle` already has the `YAGSL_TESTING` block removed, so it builds as it is.
 {% endtab %}
 
 {% tab title="From the repository" %}
@@ -60,7 +60,7 @@ Connect a gamepad on port 0 and enable teleop (on Commands v3, pick a teleop opm
 
 The [config generator](https://config.yagsl.com)'s Quick Start Guide walks through this with your own configuration. In short:
 
-1. Download the example zip from the latest release, or copy the example's folder out of the repository. From the repository, open its `build.gradle`, delete the block between `// YAGSL_TESTING` and `// END_YAGSL_TESTING`, and install YAGSL as in [Install YAGSL](get-started/02-install-yagsl.md).
+1. Download the example zip from the latest release: it is ready to use. Or copy the example's folder out of the repository, open its `build.gradle`, delete the block between `// YAGSL_TESTING` and `// END_YAGSL_TESTING` (it builds YAGSL and YAMS from source), and install YAGSL as in [Install YAGSL](get-started/02-install-yagsl.md).
 2. Set your team number (**WPILib: Set Team Number**).
 3. Replace `src/main/deploy/swerve` with the configuration you generated at [config.yagsl.com](https://config.yagsl.com).
 4. Keep the hardware vendordeps in `vendordeps/` for the devices in your configuration, and remove the rest.
