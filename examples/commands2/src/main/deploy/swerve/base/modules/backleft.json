@@ -1,12 +1,12 @@
 {
   "$schema": "https://config.yagsl.com/schemas/module.json",
   "drive": {
-    "type": "talonfx_krakenx60",
+    "type": "talonfx_krakenx60foc",
     "id": 2,
     "canbus": ""
   },
   "angle": {
-    "type": "talonfx_krakenx60",
+    "type": "talonfx_krakenx60foc",
     "id": 50,
     "canbus": ""
   },

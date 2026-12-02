@@ -37,7 +37,7 @@ The `<motor>` suffix tells YAGSL which `DCMotor` model to use for feedforward an
 
 | Controller                                                    | `type` values                                                                                                     |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| [TalonFX](motor-controllers.md#talonfx-kraken-x60-kraken-x44) | `talonfx_krakenx44`, `talonfx_krakenx60`, `talonfx_falcon`, `talonfx_falcon500`                                   |
+| [TalonFX](motor-controllers.md#talonfx-kraken-x60-kraken-x44) | `talonfx_krakenx44`, `talonfx_krakenx60`, `talonfx_falcon`, `talonfx_falcon500`, and each with `foc`, such as `talonfx_krakenx60foc` |
 | [TalonFXS](motor-controllers.md#talonfxs)                     | `talonfxs_neo`, `talonfxs_neo2`, `talonfxs_neo550`, `talonfxs_vortex`, `talonfxs_pulsar`, `talonfxs_minion`       |
 | [SparkMAX](motor-controllers.md#sparkmax)                     | `sparkmax_neo`, `sparkmax_neo2`, `sparkmax_neo550`, `sparkmax_vortex`, `sparkmax_pulsar`, `sparkmax_minion`       |
 | [SparkFlex](motor-controllers.md#sparkflex)                   | `sparkflex_neo`, `sparkflex_neo2`, `sparkflex_neo550`, `sparkflex_vortex`, `sparkflex_pulsar`, `sparkflex_minion` |
@@ -60,6 +60,7 @@ Every controller takes a bus number in `canbus`. Only CTRE controllers (`talonfx
 TalonFX is the controller for Kraken X44/X60 and (legacy) Falcon 500 motors. Commonly used as a drive motor for its power and efficiency versus REV NEOs.
 
 * [Kraken product page](https://wcproducts.com/products/kraken)
+* Add `foc` to the motor to drive it with FOC, such as `talonfx_krakenx60foc` or `talonfx_falcon500foc`. FOC needs a [Phoenix Pro](https://v6.docs.ctr-electronics.com/en/latest/docs/licensing/licensing.html) license on the TalonFX. Without `foc`, the TalonFX drives the motor without FOC.
 * Upgradeable/configurable via [Tuner X](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/index.html). Watch the LED status code when debugging. Settings changed in Tuner X are overwritten on startup by YAGSL.
 
 {% hint style="warning" %}

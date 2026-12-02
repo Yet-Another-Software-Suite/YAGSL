@@ -249,7 +249,8 @@ With a removed gyro, change to a supported one, or keep yours with `custom` and 
 
 Controllers are `talonfx`, `talonfxs`, `sparkmax`, `sparkflex` and `nova`. Motors are `neo`,
 `neo2`, `neo550`, `vortex`, `minion`, `pulsar`, `krakenx44`, `krakenx60`, `falcon` and
-`falcon500`. A TalonFX only takes `krakenx44`, `krakenx60`, `falcon` and `falcon500`.
+`falcon500`. A TalonFX only takes `krakenx44`, `krakenx60`, `falcon` and `falcon500`, each also
+with `foc` to drive it with FOC, such as `krakenx60foc`.
 
 | 2026.4.1 | 2027 |
 | --- | --- |
@@ -261,7 +262,7 @@ Controllers are `talonfx`, `talonfxs`, `sparkmax`, `sparkflex` and `nova`. Motor
 | `falcon`, `falcon500` | `talonfx_falcon` |
 | `talonfx`, `krakenx60` | `talonfx_krakenx60` |
 | `krakenx44` | `talonfx_krakenx44` |
-| `falcon500foc`, `krakenx60foc` | **Removed.** Use `talonfx_falcon` or `talonfx_krakenx60`. |
+| `falcon500foc`, `krakenx60foc` | `talonfx_falcon500foc`, `talonfx_krakenx60foc` |
 | `talonfxs_neo`, `talonfxs_neo550`, `talonfxs_vortex`, `talonfxs_minion` | Same |
 | `nova_neo`, `nova_neo550`, `nova_vortex`, `nova_minion` | Same |
 | `*_pulsar` (not supported) | `sparkmax_pulsar`, `sparkflex_pulsar`, `talonfxs_pulsar`, `nova_pulsar` |

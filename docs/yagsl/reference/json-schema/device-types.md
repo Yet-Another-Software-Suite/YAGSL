@@ -29,13 +29,13 @@ Used in [module json](module-json.md)'s `drive.type` and `angle.type`. Format is
 
 | Controller family | Motor suffixes in the schema                          | Vendor library |
 | ----------------- | ----------------------------------------------------- | -------------- |
-| `talonfx_`        | `krakenx44`, `krakenx60`, `falcon`, `falcon500`       | Phoenix 6      |
+| `talonfx_`        | `krakenx44`, `krakenx60`, `falcon`, `falcon500`, and each with `foc` (`krakenx60foc`, `falcon500foc`) | Phoenix 6      |
 | `talonfxs_`       | `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion` | Phoenix 6      |
 | `sparkmax_`       | `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion` | REVLib         |
 | `sparkflex_`      | `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion` | REVLib         |
 | `nova_`           | `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion` | ThriftyLib     |
 
-e.g. `talonfx_krakenx60`, `sparkmax_neo`, `sparkflex_vortex`, `nova_minion`.
+e.g. `talonfx_krakenx60`, `talonfx_krakenx60foc`, `sparkmax_neo`, `sparkflex_vortex`, `nova_minion`.
 
 The motor suffix selects the `DCMotor` model used for feedforward and simulation:
 
@@ -49,6 +49,11 @@ The motor suffix selects the `DCMotor` model used for feedforward and simulation
 | `krakenx44`           | `DCMotor.getKrakenX44(1)`                                                 |
 | `krakenx60`           | `DCMotor.getKrakenX60(1)`                                                 |
 | `falcon`, `falcon500` | `DCMotor.getFalcon500(1)`                                                 |
+| `krakenx44foc`        | `DCMotor.getKrakenX44Foc(1)`                                              |
+| `krakenx60foc`        | `DCMotor.getKrakenX60Foc(1)`                                              |
+| `falconfoc`, `falcon500foc` | `DCMotor.getFalcon500Foc(1)`                                        |
+
+A TalonFX drives a `foc` motor with FOC (Field Oriented Control), and the others without. FOC gives a Kraken or Falcon more torque and power, and needs a [Phoenix Pro](https://v6.docs.ctr-electronics.com/en/latest/docs/licensing/licensing.html) license on the TalonFX: an unlicensed TalonFX ignores it. In simulation, the FOC motor models the motor as the TalonFX drives it.
 
 Every motor suffix above is a **brushless** motor. SparkMAX itself is still fully supported, but only in brushless mode. There is no `type` value for a brushed motor on any controller family (the old `sparkmax_brushed` and `talonsrx` types are gone). See [Motor Controllers](../hardware/motor-controllers.md) and [Schema Changes](../../upgrading/schema-changes.md).
 

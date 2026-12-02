@@ -60,6 +60,9 @@ abstract class SimGainsTest {
           Map.entry("talonfx_krakenx44", new double[] {1, 15, 0.3}),
           Map.entry("talonfx_krakenx60", new double[] {1, 15, 0.3}),
           Map.entry("talonfx_falcon", new double[] {1, 15, 0.3}),
+          Map.entry("talonfx_krakenx44foc", new double[] {1, 15, 0.3}),
+          Map.entry("talonfx_krakenx60foc", new double[] {1, 15, 0.3}),
+          Map.entry("talonfx_falconfoc", new double[] {1, 15, 0.3}),
           Map.entry("talonfxs_neo", new double[] {1, 15, 0.3}),
           Map.entry("talonfxs_neo2", new double[] {1, 15, 0.3}),
           Map.entry("talonfxs_neo550", new double[] {1, 8, 0.6}),
@@ -382,6 +385,13 @@ class SimGainsTalonFXTest extends SimGainsTest {
   @Override
   String[] motors() {
     return new String[] {"talonfx_krakenx60", "talonfx_krakenx44", "talonfx_falcon"};
+  }
+}
+
+class SimGainsTalonFXFOCTest extends SimGainsTest {
+  @Override
+  String[] motors() {
+    return new String[] {"talonfx_krakenx60foc", "talonfx_krakenx44foc", "talonfx_falconfoc"};
   }
 }
 
