@@ -154,7 +154,7 @@ public class SwerveDriveMechanism implements Mechanism
 }
 ```
 
-Call `periodic()` from your robot class, before the scheduler runs. In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond: the motor controllers close their loops every millisecond on the real robot, so this simulates them much more closely than one 20 ms step per loop. The `Notifier` runs on its own thread. The YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time:
+Call `periodic()` from your robot class, before the scheduler runs. In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond: the motor controllers close their loops every millisecond on the real robot, so this simulates them much more closely than one 20 ms step per loop. The `Notifier` runs on its own thread. The YAMS `SwerveDrive` holds its own lock in YAMS releases newer than 2026.11.30, so the robot loop can use the drive at the same time:
 
 ```java
 package first.robot;
@@ -294,7 +294,7 @@ public class AngularVelocityTeleop implements OpMode
 {% endtabs %}
 
 {% hint style="info" %}
-**Why bind `zeroOdometryHeading()` to a button combo?** Gyros can drift, or power on facing the wrong direction. A button combo (Menu + View, or both bumpers) lets the driver instantly re-align field-relative control without touching the Driver Station. Always bind this. It has saved matches. `zeroGyro()` is the same as YAMS's `zeroOdometryHeading()`: it turns the odometry's heading, which field-relative driving uses, to 0. The gyro itself keeps its reading.
+**Why bind `zeroOdometryHeading()` to a button combo?** Gyros can drift, or power on facing the wrong direction. A button combo (Menu + View, or both bumpers) lets the driver instantly re-align field-relative control without touching the Driver Station. Always bind this. It has saved matches. `zeroOdometryHeading()` turns the odometry's heading, which field-relative driving uses, to 0. The gyro itself keeps its reading. It replaces `zeroGyro()`, which YAMS deprecates.
 {% endhint %}
 
 Complete projects for both are in the [YAGSL examples](../../../examples).

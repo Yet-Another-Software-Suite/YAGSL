@@ -135,6 +135,7 @@ swerve/
 | `imu: {type, id, canbus}` | `gyro: {type, id, canbus, channel}` | Renamed. The `type` strings changed; see [Gyros](#gyros). `channel` is the USB port for `navx3_usb`. |
 | `invertedIMU` | `gyroInvert` | Renamed. Default `false`. |
 | | `gyroAxis` | New. `"yaw"` (default), `"pitch"` or `"roll"`: the gyro axis used as the robot heading. |
+| | `cosineCompensation` | New. Default `true`. Set it to `false` to turn cosine compensation off for the whole drive. |
 | `modules` | `modules` | Unchanged. Each module's name is its file name without `.json`. |
 
 ```json
@@ -158,7 +159,7 @@ swerve/
 | `conversionFactors: {drive: {gearRatio, diameter, factor}, angle: {gearRatio, factor}}` | `gearing: {drive: {gearRatio, diameter}, angle: {gearRatio}}` | Renamed, and `factor` is gone. Optional: it overrides `physicalproperties.json` for this module. The override rule changed; see the warning below. |
 | `inverted: {drive, angle}` | Same | |
 | `location: {front, left}` | Same | Inches from the robot's center. |
-| `useCosineCompensator` | Removed | Cosine compensation is always on. See [Behavior changes](#behavior-changes). |
+| `useCosineCompensator` | Removed | It's one setting for the whole drive now: `cosineCompensation` in `swervedrive.json`. See [Behavior changes](#behavior-changes). |
 
 > [!WARNING]
 > A module's `gearing.drive` replaces the shared drive gearing when its `gearRatio` isn't `0`. A
@@ -525,7 +526,8 @@ The [examples](examples) show both: `examples/commands2` and `examples/commands3
 - **Drive feedforward.** When the drive's `v` is `0`, kV is 12 V divided by the wheel's speed at
   the motor's free speed. In 2026.4.1 it was 12 V divided by the maximum speed you passed in.
   The angle motor gets no automatic feedforward.
-- **Cosine compensation** is always on. Robot code can turn it off per module with
+- **Cosine compensation** is on unless `swervedrive.json` sets `cosineCompensation` to `false`.
+  Robot code can still turn it off for one module with
   `module.getConfig().withCosineCompensation(false)`.
 - **Idle modes.** Drive motors coast and angle motors brake.
 - **Absolute encoder feedback.** An absolute encoder attached to the angle motor controller, or a
