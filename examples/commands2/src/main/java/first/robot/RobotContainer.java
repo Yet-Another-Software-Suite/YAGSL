@@ -137,4 +137,13 @@ public class RobotContainer
     return autoChooser.getSelected();
   }
 
+  /**
+   * The swerve drive subsystem, for the robot's simulation {@link org.wpilib.system.Notifier} to step.
+   *
+   * @return The swerve drive subsystem.
+   */
+  public SwerveDriveSubsystem getSwerve()
+  {
+    return swerve;
+  }
 }

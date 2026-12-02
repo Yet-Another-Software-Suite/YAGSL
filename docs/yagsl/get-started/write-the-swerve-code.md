@@ -9,6 +9,8 @@ Wire YAGSL into your robot code. `SwerveParser` reads your `swerve/base` config 
 ```java
 package first.robot.subsystems.swervedrive;
 
+import static org.wpilib.units.Units.Milliseconds;
+
 import java.io.File;
 import java.util.function.DoubleSupplier;
 import org.wpilib.command2.Command;
@@ -18,7 +20,9 @@ import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.system.Filesystem;
+import org.wpilib.units.measure.Time;
 import swervelib.commands2.SwerveParser;
+import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
 import yams.commands2.swerve.SwerveInputStream;
@@ -27,6 +31,9 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 
 public class SwerveDriveSubsystem extends SubsystemBase
 {
+
+  /** How much time each simIterate() simulates. The robot steps the simulation this often. */
+  public static final Time SIMULATION_PERIOD = Milliseconds.of(1);
 
   private final SwerveDrive drive;
 
@@ -40,7 +47,10 @@ public class SwerveDriveSubsystem extends SubsystemBase
         .withRotationController(new PIDController(3, 0, 0))
         .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
 
-    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
+    // Every drive and azimuth motor's config starts from a copy of this one, then YAGSL applies the JSON on top.
+    var motorConfig = new SmartMotorControllerConfig(this).withSimulationPeriod(SIMULATION_PERIOD);
+    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg,
+                                           motorConfig);
   }
 
   public SwerveInputStream getAngularVelocityStream(DoubleSupplier x, DoubleSupplier y,
@@ -67,11 +77,23 @@ public class SwerveDriveSubsystem extends SubsystemBase
     drive.updateTelemetry();
   }
 
-  @Override
-  public void simulationPeriodic()
+  /** Step the swerve drive simulation by SIMULATION_PERIOD. The robot's simulation Notifier calls it. */
+  public void simIterate()
   {
     drive.simIterate();
   }
+}
+```
+
+In simulation, a `Notifier` started in `Robot.simulationInit()` calls `simIterate()` every millisecond: the motor controllers close their loops every millisecond on the real robot, so this simulates them much more closely than one 20 ms step per loop. The `Notifier` runs on its own thread. The YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time:
+
+```java
+// In Robot.java, with a getSwerve() on your RobotContainer that returns the SwerveDriveSubsystem.
+@Override
+public void simulationInit()
+{
+  m_simulationNotifier = new Notifier(m_robotContainer.getSwerve()::simIterate);
+  m_simulationNotifier.startPeriodic(SwerveDriveSubsystem.SIMULATION_PERIOD.in(Seconds));
 }
 ```
 {% endtab %}

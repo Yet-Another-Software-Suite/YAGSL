@@ -4,10 +4,14 @@
 
 package first.robot;
 
+import static org.wpilib.units.Units.Seconds;
+
+import first.robot.subsystems.swervedrive.SwerveDriveSubsystem;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.driverstation.internal.DriverStationBackend;
 import org.wpilib.framework.TimedRobot;
+import org.wpilib.system.Notifier;
 import org.wpilib.system.Timer;
 
 /**
@@ -22,6 +26,11 @@ public class Robot extends TimedRobot
   private        Command m_autonomousCommand;
 
   private final RobotContainer m_robotContainer;
+
+  /**
+   * Steps the swerve drive simulation every {@link SwerveDriveSubsystem#SIMULATION_PERIOD}, on its own thread.
+   */
+  private Notifier m_simulationNotifier;
 
   private final Timer disabledTimer;
 
@@ -158,6 +167,9 @@ public class Robot extends TimedRobot
   @Override
   public void simulationInit()
   {
+    m_simulationNotifier = new Notifier(m_robotContainer.getSwerve()::simIterate);
+    m_simulationNotifier.setName("Swerve simulation");
+    m_simulationNotifier.startPeriodic(SwerveDriveSubsystem.SIMULATION_PERIOD.in(Seconds));
   }
 
   /**
