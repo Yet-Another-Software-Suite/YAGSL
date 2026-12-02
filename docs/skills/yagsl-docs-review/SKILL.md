@@ -18,6 +18,7 @@ Assume the reader:
 * Does not know swerve kinematics, field-oriented driving, PID or feedforward beyond the names.
 * Has swerve modules on a robot (or on a cart) and knows its CAN IDs, or knows where to find them, but has never used YAGSL or the config generator.
 * Is often reading on a phone at a build meeting, with a robot that does not drive yet.
+* Is a high school student with a short attention span. They skim, and give up at the first wall of text.
 
 If a page needs more than this, it says so at the top and links to where to learn it (WPILib docs for command-based and PID basics, the vendor's docs for its motor controllers and encoders).
 
@@ -65,6 +66,19 @@ Any missing step is the most important finding in the review.
 * When two pages walk the same check (inversion, offsets), one owns the steps and the other links to it.
 * Flag two pages that explain the same confusion in different ways (for example Troubleshooting and Find your problem, or drift causes and the 8 steps). Merge them, or give each a clear different job.
 
+### Easy to scan
+
+Every page, reference pages included, should be quick to read on a phone:
+
+* **Short sentences.** Aim for under about 25 words. Split any sentence over about 35 words.
+* **Short paragraphs.** Split a paragraph over about 70 words, or turn it into bullets or numbered steps. One idea per bullet.
+* **Lists, not long sentences.** Three or more items, options or cases in one sentence become a bulleted list.
+* **Plain words.** Write "use", not "utilize", "start from", not "seed", and "isn't", not "is not". Explain a term the first time it appears.
+* **Tables only for short cells,** such as numbers, names, units and ✅ / ⚠️ comparison grids. A table with a sentence in any cell scrolls sideways on a phone: make it a list, with the first column in bold (`**name**: what it does`). When a table becomes a list, update text that points at it ("the table below", "each row", "the Download column").
+* **Keep every fact and link** when shortening. Split and reword, don't cut content.
+
+A wall of text or a wide prose table on a tutorial or how-to page is **Major**: the reader stops there.
+
 ### Steps: steppers first, sub-step pages for complex work
 
 Anything the reader does in order, such as setup steps, a tuning sequence or checks on the robot, goes in a GitBook stepper on the page, not in numbered headings:
@@ -110,6 +124,9 @@ These apply to every page:
 * No em dashes. Use a comma, colon, parentheses or a new sentence.
 * Example robot code uses the `first.robot` package with `first/Main.java`, never `frc.robot`.
 * Say SystemCore, never RIO or roboRIO.
+* Check pages at phone width (GitBook's preview, narrowed): no table or text should scroll the page sideways.
+* Describe how the current code works, plainly. Never write "needs a release newer than X" or "in releases greater than X". Mention a gap until the next release in the PR, not on the page.
+* Past changelog entries are a record of each release: fix their formatting, but don't rewrite them.
 * Configuration lives in JSON files under `deploy/swerve`; name the file every time a page changes a value, and link its Reference page.
 * Point readers to the config generator (config.yagsl.com) for new configurations instead of hand-writing JSON.
 * Swerve examples use `drive.getField2d()`, never a new `Field2d`.
