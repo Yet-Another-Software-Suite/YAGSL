@@ -24,7 +24,10 @@ All PR's should be based off of and merged into `main`.
 
 ## Next release
 
-* Uses YAMS `2026.12.01`, whose `SwerveDrive` is thread safe: `simIterate()` can run from a `Notifier` while the robot loop runs `updateTelemetry()` and a vision thread adds measurements. The gyro supplier runs while the drive's lock is held, so it must never wait on another thread. See [Install YAGSL](../get-started/02-install-yagsl.md).
+* Uses YAMS `2026.12.02.1`.
+* TalonFX motors take a `foc` suffix to drive with FOC: `talonfx_krakenx60foc`, `talonfx_krakenx44foc`, `talonfx_falconfoc` and `talonfx_falcon500foc`. The plain types, such as `talonfx_krakenx60`, drive without FOC. FOC needs a Phoenix Pro license, and the config generator offers the FOC motors. See [Device Type Strings](../reference/json-schema/device-types.md).
+* A simulated TalonFX models the motor as it drives it, with or without FOC. A stiff azimuth gain no longer overshoots and spins without end in simulation.
+* The YAMS `SwerveDrive` is thread safe: `simIterate()` can run from a `Notifier` while the robot loop runs `updateTelemetry()` and a vision thread adds measurements. The gyro supplier runs while the drive's lock is held, so it must never wait on another thread. See [Install YAGSL](../get-started/02-install-yagsl.md).
 * `swervedrive.json` takes `cosineCompensation`, default `true`. Set it to `false` to turn cosine compensation off on every module. The config generator has it under **Advanced** on the Properties tab. See [swervedrive.json](../reference/json-schema/swervedrive-json.md).
 * `SwerveParser.createSwerveDrive(directory, config, motorConfig)` and the matching `createSwerveDriveDevices` start every drive and azimuth motor's config from a copy of a base `SmartMotorControllerConfig`, with the JSON applied on top. `createSwerveDrive(directory, config, driveMotorConfig, azimuthMotorConfig)` takes a separate base for each. Use it for settings the JSON doesn't cover, such as `withSimulationPeriod(...)`. See [Simulation](../how-it-works/telemetry-and-vision.md#simulation).
 * The Commands v3 example simulates in 1 ms steps: its motors use a 1 ms simulation period, and a `Notifier` started in `simulationInit()` steps the drive every millisecond.
