@@ -62,6 +62,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#gyro" tabindex="0">gyro</a></li>
 <li><a href="#gyroAxis" tabindex="0">gyroAxis</a></li>
 <li><a href="#gyroInvert" tabindex="0">gyroInvert</a></li>
+<li><a href="#cosineCompensation" tabindex="0">cosineCompensation</a></li>
 <li><a href="#modules" tabindex="0">modules</a></li>
 </ol>
 </li>
@@ -99,24 +100,29 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="DeviceJson.html" title="class in swervelib.core.parser.json">DeviceJson</a></code></div>
-<div class="col-second even-row-color"><code><a href="#gyro" class="member-name-link">gyro</a></code></div>
+<div class="col-first even-row-color"><code>boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#cosineCompensation" class="member-name-link">cosineCompensation</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">Slow each module's wheel by the cosine of how far the module still has to turn.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="DeviceJson.html" title="class in swervelib.core.parser.json">DeviceJson</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#gyro" class="member-name-link">gyro</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Robot Gyroscope used to determine the heading of the robot.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#gyroAxis" class="member-name-link">gyroAxis</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#gyroAxis" class="member-name-link">gyroAxis</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Gyro axis that points up through the robot, one of <code>yaw</code>, <code>pitch</code>, or <code>roll</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>boolean</code></div>
-<div class="col-second even-row-color"><code><a href="#gyroInvert" class="member-name-link">gyroInvert</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#gyroInvert" class="member-name-link">gyroInvert</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Invert the Gyroscope heading of the robot.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
-<div class="col-second odd-row-color"><code><a href="#modules" class="member-name-link">modules</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
+<div class="col-second even-row-color"><code><a href="#modules" class="member-name-link">modules</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Module JSONs in order clockwise order starting from front left.</div>
 </div>
 </div>
@@ -178,6 +184,16 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">gyroInvert</span></div>
 <div class="block">Invert the Gyroscope heading of the robot.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="cosineCompensation">
+<h3>cosineCompensation</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">cosineCompensation</span></div>
+<div class="block">Slow each module's wheel by the cosine of how far the module still has to turn. Passed to every module's
+<a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveModuleConfig.html#withCosineCompensation(boolean)" title="class or interface in yams.core.mechanisms.config" class="external-link"><code>SwerveModuleConfig.withCosineCompensation(boolean)</code></a>. Defaults to <code>true</code>.</div>
 </div>
 </section>
 </li>

@@ -153,6 +153,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Read the JSON configuration in a directory, build the <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/swerve/SwerveModule.html" title="class or interface in yams.core.mechanisms.swerve" class="external-link"><code>SwerveModule</code></a>s and gyro from it and apply them to the
 given <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link"><code>SwerveDriveConfig</code></a>, collecting the raw vendor hardware devices created along the way.</div>
 </dd>
+<dt><a href="swervelib/core/parser/SwerveParser.html#buildSwerveDrive(java.io.File,yams.core.mechanisms.config.SwerveDriveConfig,java.util.function.Supplier,java.util.function.Supplier)" class="member-name-link">buildSwerveDrive(File, SwerveDriveConfig, Supplier, Supplier)</a> - Static method in class swervelib.core.parser.<a href="swervelib/core/parser/SwerveParser.html" title="class in swervelib.core.parser">SwerveParser</a></dt>
+<dd>
+<div class="block"><a href="swervelib/core/parser/SwerveParser.html#buildSwerveDrive(java.io.File,yams.core.mechanisms.config.SwerveDriveConfig,java.util.function.Supplier)"><code>SwerveParser.buildSwerveDrive(File, SwerveDriveConfig, Supplier)</code></a>, starting the drive and azimuth motor configs from
+separate suppliers, such as copies of a base config.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:C">C</h2>
 <dl class="index">
@@ -197,6 +202,10 @@ given <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/c
 <dd>
 <div class="block">SmartIO channel, or for a USB gyroscope the Systemcore USB port number (0 for USB0).</div>
 </dd>
+<dt><a href="swervelib/core/parser/json/SwerveDriveJson.html#cosineCompensation" class="member-name-link">cosineCompensation</a> - Variable in class swervelib.core.parser.json.<a href="swervelib/core/parser/json/SwerveDriveJson.html" title="class in swervelib.core.parser.json">SwerveDriveJson</a></dt>
+<dd>
+<div class="block">Slow each module's wheel by the cosine of how far the module still has to turn.</div>
+</dd>
 <dt><a href="swervelib/core/parser/deserializer/ReflectionsManager.html#create(swervelib.core.parser.deserializer.ReflectionsManager.VENDOR,java.lang.String,java.lang.Class%5B%5D,java.lang.Object%5B%5D)" class="member-name-link">create(ReflectionsManager.VENDOR, String, Class[], Object[])</a> - Static method in class swervelib.core.parser.deserializer.<a href="swervelib/core/parser/deserializer/ReflectionsManager.html" title="class in swervelib.core.parser.deserializer">ReflectionsManager</a></dt>
 <dd>
 <div class="block">Create objects if the vendordep exists.</div>
@@ -205,9 +214,29 @@ given <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/c
 <dd>
 <div class="block">Read the swerve configuration in a directory and create a <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/commands2/swerve/SwerveDrive.html" title="class or interface in yams.commands2.swerve" class="external-link"><code>SwerveDrive</code></a> from it.</div>
 </dd>
+<dt><a href="swervelib/commands2/SwerveParser.html#createSwerveDrive(java.io.File,yams.commands2.config.SwerveDriveConfig,yams.commands2.config.SmartMotorControllerConfig)" class="member-name-link">createSwerveDrive(File, SwerveDriveConfig, SmartMotorControllerConfig)</a> - Static method in class swervelib.commands2.<a href="swervelib/commands2/SwerveParser.html" title="class in swervelib.commands2">SwerveParser</a></dt>
+<dd>
+<div class="block"><a href="swervelib/commands2/SwerveParser.html#createSwerveDrive(java.io.File,yams.commands2.config.SwerveDriveConfig)"><code>SwerveParser.createSwerveDrive(File, SwerveDriveConfig)</code></a>, starting every drive and azimuth motor's config from a copy of
+<code>motorConfig</code>.</div>
+</dd>
+<dt><a href="swervelib/commands2/SwerveParser.html#createSwerveDrive(java.io.File,yams.commands2.config.SwerveDriveConfig,yams.commands2.config.SmartMotorControllerConfig,yams.commands2.config.SmartMotorControllerConfig)" class="member-name-link">createSwerveDrive(File, SwerveDriveConfig, SmartMotorControllerConfig, SmartMotorControllerConfig)</a> - Static method in class swervelib.commands2.<a href="swervelib/commands2/SwerveParser.html" title="class in swervelib.commands2">SwerveParser</a></dt>
+<dd>
+<div class="block"><a href="swervelib/commands2/SwerveParser.html#createSwerveDrive(java.io.File,yams.commands2.config.SwerveDriveConfig)"><code>SwerveParser.createSwerveDrive(File, SwerveDriveConfig)</code></a>, starting every drive motor's config from a copy of
+<code>driveMotorConfig</code> and every azimuth motor's config from a copy of <code>azimuthMotorConfig</code>.</div>
+</dd>
 <dt><a href="swervelib/commands3/SwerveParser.html#createSwerveDrive(java.io.File,yams.commands3.config.SwerveDriveConfig)" class="member-name-link">createSwerveDrive(File, SwerveDriveConfig)</a> - Static method in class swervelib.commands3.<a href="swervelib/commands3/SwerveParser.html" title="class in swervelib.commands3">SwerveParser</a></dt>
 <dd>
 <div class="block">Read the swerve configuration in a directory and create a <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/commands3/swerve/SwerveDrive.html" title="class or interface in yams.commands3.swerve" class="external-link"><code>SwerveDrive</code></a> from it.</div>
+</dd>
+<dt><a href="swervelib/commands3/SwerveParser.html#createSwerveDrive(java.io.File,yams.commands3.config.SwerveDriveConfig,yams.commands3.config.SmartMotorControllerConfig)" class="member-name-link">createSwerveDrive(File, SwerveDriveConfig, SmartMotorControllerConfig)</a> - Static method in class swervelib.commands3.<a href="swervelib/commands3/SwerveParser.html" title="class in swervelib.commands3">SwerveParser</a></dt>
+<dd>
+<div class="block"><a href="swervelib/commands3/SwerveParser.html#createSwerveDrive(java.io.File,yams.commands3.config.SwerveDriveConfig)"><code>SwerveParser.createSwerveDrive(File, SwerveDriveConfig)</code></a>, starting every drive and azimuth motor's config from a copy of
+<code>motorConfig</code>.</div>
+</dd>
+<dt><a href="swervelib/commands3/SwerveParser.html#createSwerveDrive(java.io.File,yams.commands3.config.SwerveDriveConfig,yams.commands3.config.SmartMotorControllerConfig,yams.commands3.config.SmartMotorControllerConfig)" class="member-name-link">createSwerveDrive(File, SwerveDriveConfig, SmartMotorControllerConfig, SmartMotorControllerConfig)</a> - Static method in class swervelib.commands3.<a href="swervelib/commands3/SwerveParser.html" title="class in swervelib.commands3">SwerveParser</a></dt>
+<dd>
+<div class="block"><a href="swervelib/commands3/SwerveParser.html#createSwerveDrive(java.io.File,yams.commands3.config.SwerveDriveConfig)"><code>SwerveParser.createSwerveDrive(File, SwerveDriveConfig)</code></a>, starting every drive motor's config from a copy of
+<code>driveMotorConfig</code> and every azimuth motor's config from a copy of <code>azimuthMotorConfig</code>.</div>
 </dd>
 <dt><a href="swervelib/commands2/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands2.config.SwerveDriveConfig)" class="member-name-link">createSwerveDriveDevices(File, SwerveDriveConfig)</a> - Static method in class swervelib.commands2.<a href="swervelib/commands2/SwerveParser.html" title="class in swervelib.commands2">SwerveParser</a></dt>
 <dd>
@@ -215,11 +244,31 @@ given <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/c
 hardware devices created along the way (drive/azimuth motor controllers, absolute encoders, and the gyro) alongside
 it.</div>
 </dd>
+<dt><a href="swervelib/commands2/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands2.config.SwerveDriveConfig,yams.commands2.config.SmartMotorControllerConfig)" class="member-name-link">createSwerveDriveDevices(File, SwerveDriveConfig, SmartMotorControllerConfig)</a> - Static method in class swervelib.commands2.<a href="swervelib/commands2/SwerveParser.html" title="class in swervelib.commands2">SwerveParser</a></dt>
+<dd>
+<div class="block"><a href="swervelib/commands2/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands2.config.SwerveDriveConfig)"><code>SwerveParser.createSwerveDriveDevices(File, SwerveDriveConfig)</code></a>, starting every drive and azimuth motor's config from
+a copy of <code>motorConfig</code>.</div>
+</dd>
+<dt><a href="swervelib/commands2/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands2.config.SwerveDriveConfig,yams.commands2.config.SmartMotorControllerConfig,yams.commands2.config.SmartMotorControllerConfig)" class="member-name-link">createSwerveDriveDevices(File, SwerveDriveConfig, SmartMotorControllerConfig, SmartMotorControllerConfig)</a> - Static method in class swervelib.commands2.<a href="swervelib/commands2/SwerveParser.html" title="class in swervelib.commands2">SwerveParser</a></dt>
+<dd>
+<div class="block"><a href="swervelib/commands2/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands2.config.SwerveDriveConfig)"><code>SwerveParser.createSwerveDriveDevices(File, SwerveDriveConfig)</code></a>, starting every drive and azimuth motor's config from
+a copy of a base config.</div>
+</dd>
 <dt><a href="swervelib/commands3/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands3.config.SwerveDriveConfig)" class="member-name-link">createSwerveDriveDevices(File, SwerveDriveConfig)</a> - Static method in class swervelib.commands3.<a href="swervelib/commands3/SwerveParser.html" title="class in swervelib.commands3">SwerveParser</a></dt>
 <dd>
 <div class="block">Read the swerve configuration in a directory and create a <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/commands3/swerve/SwerveDrive.html" title="class or interface in yams.commands3.swerve" class="external-link"><code>SwerveDrive</code></a> from it, exposing the raw vendor
 hardware devices created along the way (drive/azimuth motor controllers, absolute encoders, and the gyro) alongside
 it.</div>
+</dd>
+<dt><a href="swervelib/commands3/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands3.config.SwerveDriveConfig,yams.commands3.config.SmartMotorControllerConfig)" class="member-name-link">createSwerveDriveDevices(File, SwerveDriveConfig, SmartMotorControllerConfig)</a> - Static method in class swervelib.commands3.<a href="swervelib/commands3/SwerveParser.html" title="class in swervelib.commands3">SwerveParser</a></dt>
+<dd>
+<div class="block"><a href="swervelib/commands3/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands3.config.SwerveDriveConfig)"><code>SwerveParser.createSwerveDriveDevices(File, SwerveDriveConfig)</code></a>, starting every drive and azimuth motor's config from
+a copy of <code>motorConfig</code>.</div>
+</dd>
+<dt><a href="swervelib/commands3/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands3.config.SwerveDriveConfig,yams.commands3.config.SmartMotorControllerConfig,yams.commands3.config.SmartMotorControllerConfig)" class="member-name-link">createSwerveDriveDevices(File, SwerveDriveConfig, SmartMotorControllerConfig, SmartMotorControllerConfig)</a> - Static method in class swervelib.commands3.<a href="swervelib/commands3/SwerveParser.html" title="class in swervelib.commands3">SwerveParser</a></dt>
+<dd>
+<div class="block"><a href="swervelib/commands3/SwerveParser.html#createSwerveDriveDevices(java.io.File,yams.commands3.config.SwerveDriveConfig)"><code>SwerveParser.createSwerveDriveDevices(File, SwerveDriveConfig)</code></a>, starting every drive and azimuth motor's config from
+a copy of a base config.</div>
 </dd>
 <dt><a href="swervelib/core/parser/json/DeviceJson.VENDOR.html#CTRE" class="member-name-link">CTRE</a> - Enum constant in enum class swervelib.core.parser.json.<a href="swervelib/core/parser/json/DeviceJson.VENDOR.html" title="enum class in swervelib.core.parser.json">DeviceJson.VENDOR</a></dt>
 <dd>
