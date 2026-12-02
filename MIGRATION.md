@@ -143,6 +143,7 @@ swerve/
   "gyro": { "type": "pigeon2_can", "id": 13, "canbus": "" },
   "gyroAxis": "yaw",
   "gyroInvert": false,
+  "cosineCompensation": true,
   "modules": ["frontleft.json", "frontright.json", "backleft.json", "backright.json"]
 }
 ```
