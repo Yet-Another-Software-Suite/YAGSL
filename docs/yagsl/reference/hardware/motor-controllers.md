@@ -35,13 +35,11 @@ The `<motor>` suffix tells YAGSL which `DCMotor` model to use for feedforward an
 
 ## Supported controller × motor combinations
 
-| Controller                                                    | `type` values                                                                                                     |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| [TalonFX](motor-controllers.md#talonfx-kraken-x60-kraken-x44) | `talonfx_krakenx44`, `talonfx_krakenx60`, `talonfx_falcon`, `talonfx_falcon500`, and each with `foc`, such as `talonfx_krakenx60foc` |
-| [TalonFXS](motor-controllers.md#talonfxs)                     | `talonfxs_neo`, `talonfxs_neo2`, `talonfxs_neo550`, `talonfxs_vortex`, `talonfxs_pulsar`, `talonfxs_minion`       |
-| [SparkMAX](motor-controllers.md#sparkmax)                     | `sparkmax_neo`, `sparkmax_neo2`, `sparkmax_neo550`, `sparkmax_vortex`, `sparkmax_pulsar`, `sparkmax_minion`       |
-| [SparkFlex](motor-controllers.md#sparkflex)                   | `sparkflex_neo`, `sparkflex_neo2`, `sparkflex_neo550`, `sparkflex_vortex`, `sparkflex_pulsar`, `sparkflex_minion` |
-| [Nova (ThriftyBot)](motor-controllers.md#thrifty-nova)        | `nova_neo`, `nova_neo2`, `nova_neo550`, `nova_vortex`, `nova_pulsar`, `nova_minion`                               |
+* **[TalonFX](motor-controllers.md#talonfx-kraken-x60-kraken-x44):** `talonfx_krakenx44`, `talonfx_krakenx60`, `talonfx_falcon`, `talonfx_falcon500`, and each with `foc`, such as `talonfx_krakenx60foc`
+* **[TalonFXS](motor-controllers.md#talonfxs):** `talonfxs_neo`, `talonfxs_neo2`, `talonfxs_neo550`, `talonfxs_vortex`, `talonfxs_pulsar`, `talonfxs_minion`
+* **[SparkMAX](motor-controllers.md#sparkmax):** `sparkmax_neo`, `sparkmax_neo2`, `sparkmax_neo550`, `sparkmax_vortex`, `sparkmax_pulsar`, `sparkmax_minion`
+* **[SparkFlex](motor-controllers.md#sparkflex):** `sparkflex_neo`, `sparkflex_neo2`, `sparkflex_neo550`, `sparkflex_vortex`, `sparkflex_pulsar`, `sparkflex_minion`
+* **[Nova (ThriftyBot)](motor-controllers.md#thrifty-nova):** `nova_neo`, `nova_neo2`, `nova_neo550`, `nova_vortex`, `nova_pulsar`, `nova_minion`
 
 {% hint style="warning" %}
 This is the full list the JSON schema accepts for feedforward/simulation purposes. It is **not** a claim that every combination is physically wireable. Respect real hardware constraints: a TalonFX is built into Kraken X44/X60 and Falcon 500 motors, and the other controllers only drive motors their connectors and firmware support. Pick the row for your actual controller, and the `<motor>` suffix that matches what's physically bolted to it.

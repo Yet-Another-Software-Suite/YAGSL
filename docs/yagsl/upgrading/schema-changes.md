@@ -278,7 +278,7 @@ Pre-2026.8.05 YAGSL read a `controllerproperties.json` with an `angleJoystickRad
 }
 ```
 
-Field-relative/heading-based driving is now built in your own robot code using YAMS's `SwerveInputStream` (`yams.commands2.swerve.SwerveInputStream` or `yams.commands3.swerve.SwerveInputStream`), not a JSON-configured heading PID. See [SwerveInputStream reference](https://yagsl.gitbook.io/yams/api-reference/java-reference/swerve/swerve-input-stream) and the [tutorial's driving step](../get-started/05-deploy-and-drive.md) for the current pattern.
+Field-relative/heading-based driving is now built in your own robot code using YAMS's `SwerveInputStream` (`yams.commands2.swerve.SwerveInputStream` or `yams.commands3.swerve.SwerveInputStream`), not a JSON-configured heading PID. See [SwerveInputStream reference](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) and the [tutorial's driving step](../get-started/05-deploy-and-drive.md) for the current pattern.
 
 ### Hardware support that was dropped, not just renamed
 

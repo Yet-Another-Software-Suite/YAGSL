@@ -63,14 +63,12 @@ Devices in one module don't have to share a bus, and neither do the modules.
 
 Not every vendor can use a bus name:
 
-| Vendor                                                          | Accepted `canbus` values                                                                                                                                        |
-| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CTRE (`talonfx_*`, `talonfxs_*`, `cancoder_can`, `pigeon2_can`) | Empty, a bus number or its `CANPort` name, or a CANivore's name or serial number                                                                                |
-| REV (`sparkmax_*`, `sparkflex_*`, `splineencoder_can`)          | Empty, a bus number, or its `CANPort` name only                                                                                                                 |
-| Thrifty (`nova_*`)                                              | Empty, a bus number, or its `CANPort` name only                                                                                                                 |
-| Studica (`navx3_can`)                                           | Empty, a bus number, or its `CANPort` name only                                                                                                                 |
-| Redux (`canandgyro_can`, `canandmag_can`)                       | Empty, a bus number or its `CANPort` name, or a ReduxLib bus string such as `socketcan:can_s1`                                                                  |
-| AndyMark (`andymarkhexbore_can`)                                | `canbus` is not used; the device is created from its CAN ID alone. It doesn't work with YAGSL 2027 yet, because the AndyMark library has no `2027_alpha7` build |
+* **CTRE (`talonfx_*`, `talonfxs_*`, `cancoder_can`, `pigeon2_can`):** Empty, a bus number or its `CANPort` name, or a CANivore's name or serial number.
+* **REV (`sparkmax_*`, `sparkflex_*`, `splineencoder_can`):** Empty, a bus number, or its `CANPort` name only.
+* **Thrifty (`nova_*`):** Empty, a bus number, or its `CANPort` name only.
+* **Studica (`navx3_can`):** Empty, a bus number, or its `CANPort` name only.
+* **Redux (`canandgyro_can`, `canandmag_can`):** Empty, a bus number or its `CANPort` name, or a ReduxLib bus string such as `socketcan:can_s1`.
+* **AndyMark (`andymarkhexbore_can`):** `canbus` is not used; the device is created from its CAN ID alone. It doesn't work with YAGSL 2027 yet, because the AndyMark library has no `2027_alpha7` build.
 
 So a SPARK on `can_s1` is `"1"` or `"CAN_S1"`. Giving a REV, Thrifty or Studica device anything other than a bus number or `CANPort` name, such as `"can_s1"` or a CANivore's name, stops the robot program at startup with an `IllegalArgumentException` like:
 

@@ -83,10 +83,8 @@ Still with the robot lifted off the ground, deploy code and drive with a joystic
 
 <figure><img src="../.gitbook/assets/yagsl-spin-test.gif" alt="An animation of three robots seen from above, commanded to spin counterclockwise. The first spins cleanly counterclockwise with every wheel pushing the same way around: correct. The second has one wheel pushing against the others, so it spins slowly and wobbles: invert that module&#x27;s drive motor. The third spins clockwise: check for a diagonal module swap first."><figcaption><p>What the spin test can look like.</p></figcaption></figure>
 
-| Symptom                                                         | Likely cause                                                                                                                                                                                 |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Modules drift or translate instead of spinning cleanly in place | Wrong CAN IDs for a module, or a wrong `absoluteEncoderOffset`.                                                                                                                              |
-| Spins cleanly, but the wrong way (clockwise instead of CCW)     | Inverted drive motor(s); a diagonal module swap (front-left ↔ back-right, front-right ↔ back-left); or an absolute encoder offset captured with the bevel gear facing right instead of left. |
+* **Modules drift or translate instead of spinning cleanly in place:** Wrong CAN IDs for a module, or a wrong `absoluteEncoderOffset`.
+* **Spins cleanly, but the wrong way (clockwise instead of CCW):** Inverted drive motor(s); a diagonal module swap (front-left ↔ back-right, front-right ↔ back-left); or an absolute encoder offset captured with the bevel gear facing right instead of left.
 
 If a single module is spinning the wrong way, invert that module's drive motor:
 

@@ -54,11 +54,9 @@ Call **either** `createSwerveDrive(...)` **or** `createSwerveDriveDevices(...)` 
 
 `SwerveDriveDevices<D>` is a record with three components:
 
-| Component     | Type                     | Notes                                                                                                                                                               |
-| ------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `swerveDrive` | `D` (your `SwerveDrive`) | The same object `createSwerveDrive(...)` would have returned: `yams.commands2.swerve.SwerveDrive` or `yams.commands3.swerve.SwerveDrive`. Use it exactly as normal. |
-| `gyro`        | `Object`                 | The raw gyro device, or `null` if `gyro.type` is `"custom"`. See the table below.                                                                                   |
-| `modules`     | `SwerveModuleDevices[]`  | One entry per module, in the same order as the `modules` array in `swervedrive.json`.                                                                               |
+* **`swerveDrive`** (your `SwerveDrive`): The same object `createSwerveDrive(...)` would have returned: `yams.commands2.swerve.SwerveDrive` or `yams.commands3.swerve.SwerveDrive`. Use it exactly as normal.
+* **`gyro`** (`Object`): The raw gyro device, or `null` if `gyro.type` is `"custom"`. See the table below.
+* **`modules`** (`SwerveModuleDevices[]`): One entry per module, in the same order as the `modules` array in `swervedrive.json`.
 
 The gyro object depends on `gyro.type`:
 
@@ -72,11 +70,9 @@ The gyro object depends on `gyro.type`:
 
 Each `SwerveModuleDevices` is in turn:
 
-| Component         | Type     | Notes                                                                                                                                                                                                                                                                                                                                                                                                    |
-| ----------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `drive`           | `Object` | Raw drive motor controller (a REV `SparkMax`/`SparkFlex`, a CTRE `TalonFX`/`TalonFXS`, or a Thrifty `Nova`).                                                                                                                                                                                                                                                                                             |
-| `azimuth`         | `Object` | Raw azimuth/angle motor controller.                                                                                                                                                                                                                                                                                                                                                                      |
-| `absoluteEncoder` | `Object` | Raw absolute encoder device. For a separate device, that device (`CANcoder`, `Canandmag`, WPILib `AnalogEncoder`/`DutyCycleEncoder`, ...). For an `_attached` encoder, the vendor's accessor for it rather than a second device: the SPARK's absolute encoder or analog sensor object on REV, and on a Nova just the `FeedbackSensorType.ABS` marker (read the encoder through the `Nova` in `azimuth`). |
+* **`drive`** (`Object`): Raw drive motor controller (a REV `SparkMax`/`SparkFlex`, a CTRE `TalonFX`/`TalonFXS`, or a Thrifty `Nova`).
+* **`azimuth`** (`Object`): Raw azimuth/angle motor controller.
+* **`absoluteEncoder`** (`Object`): Raw absolute encoder device. For a separate device, that device (`CANcoder`, `Canandmag`, WPILib `AnalogEncoder`/`DutyCycleEncoder`, ...). For an `_attached` encoder, the vendor's accessor for it rather than a second device: the SPARK's absolute encoder or analog sensor object on REV, and on a Nova just the `FeedbackSensorType.ABS` marker (read the encoder through the `Nova` in `azimuth`).
 
 Cast each `Object` to whatever vendor type you know it to be from your `swervedrive.json`/module JSON `type` strings (see [Device Type Strings](../reference/json-schema/device-types.md)):
 

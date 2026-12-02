@@ -5,7 +5,7 @@ description: Supported gyroscope/IMU types for swervedrive.json's gyro field
 # Gyroscopes
 
 {% hint style="danger" %}
-**Hardware support narrowed in the 2026.8.05 rewrite.** YAGSL only builds CAN gyros and, since 2027, the IMU inside the SystemCore. The SPI/I2C/USB-serial NavX (original NavX2 `navx`/`navx_spi`/ `navx_i2c`/`navx_mxp_serial`/`navx_usb`), the original CTRE **Pigeon** (gen 1), and the SPI gyros (**ADXRS450**, **ADIS16448**, **ADIS16470**) are **not supported** by the parser. If your robot uses a gyro that isn't in the table below, see [Schema Changes](../../upgrading/schema-changes.md) and use the [`custom` gyro type](gyroscopes.md#custom-gyro) to wire it up yourself.
+**Hardware support narrowed in the 2026.8.05 rewrite.** YAGSL only builds CAN gyros and, since 2027, the IMU inside the SystemCore. The SPI/I2C/USB-serial NavX (original NavX2 `navx`/`navx_spi`/ `navx_i2c`/`navx_mxp_serial`/`navx_usb`), the original CTRE **Pigeon** (gen 1), and the SPI gyros (**ADXRS450**, **ADIS16448**, **ADIS16470**) are **not supported** by the parser. If your robot uses a gyro that isn't in the list below, see [Schema Changes](../../upgrading/schema-changes.md) and use the [`custom` gyro type](gyroscopes.md#custom-gyro) to wire it up yourself.
 {% endhint %}
 
 ## Gyroscope Checklist
@@ -45,14 +45,12 @@ The parser hands YAMS the gyro's full 3D attitude (a `Supplier<Rotation3d>`) unt
 
 ## Supported gyroscope types
 
-| Device                                         | `type`                | Communication                                                            | Vendor library           |
-| ---------------------------------------------- | --------------------- | ------------------------------------------------------------------------ | ------------------------ |
-| [Pigeon 2](gyroscopes.md#pigeon-2)             | `pigeon2_can`         | CAN; bus number or CANivore name                                         | Phoenix 6                |
-| [Canandgyro](gyroscopes.md#canandgyro)         | `canandgyro_can`      | CAN; bus number or ReduxLib bus string                                   | ReduxLib                 |
-| [SystemCore IMU](gyroscopes.md#systemcore-imu) | `systemcore_internal` | Built into the SystemCore; `id` and `canbus` are ignored                 | none (part of WPILib)    |
-| [NavX3-CAN](gyroscopes.md#navx3-can)           | `navx3_can`           | CAN; bus number or `CANPort` name                                        | StudicaLib               |
-| [NavX3 over USB](gyroscopes.md#navx3-over-usb) | `navx3_usb`           | A SystemCore USB port, given by `channel`; `id` and `canbus` are ignored | StudicaLib               |
-| [Custom](gyroscopes.md#custom-gyro)            | `custom`              | _any_: you construct and supply the gyro yourself                        | whatever your gyro needs |
+* **[Pigeon 2](gyroscopes.md#pigeon-2)** (`pigeon2_can`): CAN; bus number or CANivore name. Vendor library: Phoenix 6.
+* **[Canandgyro](gyroscopes.md#canandgyro)** (`canandgyro_can`): CAN; bus number or ReduxLib bus string. Vendor library: ReduxLib.
+* **[SystemCore IMU](gyroscopes.md#systemcore-imu)** (`systemcore_internal`): Built into the SystemCore; `id` and `canbus` are ignored. Vendor library: none (part of WPILib).
+* **[NavX3-CAN](gyroscopes.md#navx3-can)** (`navx3_can`): CAN; bus number or `CANPort` name. Vendor library: StudicaLib.
+* **[NavX3 over USB](gyroscopes.md#navx3-over-usb)** (`navx3_usb`): A SystemCore USB port, given by `channel`; `id` and `canbus` are ignored. Vendor library: StudicaLib.
+* **[Custom](gyroscopes.md#custom-gyro)** (`custom`): any gyro you build and supply yourself. Vendor library: whatever your gyro needs.
 
 The vendor library is loaded by reflection only when your config uses that gyro, so install the one for the gyro you have. See [Vendordep Installation](../vendordep-installation.md).
 
@@ -173,7 +171,7 @@ NavX3-CAN ships factory-calibrated. For higher accuracy, re-calibrate with Studi
 
 ## NavX3 over USB
 
-A NavX3 plugged into one of the SystemCore's USB ports instead of the CAN bus. YAGSL creates it with StudicaLib's `Navx.usb(UsbPort)`. Needs a YAGSL release newer than 2026.11.06.
+A NavX3 plugged into one of the SystemCore's USB ports instead of the CAN bus. YAGSL creates it with StudicaLib's `Navx.usb(UsbPort)`.
 
 **Checklist**
 

@@ -167,21 +167,19 @@ Then tune the azimuth, then the drive. [Practice in simulation](../get-started/p
 
 [Tune a swerve drive](https://yams.yassrobotics.com/documentation/how-to-tuning/live-tuning/swerve-drive) in the YAMS docs walks through each swerve tuning mode step by step.
 
-| Key (under `Tuning/swerve/`)                | What it does                                                                                                                     | Unit you type           |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| `modules/drive/enabled`                     | Drive tuning: drive every module at `modules/drive/velocity`                                                                     | boolean                 |
-| `modules/drive/velocity`                    | Drive velocity setpoint                                                                                                          | meters per second       |
-| `modules/drive/inplace`                     | Point the modules tangent to the robot, so a positive velocity spins it in place (counter-clockwise) instead of driving straight | boolean                 |
-| `modules/drive/feedback/p`, `/i`, `/d`      | Drive motor PID (`drive.p`/`i`/`d` in `pidfproperties.json`)                                                                     | same as the JSON        |
-| `modules/drive/feedforward/s`, `/v`, `/a`   | Drive motor feedforward (`drive.s`/`v`/`a`)                                                                                      | same as the JSON        |
-| `modules/azimuth/enabled`                   | Azimuth tuning: point every module at `modules/azimuth/angle`                                                                    | boolean                 |
-| `modules/azimuth/angle`                     | Azimuth angle setpoint                                                                                                           | degrees                 |
-| `modules/azimuth/feedback/p`, `/i`, `/d`    | Azimuth motor PID (`angle.p`/`i`/`d`)                                                                                            | same as the JSON        |
-| `modules/azimuth/feedforward/s`, `/v`, `/a` | Azimuth motor feedforward (`angle.s`/`v`/`a`)                                                                                    | same as the JSON        |
-| `autoalign/enabled`                         | Auto-align tuning: drive to `autoalign/setpoint/*` with the drive-to-pose controllers                                            | boolean                 |
-| `autoalign/setpoint/x`, `/y`, `/rot`        | Auto-align target pose (field relative, blue origin)                                                                             | meters, meters, degrees |
-| `autoalign/translation/p`, `/i`, `/d`       | Translation controller (see [drive to a pose](drive-to-a-pose.md))                                                               | per meter of error      |
-| `autoalign/rotation/p`, `/i`, `/d`          | Rotation controller                                                                                                              | per radian of error     |
+* **`modules/drive/enabled`** (boolean): Drive tuning: drive every module at `modules/drive/velocity`.
+* **`modules/drive/velocity`** (meters per second): Drive velocity setpoint.
+* **`modules/drive/inplace`** (boolean): Point the modules tangent to the robot, so a positive velocity spins it in place (counter-clockwise) instead of driving straight.
+* **`modules/drive/feedback/p`, `/i`, `/d`** (same as the JSON): Drive motor PID (`drive.p`/`i`/`d` in `pidfproperties.json`).
+* **`modules/drive/feedforward/s`, `/v`, `/a`** (same as the JSON): Drive motor feedforward (`drive.s`/`v`/`a`).
+* **`modules/azimuth/enabled`** (boolean): Azimuth tuning: point every module at `modules/azimuth/angle`.
+* **`modules/azimuth/angle`** (degrees): Azimuth angle setpoint.
+* **`modules/azimuth/feedback/p`, `/i`, `/d`** (same as the JSON): Azimuth motor PID (`angle.p`/`i`/`d`).
+* **`modules/azimuth/feedforward/s`, `/v`, `/a`** (same as the JSON): Azimuth motor feedforward (`angle.s`/`v`/`a`).
+* **`autoalign/enabled`** (boolean): Auto-align tuning: drive to `autoalign/setpoint/*` with the drive-to-pose controllers.
+* **`autoalign/setpoint/x`, `/y`, `/rot`** (meters, meters, degrees): Auto-align target pose (field relative, blue origin).
+* **`autoalign/translation/p`, `/i`, `/d`** (per meter of error): Translation controller (see [drive to a pose](drive-to-a-pose.md)).
+* **`autoalign/rotation/p`, `/i`, `/d`** (per radian of error): Rotation controller.
 
 {% hint style="warning" %}
 **The units you type are not the units you read back.** YAMS' tunable fields use the units people think in: **degrees** and **RPM** for rotating mechanisms, **meters** and **meters per second** for linear ones (a swerve drive wheel is linear, so its velocity setpoint is in m/s). The read-only telemetry it publishes next to them, under `Mechanisms/swerve/...`, is in **rotations** and **rotations per second** (meters and m/s for linear measurements). So an azimuth setpoint of `90` (degrees) shows up as a `mechanism/position` of `0.25` (rotations). Check which table you're looking at before deciding a loop is "off by 360."

@@ -6,10 +6,8 @@ icon: folder-open
 
 YAGSL's repository has two complete robot projects under [`examples/`](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples), one for each command framework. Each one runs in simulation, so you can drive a swerve robot and try live tuning without a robot.
 
-| Example | Robot | Teleop and autonomous | Framework | Download |
-| --- | --- | --- | --- | --- |
-| [`commands2`](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples/commands2) | A swerve robot built from YAGSL's JSON configuration: Kraken X60s on TalonFXs, CANcoders and a Pigeon 2 | Field-relative driving, drive to a pose, PathPlanner autos and on-the-fly pathfinding | Commands v2 | [`example-commands2.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands2.zip) |
-| [`commands3`](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples/commands3) | The same swerve robot, as a YAMS `SwerveDrive` mechanism | Three teleop opmodes (Heading Control, Angular Velocity Control, Demo Mode) and three autos built from drive to a pose | Commands v3 | [`example-commands3.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands3.zip) |
+* **[`commands2`](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples/commands2)** (Commands v2): a swerve robot built from YAGSL's JSON configuration, with Kraken X60s on TalonFXs, CANcoders and a Pigeon 2. Field-relative driving, drive to a pose, PathPlanner autos and on-the-fly pathfinding. Download [`example-commands2.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands2.zip).
+* **[`commands3`](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples/commands3)** (Commands v3): the same swerve robot, as a YAMS `SwerveDrive` mechanism. Three teleop opmodes (Heading Control, Angular Velocity Control, Demo Mode) and three autos built from drive to a pose. Download [`example-commands3.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands3.zip).
 
 <figure><img src=".gitbook/assets/datalog-1-2d-field.gif" alt="AdvantageScope's 2D Field tab replaying a YAGSL swerve robot's recorded run on the 2026 field: the robot's path is traced as a thin line as the timeline is scrubbed."><figcaption><p>A YAGSL swerve robot's recorded run, replayed in AdvantageScope.</p></figcaption></figure>
 
