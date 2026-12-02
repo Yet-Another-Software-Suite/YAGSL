@@ -154,7 +154,7 @@ public class SwerveDriveMechanism implements Mechanism
 }
 ```
 
-Call `periodic()` from your robot class, before the scheduler runs. In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond: the motor controllers close their loops every millisecond on the real robot, so this simulates them much more closely than one 20 ms step per loop. The `Notifier` runs on its own thread. The YAMS `SwerveDrive` holds its own lock in YAMS releases newer than 2026.11.30, so the robot loop can use the drive at the same time:
+Call `periodic()` from your robot class, before the scheduler runs. In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond: the motor controllers close their loops every millisecond on the real robot, so this simulates them much more closely than one 20 ms step per loop. The `Notifier` runs on its own thread. The YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time:
 
 ```java
 package first.robot;
