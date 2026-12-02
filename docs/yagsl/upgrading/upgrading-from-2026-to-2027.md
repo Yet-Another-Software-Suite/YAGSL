@@ -14,7 +14,16 @@ YAGSL was rewritten for 2027. It used to be a complete swerve library; now it re
 {% step %}
 ### Check your hardware
 
-Some 2026 hardware has no 2027 support, and has to be replaced before anything else works: a Pigeon (gen 1), any NavX or NavX2, an SPI or analog gyro, a Talon SRX, a brushed SPARK MAX, and an absolute encoder read through a Talon SRX or a TalonFXS's analog input. Every module now needs an absolute encoder too: the 2026 `none` encoder is gone.
+Some 2026 hardware has no 2027 support. Replace it before anything else will work:
+
+* a Pigeon (gen 1)
+* any NavX or NavX2
+* an SPI or analog gyro
+* a Talon SRX
+* a brushed SPARK MAX
+* an absolute encoder read through a Talon SRX, or through a TalonFXS's analog input
+
+Every module also needs an absolute encoder now: the 2026 `none` encoder is gone.
 
 **Check it:** every device on your robot is supported in [Hardware](#hardware).
 {% endstep %}
@@ -526,7 +535,10 @@ The parser chooses each module's feedback sensor, so these are gone:
 
 ### Driving to a pose
 
-`driveToPose(Pose2d)` is a command that drives to a pose with the translation and rotation controllers until it's interrupted. `driveToPose(Pose2d, Distance, Angle)` ends once the robot is within the tolerances, so it can be part of a sequence. `isNear(Pose2d, Distance, Angle)` checks the same tolerances, and `driveToPoseSetpoint(Pose2d)` returns the speeds toward the pose for your own command.
+* `driveToPose(Pose2d)` is a command that drives to a pose with the translation and rotation controllers, until it's interrupted.
+* `driveToPose(Pose2d, Distance, Angle)` ends once the robot is within the tolerances, so you can use it in a sequence.
+* `isNear(Pose2d, Distance, Angle)` checks the same tolerances.
+* `driveToPoseSetpoint(Pose2d)` returns the speeds toward the pose, for your own command.
 
 ```java
 driver.a().whileTrue(drive.driveToPose(new Pose2d(2, 4, Rotation2d.ZERO)));

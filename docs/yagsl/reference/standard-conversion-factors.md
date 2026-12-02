@@ -21,7 +21,9 @@ These are known-good `gearRatio`/`diameter` values for common COTS swerve module
 
 The config generator at [config.yagsl.com](https://config.yagsl.com) has the SDS, REV, Thrifty Bot and WCP modules below as presets, and keeps them up to date. On its **Properties** tab, pick your **Module Type** and **Module Configuration**: it fills in all three values, and sets every module's [inversions](standard-conversion-factors.md#inversions) too. The values are listed here for reference and for teams hand-editing JSON.
 
-Ratios are given to four decimal places. Where a module's gear train is published, the ratio is worked out from its tooth counts, so it can differ from the vendor's rounded value in the last places (MK4 L2 is 6.746, sold as 6.75). Wheel diameters are nominal: measure your own (see [Deriving your own](standard-conversion-factors.md#deriving-your-own)).
+* Ratios are given to four decimal places.
+* Where a module's gear train is published, the ratio comes from its tooth counts. So it can differ a little from the vendor's rounded number: the MK4 L2 is 6.746, sold as 6.75.
+* Wheel diameters are nominal. Measure your own (see [Deriving your own](standard-conversion-factors.md#deriving-your-own)).
 
 ## Swerve Drive Specialties (SDS)
 
@@ -73,7 +75,7 @@ One drive gearing, from REV's EasySwerve docs. The wheel is the 4in Traction Whe
 
 ## Thrifty Swerve
 
-Six ratios from three pinions and two bevel shaft gears, worked out from the gear train in Thrifty's bill of materials: 36 over the pinion, times the bevel shaft gear over 24, times the 45:15 bevel. Thrifty doesn't publish a ratio table, so check the gears on your module.
+Six ratios, from three pinions and two bevel shaft gears. They're worked out from the gear train in Thrifty's bill of materials: 36 over the pinion, times the bevel shaft gear over 24, times the 45:15 bevel. Thrifty doesn't publish a ratio table, so check the gears on your module.
 
 | Pinion | Bevel shaft gear | `angle.gearRatio` | `drive.gearRatio` | `drive.diameter` |
 | ------ | ---------------- | ----------------- | ----------------- | ---------------- |
@@ -169,7 +171,11 @@ Not a preset in the config generator.
 
 ## Inversions
 
-Picking a module type in the config generator also sets these inversions on every module. They come from the vendors' own code and from what most teams' CTRE swerve generator files use. They assume the wheels are lined up as YAGSL lines them up: every wheel facing forward with its bevel gear on the robot's left. EasySwerve's depend on whether its motors are on the bottom or the top of the module.
+Picking a module type in the config generator also sets these inversions on every module.
+
+* They come from the vendors' own code, and from what most teams' CTRE swerve generator files use.
+* They assume YAGSL's wheel alignment: every wheel facing forward with its bevel gear on the robot's left.
+* EasySwerve's depend on whether its motors are on the bottom or the top of the module.
 
 In a module's JSON file, "Angle motor" is `inverted.angle`, "Drive motor" is `inverted.drive`, and "Absolute encoder" is `absoluteEncoderInverted`.
 
@@ -199,4 +205,8 @@ They're a starting point, not a guarantee: check every module with [Determine in
 
 ## Deriving your own
 
-If your module isn't listed, compute the reduction from the module's datasheet: `gearRatio` is motor revolutions per output revolution (drive → wheel, angle → azimuth), and `diameter` is the wheel diameter in inches, measured on a slightly-worn tread (a fresh, un-worn wheel measures larger than it will after a few matches, and using the worn number keeps odometry accurate longer). Overestimating `diameter` makes the robot think it's traveled less than it has, so odometry-driven autonomous routines undershoot; verify against a real drive-straight test as described in [Verify Module Locations](../fix-a-problem/verify-module-locations.md).
+If your module isn't listed, work it out from the module's datasheet:
+
+* **`gearRatio`** is motor turns per output turn (drive motor to wheel, angle motor to module).
+* **`diameter`** is the wheel diameter in inches. Measure a slightly worn tread: a new wheel measures bigger than it will after a few matches, and the worn number keeps odometry accurate longer.
+* Too big a `diameter` makes the robot think it went less far than it did, so autos come up short. Check it with a drive-straight test, as in [Verify Module Locations](../fix-a-problem/verify-module-locations.md).

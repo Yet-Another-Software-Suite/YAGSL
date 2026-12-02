@@ -1,6 +1,6 @@
 # 4. Write the swerve code
 
-Wire YAGSL into your robot code. `SwerveParser` reads your `swerve/base` config directory and builds a YAMS `SwerveDrive` for you, so you only write the subsystem (Commands v2) or mechanism (Commands v3) and the controller bindings around it.
+Wire YAGSL into your robot code. `SwerveParser` reads your `swerve/base` config folder and builds a YAMS `SwerveDrive` for you. You only write the subsystem (Commands v2) or mechanism (Commands v3) around it, and the controller bindings.
 
 ## Create a swerve subsystem
 
@@ -154,7 +154,9 @@ public class SwerveDriveMechanism implements Mechanism
 }
 ```
 
-Call `periodic()` from your robot class, before the scheduler runs. In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond: the motor controllers close their loops every millisecond on the real robot, so this simulates them much more closely than one 20 ms step per loop. The `Notifier` runs on its own thread. The YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time:
+Call `periodic()` from your robot class, before the scheduler runs.
+
+In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond. On the real robot the motor controllers close their loops every millisecond, so this matches them much better than one 20 ms step per loop. The `Notifier` runs on its own thread, and the YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time:
 
 ```java
 package first.robot;

@@ -10,7 +10,13 @@ description: >-
 If your gyro is one of the [supported types](../reference/hardware/gyroscopes.md#supported-gyroscope-types) (`pigeon2_can`, `canandgyro_can`, `navx3_can`, or the SystemCore's own IMU as `systemcore_internal`), you don't need this page. Set `gyro.type` normally in `swervedrive.json`.
 {% endhint %}
 
-Use a `custom` gyro when your heading source isn't one the parser builds for you: an IMU YAGSL has no `type` string for, a heading fused from several sensors, or a gyro object you want to construct and own yourself. Anything that can produce a WPILib `Rotation3d` works.
+Use a `custom` gyro when YAGSL can't build your heading source for you:
+
+* an IMU YAGSL has no `type` string for
+* a heading combined from several sensors
+* a gyro object you want to create and own yourself
+
+Anything that can produce a WPILib `Rotation3d` works.
 
 The examples below construct WPILib's `OnboardIMU` (the SystemCore's built-in IMU) by hand, because every SystemCore has one. Swap in your own device; the wiring into YAGSL is identical.
 
@@ -154,5 +160,10 @@ import static org.wpilib.units.Units.RadiansPerSecond;
 `withGyroVelocity` is optional. Without it YAMS differentiates the heading from `withGyro` instead (and raises a low-priority alert saying so), which is fine for most robots; supply the gyro's own yaw rate when it has a cleaner one.
 
 {% hint style="warning" %}
-`withGyroInverted` and `withGyroHeadingAxis` apply to the attitude only, not to the supplier you pass to `withGyroVelocity`. The rate must already be counter-clockwise positive about the robot's vertical axis: if you needed `withGyroInverted(true)`, negate the rate, and if you changed the heading axis, read the rate from that same axis, or the skew correction will fight the heading it's supposed to be correcting.
+`withGyroInverted` and `withGyroHeadingAxis` only change the attitude, not the rate you pass to `withGyroVelocity`. The rate must already be counterclockwise positive around the robot's vertical axis.
+
+* If you needed `withGyroInverted(true)`, negate the rate.
+* If you changed the heading axis, read the rate from that same axis.
+
+Otherwise the skew correction fights the heading it's supposed to fix.
 {% endhint %}

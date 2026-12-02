@@ -26,7 +26,7 @@ All of the telemetry referenced below lives under `Mechanisms/swerve` in Network
 
 <figure><img src="../.gitbook/assets/devilbots_cropped_swerve_orientation.png" alt="Swerve modules with their bevel gears facing left."><figcaption><p>Purple shows the way your bevels should be facing (photo by Team 2876)</p></figcaption></figure>
 
-With the robot lifted or on its side so the wheels spin freely, rotate one module by hand **counterclockwise** (viewed from directly above, robot front pointing away from you) and watch that module's `modules/<name>/encoder` value in AdvantageScope.
+Lift the robot or put it on its side, so the wheels spin freely. Look down from above, with the robot's front pointing away from you. Turn one module by hand **counterclockwise**, and watch that module's `modules/<name>/encoder` value in AdvantageScope.
 
 * If it **increases**, the absolute encoder is already correct; leave `absoluteEncoderInverted` as `false`.
 * If it **decreases**, set `absoluteEncoderInverted` to `true` for that module. This is rare because most absolute encoders already read CCW+ by default.
@@ -68,7 +68,7 @@ With the robot lifted off the ground, rotate the **entire robot** counterclockwi
 See the [gyroscope reference](../reference/hardware/gyroscopes.md) for the full list of supported `gyro.type` values.
 
 {% hint style="info" %}
-If the gyro is mounted on its side, so that turning the robot shows up as the sensor's roll or pitch, set `gyroAxis` to `roll` or `pitch` first and then run this check. `gyroInvert` is applied to the heading after the axis is chosen. Both are ignored for a [`custom` gyro](../tune-and-extend/use-a-custom-gyro.md), which sets them in Java instead.
+If the gyro is mounted on its side, turning the robot shows up as the sensor's roll or pitch. Set `gyroAxis` to `roll` or `pitch` first, then run this check. `gyroInvert` is applied after the axis is chosen. A [`custom` gyro](../tune-and-extend/use-a-custom-gyro.md) ignores both, since it sets them in Java instead.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -83,10 +83,11 @@ Still with the robot lifted off the ground, deploy code and drive with a joystic
 
 <figure><img src="../.gitbook/assets/yagsl-spin-test.gif" alt="An animation of three robots seen from above, commanded to spin counterclockwise. The first spins cleanly counterclockwise with every wheel pushing the same way around: correct. The second has one wheel pushing against the others, so it spins slowly and wobbles: invert that module&#x27;s drive motor. The third spins clockwise: check for a diagonal module swap first."><figcaption><p>What the spin test can look like.</p></figcaption></figure>
 
-| Symptom                                                         | Likely cause                                                                                                                                                                                 |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Modules drift or translate instead of spinning cleanly in place | Wrong CAN IDs for a module, or a wrong `absoluteEncoderOffset`.                                                                                                                              |
-| Spins cleanly, but the wrong way (clockwise instead of CCW)     | Inverted drive motor(s); a diagonal module swap (front-left ↔ back-right, front-right ↔ back-left); or an absolute encoder offset captured with the bevel gear facing right instead of left. |
+* **Modules drift or translate instead of spinning cleanly in place:** Wrong CAN IDs for a module, or a wrong `absoluteEncoderOffset`.
+* **Spins cleanly, but the wrong way (clockwise instead of counterclockwise):** one of these:
+  * inverted drive motors
+  * a diagonal module swap (front-left ↔ back-right, or front-right ↔ back-left)
+  * an absolute encoder offset captured with the bevel gear facing right instead of left
 
 If a single module is spinning the wrong way, invert that module's drive motor:
 
@@ -111,7 +112,12 @@ If every module spins the wrong way at once, double-check for a diagonal module 
 Once the spin test looks right, put the robot down and drive it forward/back/left/right at its starting heading while watching a 2D/3D Field tab fed from `Mechanisms/swerve/pose`. Then spin in place again, this time watching the field widget's heading instead of the swerve module widget.
 
 * **Wrong at every heading, including the start:** check `gyroInvert`.
-* **Only wrong once you rotate away from the starting heading:** an absolute encoder offset that's off, a drive motor inversion mistake, a wrong module `location`, an absolute encoder wired to the wrong motor controller, or a wrong CAN ID. Verify wiring and CAN IDs first because they're the fastest to rule out.
+* **Only wrong once you rotate away from the starting heading:** check the wiring and CAN IDs first, since they're the fastest to rule out. Then check for:
+  * a wrong absolute encoder offset
+  * a drive motor inverted the wrong way
+  * a wrong module `location`
+  * an absolute encoder wired to the wrong motor controller
+  * a wrong CAN ID
 * **The [spin test](#spin-test-catch-drive-motor-inversion-and-module-swaps) looked right, but the field widget's heading spins backwards:** an inverted gyro can flip the field widget even when the module states widget looked correct.
 
 {% hint style="danger" %}

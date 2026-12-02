@@ -25,7 +25,10 @@ https://3015rangerrobotics.github.io/pathplannerlib/PathplannerLibSystemCoreAlph
 ```
 
 {% hint style="danger" %}
-**Temporary workaround for PathplannerLib `2027.0.0-alpha-4`.** That release was built against an older WPILib `Alert` constructor, so on WPILib `2027_alpha7` its `RobotConfig` class throws "Alert already allocated" as it loads, which breaks every use of `RobotConfig`. Until PathPlanner ships a fix, copy [`src/main/java/com/pathplanner/lib/config/RobotConfig.java`](https://github.com/Yet-Another-Software-Suite/YAGSL/blob/main/examples/commands2/src/main/java/com/pathplanner/lib/config/RobotConfig.java) from the YAGSL `commands2` example into your project at the same path. It shadows the vendordep's class with a corrected copy. Delete it once you update to a fixed PathplannerLib.
+**Temporary workaround for PathplannerLib `2027.0.0-alpha-4`.** That release was built against an older WPILib `Alert`, so on WPILib `2027_alpha7` its `RobotConfig` class throws "Alert already allocated" when it loads. That breaks every use of `RobotConfig`.
+
+1. Copy [`src/main/java/com/pathplanner/lib/config/RobotConfig.java`](https://github.com/Yet-Another-Software-Suite/YAGSL/blob/main/examples/commands2/src/main/java/com/pathplanner/lib/config/RobotConfig.java) from the YAGSL `commands2` example into your project, at the same path. It replaces the vendordep's class with a fixed copy.
+2. Delete it once you update to a fixed PathplannerLib.
 {% endhint %}
 {% endstep %}
 
@@ -35,7 +38,10 @@ https://3015rangerrobotics.github.io/pathplannerlib/PathplannerLibSystemCoreAlph
 In the [PathPlanner GUI app](https://github.com/mjansen4857/pathplanner/releases), fill in your robot's mass, MOI, module offsets, wheel radius, and drive motor specs under its Robot Config tab, then export. This writes `deploy/pathplanner/settings.json`, which `RobotConfig.fromGUISettings()` reads at runtime, so you don't hand-write this file or duplicate its values in Java.
 
 {% hint style="warning" %}
-This is a **second, separate** description of your robot's physical properties from YAGSL's own `modules/physicalproperties.json`. Gear ratio and wheel diameter in particular exist in both places. If you change one (a wheel swap, a gearing change), update the other too, or PathPlanner's paths and YAGSL's own odometry will disagree about how far the robot actually travels. This is a common, JSON-invisible cause of drift, see the [PathPlanner section of Swerve Drive Drift](../fix-a-problem/swerve-drift-causes.md#pathplanner).
+This is a **second, separate** description of your robot, apart from YAGSL's `modules/physicalproperties.json`. The gear ratio and wheel diameter are in both.
+
+* If you change one (a wheel swap, a gearing change), update the other too.
+* Otherwise PathPlanner's paths and YAGSL's odometry disagree about how far the robot went. That's a common cause of drift you can't see in the JSON. See the [PathPlanner section of Swerve Drive Drift](../fix-a-problem/swerve-drift-causes.md#pathplanner).
 {% endhint %}
 {% endstep %}
 

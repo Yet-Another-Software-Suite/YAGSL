@@ -74,7 +74,7 @@
 ## Links and community
 
 * [Config Generator](https://config.yagsl.com)
-* [YAMS API Reference](https://yagsl.gitbook.io/yams/api-reference/java-reference)
+* [YAMS API Reference](https://yams.yassrobotics.com/api-reference/java-reference)
 * [Discord](https://discord.gg/yass)
 * [Turkish Translation by 9024](https://callister.gitbook.io/yagsl-turkish)
 * [YASS (Yet Another Software Suite)](links-and-community/yass-yet-another-software-suite/README.md)

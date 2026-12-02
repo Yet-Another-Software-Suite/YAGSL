@@ -127,7 +127,11 @@ The JSON files are now read with WPILib's JSON library (avaje-jsonb) instead of 
 
 ## Migrating from pre-2026.8.05
 
-Between the `2026.4.1` and `2026.8.05` releases, YAGSL was rewritten from its own standalone swerve implementation into a thin JSON parser that builds a **YAMS** `SwerveDrive`. The JSON configuration schema changed to match what YAMS's config builders need. If your `src/main/deploy/swerve/` directory predates this, none of your old JSON files will parse correctly against the new schema. This section is a field-by-field diff to help you port them by hand. For a fresh config, it's easier to just regenerate everything from [config.yagsl.com](https://config.yagsl.com).
+Between the `2026.4.1` and `2026.8.05` releases, YAGSL was rewritten. It used to be its own swerve library. Now it's a JSON parser that builds a **YAMS** `SwerveDrive`, and the JSON changed to match.
+
+* If your `src/main/deploy/swerve/` folder is older than that, none of its JSON files will read correctly anymore.
+* This section lists every field change, to help you port them by hand.
+* For a fresh config, it's easier to regenerate everything at [config.yagsl.com](https://config.yagsl.com).
 
 {% hint style="warning" %}
 This is a breaking change, not an additive one. The parser silently ignores unknown fields, so an old file will "parse" without errors but silently drop every renamed/restructured field, leaving you with defaults you didn't intend. Don't assume an old config "still works" just because it loads without an exception. Diff it against this page.
@@ -278,13 +282,18 @@ Pre-2026.8.05 YAGSL read a `controllerproperties.json` with an `angleJoystickRad
 }
 ```
 
-Field-relative/heading-based driving is now built in your own robot code using YAMS's `SwerveInputStream` (`yams.commands2.swerve.SwerveInputStream` or `yams.commands3.swerve.SwerveInputStream`), not a JSON-configured heading PID. See [SwerveInputStream reference](https://yagsl.gitbook.io/yams/api-reference/java-reference/swerve/swerve-input-stream) and the [tutorial's driving step](../get-started/05-deploy-and-drive.md) for the current pattern.
+Field-relative/heading-based driving is now built in your own robot code using YAMS's `SwerveInputStream` (`yams.commands2.swerve.SwerveInputStream` or `yams.commands3.swerve.SwerveInputStream`), not a JSON-configured heading PID. See [SwerveInputStream reference](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) and the [tutorial's driving step](../get-started/05-deploy-and-drive.md) for the current pattern.
 
 ### Hardware support that was dropped, not just renamed
 
 This isn't just a field-rename. Some previously-supported gyro and motor-controller hardware has **no equivalent type string at all** in the current parser (`swervelib.core.parser.deserializer.reflections`). If your old config used one of these, there's no direct migration; you need different hardware or a custom fork:
 
-* **Gyros:** every NavX and NavX2 type (`navx`, `navx_spi`, `navx_i2c`, `navx_mxp_serial`, `navx_usb`), the original Pigeon (gen 1: `pigeon`, `pigeon_via_talonsrx`), and the SPI and analog gyros (`adxrs450`, `adis16448`, `adis16470`, `analog`) are all gone. There is no NavX2 library for WPILib 2027 yet, and Phoenix 5, which the original Pigeon needs, has no 2027 release. The gyro types are `pigeon2_can`, `canandgyro_can`, `navx3_can`, `systemcore_internal` (2027) and `custom`. See [Gyroscopes](../reference/hardware/gyroscopes.md) for which of them are available in the current release.
+* **Gyros:** these types are all gone:
+  * every NavX and NavX2 type (`navx`, `navx_spi`, `navx_i2c`, `navx_mxp_serial`, `navx_usb`). There's no NavX2 library for WPILib 2027 yet.
+  * the original Pigeon (gen 1: `pigeon`, `pigeon_via_talonsrx`). It needs Phoenix 5, which has no 2027 release.
+  * the SPI and analog gyros (`adxrs450`, `adis16448`, `adis16470`, `analog`)
+
+  The gyro types now are `pigeon2_can`, `canandgyro_can`, `navx3_can`, `systemcore_internal` (2027) and `custom`. See [Gyroscopes](../reference/hardware/gyroscopes.md) for which are available in the current release.
 * **Motor controllers:** `talonsrx` and brushed `sparkmax_brushed` are gone. Only the five brushless controller families (`talonfx`, `talonfxs`, `sparkmax`, `sparkflex`, `nova`) are supported now, each paired with a brushless motor. See [Device Type Strings](../reference/json-schema/device-types.md).
 
 If you're on old gyro/motor hardware that's no longer supported, budget time to swap hardware, not just JSON. This is a real capability change, not a documentation gap. For a gyro, the [`custom` gyro type](../reference/hardware/gyroscopes.md#custom-gyro) lets you keep supplying it yourself.

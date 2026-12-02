@@ -10,7 +10,7 @@ description: We make your swerve drive run!
 
 YAMS ([Yet Another Mechanism Suite](https://yams.yamgen.com/)) is a general-purpose FRC mechanism library: arms, elevators, flywheels, and swerve drives all share the same underlying `SmartMotorController` abstraction, feedforward/feedback plumbing, simulation support, and telemetry. YAMS's `SwerveDrive` (`yams.commands2.swerve.SwerveDrive` for Commands v2, `yams.commands3.swerve.SwerveDrive` for Commands v3) is a complete, hardware-agnostic swerve implementation in its own right; it does not need YAGSL to function.
 
-What YAGSL adds on top is the part FRC teams actually re-do every season: turning a description of _your_ robot's hardware (which motor controllers, which absolute encoders, which gyro, what gear ratios, where each module sits) into the Java objects YAMS needs (`SwerveDriveConfig`, `SwerveModuleConfig`, and `SmartMotorControllerConfig`) without you hand-writing that boilerplate for every robot.
+YAGSL adds the part FRC teams redo every season. It takes a description of _your_ robot's hardware (motor controllers, absolute encoders, gyro, gear ratios, where each module sits) and turns it into the Java objects YAMS needs: `SwerveDriveConfig`, `SwerveModuleConfig` and `SmartMotorControllerConfig`. You don't hand-write that code for every robot.
 
 YAGSL 2027 is built on WPILib 2027 (`2027_alpha7`, Java 25) and runs on the SystemCore.
 
@@ -59,7 +59,11 @@ drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(),
 
 YAGSL is published as two vendordeps, `yagsl_commands2.json` and `yagsl_commands3.json`. Each one ships the shared `YAGSL-core` artifact plus `YAGSL-commands2` or `YAGSL-commands3`, and you install exactly one of them. See [Install YAGSL](../get-started/02-install-yagsl.md).
 
-The only library a YAGSL vendordep requires is the matching YAMS vendordep. Hardware vendor libraries (Phoenix 6, REVLib, ReduxLib, ThriftyLib and so on) are optional: the classes that touch a vendor's API are loaded by reflection, and only when your JSON configuration uses one of that vendor's devices. A robot with only CTRE hardware never needs REVLib installed, and the other way around. If a configuration names a device whose vendor library is missing, creating the swerve drive fails when the robot program starts.
+The only library a YAGSL vendordep requires is the matching YAMS vendordep.
+
+* Hardware vendor libraries (Phoenix 6, REVLib, ReduxLib, ThriftyLib and so on) are optional.
+* YAGSL loads a vendor's classes only when your JSON uses one of that vendor's devices. A robot with only CTRE hardware never needs REVLib, and the other way around.
+* If your config names a device whose vendor library is missing, the robot program fails when it creates the swerve drive.
 
 {% hint style="info" %}
 If you already know YAMS, or you outgrow what the JSON schema can express, you can always construct `SwerveDriveConfig`/`SwerveModuleConfig` yourself and skip `SwerveParser` entirely. It is a convenience layer, not a requirement.

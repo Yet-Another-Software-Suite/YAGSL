@@ -18,7 +18,7 @@ Not sure which one to pick? Use Commands v2 if your project uses `SubsystemBase`
 
 ### Alternative: install from a URL
 
-If YAGSL isn't listed in the panel, open **Install from URL** at the top of the panel, or run **WPILib: Manage Vendor Libraries → Install new libraries (online)**, and paste the URLs for your command framework:
+Don't see YAGSL in the panel? Open **Install from URL** at the top of the panel, or run **WPILib: Manage Vendor Libraries → Install new libraries (online)**. Then paste the URL for your command framework:
 
 | Command framework | YAGSL                                               | YAMS                                               |
 | ----------------- | --------------------------------------------------- | -------------------------------------------------- |

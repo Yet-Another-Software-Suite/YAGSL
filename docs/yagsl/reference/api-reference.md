@@ -84,7 +84,7 @@ SwerveDriveDevices<SwerveDrive> createSwerveDriveDevices(File directory, SwerveD
 
 Same as `createSwerveDrive`, but returns a `SwerveDriveDevices<SwerveDrive>` record: `swerveDrive()`, `gyro()` and `modules()`, with one `SwerveModuleDevices` per module holding its `drive()`, `azimuth()` and `absoluteEncoder()`. It has the same two overloads with base motor configs as `createSwerveDrive`.
 
-This is the one place YAGSL hands back something other than YAMS objects: alongside the `SwerveDrive`, it returns the raw vendor motor controller, encoder and gyro objects it built, for the rare case where you need a vendor-specific method `SmartMotorController` doesn't expose. `gyro()` is `null` for a `custom` gyro. See [How to access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
+This is the one place YAGSL gives you something other than YAMS objects. Next to the `SwerveDrive`, it returns the raw vendor motor controller, encoder and gyro objects it built. Use them for the rare vendor-specific method that `SmartMotorController` doesn't have. `gyro()` is `null` for a `custom` gyro. See [How to access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
 
 ### `readJson(file, type)`
 

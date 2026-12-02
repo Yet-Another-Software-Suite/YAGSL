@@ -63,7 +63,7 @@ If a `driveToPose` command runs without both controllers set, YAMS throws a `Swe
 {% endhint %}
 
 {% hint style="info" %}
-YAMS stops any module asked for less than 0.1 m/s (its default module velocity deadband), so a rotation gain that's too low leaves the robot a few degrees short of the heading you asked for and unable to close the rest. At `kP = 3` that dead zone is under 4.5 degrees.
+YAMS stops any module asked to go slower than 0.1 m/s (its default module velocity deadband). So if the rotation gain is too low, the robot stops a few degrees short of the heading you asked for and can't close the gap. At `kP = 3`, that gap is under 4.5 degrees.
 {% endhint %}
 
 The rotation controller is the same one `SwerveInputStream`'s heading control uses (see [Heading Correction](../how-it-works/module-behaviors.md#heading-correction-heading-snap-control)). If you've already tuned heading control, you have a reasonable starting point for `driveToPose` too. Both controllers can be tuned live from a dashboard, see [live tuning](tune-pidf-gains.md#live-tuning).

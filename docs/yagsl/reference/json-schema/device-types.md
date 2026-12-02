@@ -12,14 +12,12 @@ Type strings are lowercase and are matched exactly. Each vendor's devices are lo
 
 Used in [swervedrive.json](swervedrive-json.md)'s `gyro.type`.
 
-| Type string           | Hardware                                                                                                                                                                        | Vendor library           |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| `pigeon2_can`         | CTRE Pigeon 2.0, over CAN                                                                                                                                                       | Phoenix 6                |
-| `canandgyro_can`      | Redux Canandgyro, over CAN                                                                                                                                                      | ReduxLib                 |
-| `systemcore_internal` | The IMU built into the SystemCore (WPILib `OnboardIMU`), mounted flat. `id` and `canbus` are ignored.                                                                           | none (part of WPILib)    |
-| `navx3_can`           | Studica NavX3, over CAN                                                                                                                                                         | StudicaLib               |
-| `navx3_usb`           | Studica NavX3, plugged into a SystemCore USB port given by `channel`: `0` for USB0 to `3` for USB3. `id` and `canbus` are ignored. Needs a YAGSL release newer than 2026.11.06. | StudicaLib               |
-| `custom`              | Any gyro not built by the parser. You supply it yourself.                                                                                                                       | whatever your gyro needs |
+* **`pigeon2_can`:** CTRE Pigeon 2.0, over CAN. Vendor library: Phoenix 6.
+* **`canandgyro_can`:** Redux Canandgyro, over CAN. Vendor library: ReduxLib.
+* **`systemcore_internal`:** The IMU built into the SystemCore (WPILib `OnboardIMU`), mounted flat. `id` and `canbus` are ignored. Vendor library: none (part of WPILib).
+* **`navx3_can`:** Studica NavX3, over CAN. Vendor library: StudicaLib.
+* **`navx3_usb`:** Studica NavX3, plugged into a SystemCore USB port given by `channel`: `0` for USB0 to `3` for USB3. `id` and `canbus` are ignored. Vendor library: StudicaLib.
+* **`custom`:** Any gyro not built by the parser. You supply it yourself. Vendor library: whatever your gyro needs.
 
 See [Gyroscopes](../hardware/gyroscopes.md) for wiring/calibration notes per device.
 
@@ -27,13 +25,11 @@ See [Gyroscopes](../hardware/gyroscopes.md) for wiring/calibration notes per dev
 
 Used in [module json](module-json.md)'s `drive.type` and `angle.type`. Format is `<controller>_<motor>`.
 
-| Controller family | Motor suffixes in the schema                          | Vendor library |
-| ----------------- | ----------------------------------------------------- | -------------- |
-| `talonfx_`        | `krakenx44`, `krakenx60`, `falcon`, `falcon500`, and each with `foc` (`krakenx60foc`, `falcon500foc`) | Phoenix 6      |
-| `talonfxs_`       | `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion` | Phoenix 6      |
-| `sparkmax_`       | `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion` | REVLib         |
-| `sparkflex_`      | `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion` | REVLib         |
-| `nova_`           | `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion` | ThriftyLib     |
+* **`talonfx_`** (Phoenix 6): `krakenx44`, `krakenx60`, `falcon`, `falcon500`, and each with `foc` (`krakenx60foc`, `falcon500foc`)
+* **`talonfxs_`** (Phoenix 6): `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion`
+* **`sparkmax_`** (REVLib): `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion`
+* **`sparkflex_`** (REVLib): `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion`
+* **`nova_`** (ThriftyLib): `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion`
 
 e.g. `talonfx_krakenx60`, `talonfx_krakenx60foc`, `sparkmax_neo`, `sparkflex_vortex`, `nova_minion`.
 
@@ -99,11 +95,12 @@ Used in [module json](module-json.md)'s `absoluteEncoder.type`. Format is `<enco
 
 Which `_attached` types work depends on the angle motor controller:
 
-| Angle motor controller | `_attached` types it accepts                                                                                                                                                                                                                          |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SparkMAX / SparkFlex   | `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore` and `dutycycle` (all read as a duty cycle encoder), `analog` (3.3 V per rotation) and `analog5v` (5 V per rotation), which the module reads rather than the SPARK. Not `thrifty_attached`. |
-| Thrifty Nova           | `thrifty`, `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore`, `dutycycle`, `analog`. Not `analog5v_attached`.                                                                                                                                |
-| TalonFX / TalonFXS     | None. Use a `_can`, `_dio` or `_analog` encoder.                                                                                                                                                                                                      |
+* **SparkMAX / SparkFlex:**
+  * `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore` and `dutycycle`, all read as a duty cycle encoder
+  * `analog` (3.3 V per rotation) and `analog5v` (5 V per rotation), which the module reads instead of the SPARK
+  * not `thrifty_attached`
+* **Thrifty Nova:** `thrifty`, `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore`, `dutycycle`, `analog`. Not `analog5v_attached`.
+* **TalonFX / TalonFXS:** None. Use a `_can`, `_dio` or `_analog` encoder.
 
 {% hint style="warning" %}
 `andymarkhexbore_can` is still a valid type string, but AndyMark's library has no `2027_alpha7` release yet, so the YAGSL 2027 artifacts are built without its device class and selecting it fails when the drive is created. Wire the encoder to a SmartIO port (`andymarkhexbore_dio` / `andymarkhexbore_analog`) or to the angle motor controller (`andymarkhexbore_attached`) instead.

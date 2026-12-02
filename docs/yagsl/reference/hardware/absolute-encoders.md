@@ -70,11 +70,9 @@ The `_attached` connection means the encoder is wired directly into the module's
 
 Which `_attached` types work depends on the angle motor controller:
 
-| Angle motor controller | Accepted `_attached` encoders                                                                                                                                                                                          |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SparkMAX / SparkFlex   | `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore` and `dutycycle` (all read from the duty-cycle absolute encoder input), `analog` (3.3 V) and `analog5v` (5 V) from the analog input. Not `thrifty_attached`. |
-| Thrifty Nova           | `thrifty`, `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore`, `dutycycle` and `analog`. The Nova is told which encoder is on its data port from the type string. Not `analog5v_attached`.                     |
-| TalonFX / TalonFXS     | None. Use a `_can`, `_dio` or `_analog` encoder instead.                                                                                                                                                               |
+* **SparkMAX / SparkFlex:** `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore` and `dutycycle` (all read from the duty-cycle absolute encoder input), `analog` (3.3 V) and `analog5v` (5 V) from the analog input. Not `thrifty_attached`.
+* **Thrifty Nova:** `thrifty`, `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore`, `dutycycle` and `analog`. The Nova is told which encoder is on its data port from the type string. Not `analog5v_attached`.
+* **TalonFX / TalonFXS:** None. Use a `_can`, `_dio` or `_analog` encoder instead.
 
 ***
 

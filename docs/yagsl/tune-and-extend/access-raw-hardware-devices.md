@@ -7,10 +7,13 @@ description: >-
 # Access raw hardware devices
 
 {% hint style="info" %}
-Most robot code never needs this page. `SwerveDrive`, `SwerveModule`, and YAMS's `SmartMotorController` cover driving, telemetry, and the vast majority of per-motor configuration. Reach for `createSwerveDriveDevices` when you need to call a vendor-specific method (a CTRE `TalonFXConfigurator` option, a REV `SparkMax` signal, a `CANcoder`-specific setting) that `SmartMotorController` doesn't expose, or when you need real hardware, not a wrapper, for something like gyro angular rates (see the example below).
+Most robot code never needs this page. `SwerveDrive`, `SwerveModule` and YAMS's `SmartMotorController` cover driving, telemetry and almost all motor settings. Use `createSwerveDriveDevices` when you need:
+
+* a vendor-specific method that `SmartMotorController` doesn't have, such as a CTRE `TalonFXConfigurator` option, a REV `SparkMax` signal, or a `CANcoder` setting
+* the real hardware object instead of a wrapper, for something like the gyro's turning rate (see the example below)
 {% endhint %}
 
-`SwerveParser.createSwerveDrive(directory, config)` hands you back a fully-built `SwerveDrive`. Everything underneath it (drive/azimuth motor controllers, absolute encoders, the gyro) is wrapped and effectively private. `SwerveParser.createSwerveDriveDevices(directory, config)` builds the exact same hardware, but also gives you the raw vendor objects it created along the way, alongside the `SwerveDrive` itself.
+`SwerveParser.createSwerveDrive(directory, config)` gives you a fully built `SwerveDrive`. Everything inside it (the motor controllers, absolute encoders and gyro) is wrapped and hidden. `SwerveParser.createSwerveDriveDevices(directory, config)` builds exactly the same hardware, but also gives you the raw vendor objects it created, next to the `SwerveDrive`.
 
 {% stepper %}
 {% step %}
@@ -54,11 +57,9 @@ Call **either** `createSwerveDrive(...)` **or** `createSwerveDriveDevices(...)` 
 
 `SwerveDriveDevices<D>` is a record with three components:
 
-| Component     | Type                     | Notes                                                                                                                                                               |
-| ------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `swerveDrive` | `D` (your `SwerveDrive`) | The same object `createSwerveDrive(...)` would have returned: `yams.commands2.swerve.SwerveDrive` or `yams.commands3.swerve.SwerveDrive`. Use it exactly as normal. |
-| `gyro`        | `Object`                 | The raw gyro device, or `null` if `gyro.type` is `"custom"`. See the table below.                                                                                   |
-| `modules`     | `SwerveModuleDevices[]`  | One entry per module, in the same order as the `modules` array in `swervedrive.json`.                                                                               |
+* **`swerveDrive`** (your `SwerveDrive`): The same object `createSwerveDrive(...)` would have returned: `yams.commands2.swerve.SwerveDrive` or `yams.commands3.swerve.SwerveDrive`. Use it exactly as normal.
+* **`gyro`** (`Object`): The raw gyro device, or `null` if `gyro.type` is `"custom"`. See the table below.
+* **`modules`** (`SwerveModuleDevices[]`): One entry per module, in the same order as the `modules` array in `swervedrive.json`.
 
 The gyro object depends on `gyro.type`:
 
@@ -72,11 +73,11 @@ The gyro object depends on `gyro.type`:
 
 Each `SwerveModuleDevices` is in turn:
 
-| Component         | Type     | Notes                                                                                                                                                                                                                                                                                                                                                                                                    |
-| ----------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `drive`           | `Object` | Raw drive motor controller (a REV `SparkMax`/`SparkFlex`, a CTRE `TalonFX`/`TalonFXS`, or a Thrifty `Nova`).                                                                                                                                                                                                                                                                                             |
-| `azimuth`         | `Object` | Raw azimuth/angle motor controller.                                                                                                                                                                                                                                                                                                                                                                      |
-| `absoluteEncoder` | `Object` | Raw absolute encoder device. For a separate device, that device (`CANcoder`, `Canandmag`, WPILib `AnalogEncoder`/`DutyCycleEncoder`, ...). For an `_attached` encoder, the vendor's accessor for it rather than a second device: the SPARK's absolute encoder or analog sensor object on REV, and on a Nova just the `FeedbackSensorType.ABS` marker (read the encoder through the `Nova` in `azimuth`). |
+* **`drive`** (`Object`): Raw drive motor controller (a REV `SparkMax`/`SparkFlex`, a CTRE `TalonFX`/`TalonFXS`, or a Thrifty `Nova`).
+* **`azimuth`** (`Object`): Raw azimuth/angle motor controller.
+* **`absoluteEncoder`** (`Object`): the raw absolute encoder.
+  * For a separate device, that device: a `CANcoder`, `Canandmag`, WPILib `AnalogEncoder` or `DutyCycleEncoder`, and so on.
+  * For an `_attached` encoder, the vendor's handle for it, not a second device. On a SPARK that's its absolute encoder or analog sensor object. On a Nova it's just the `FeedbackSensorType.ABS` marker: read the encoder through the `Nova` in `azimuth`.
 
 Cast each `Object` to whatever vendor type you know it to be from your `swervedrive.json`/module JSON `type` strings (see [Device Type Strings](../reference/json-schema/device-types.md)):
 
@@ -94,11 +95,11 @@ driveMotor.getConfigurator().apply(myCustomTalonConfig);
 ```
 
 {% hint style="warning" %}
-Nothing enforces that `modules[i]` is the type you expect. Mixed-vendor swerve drives (a CTRE drive motor with a REV angle motor, say) are supported by YAGSL, so a blind cast across every module in a loop can throw `ClassCastException` if the vendors aren't actually uniform. Cast per-module against what that module's JSON actually specifies.
+Nothing checks that `modules[i]` is the type you expect. YAGSL supports mixing vendors, such as a CTRE drive motor with a REV angle motor. So casting every module the same way in a loop can throw a `ClassCastException`. Cast each module based on what its own JSON says.
 {% endhint %}
 
 {% hint style="info" %}
-YAGSL only loads a vendor's classes when your JSON uses that vendor's devices, but your own cast is ordinary Java: the vendor library you cast to (Phoenix 6, REVLib, ReduxLib, ThriftyLib, ...) has to be installed as a vendordep in your project.
+YAGSL only loads a vendor's classes when your JSON uses that vendor's devices. But your cast is normal Java, so the vendor library you cast to (Phoenix 6, REVLib, ReduxLib, ThriftyLib and so on) must be installed as a vendordep in your project.
 {% endhint %}
 {% endstep %}
 
@@ -155,4 +156,4 @@ If `swervedrive.json`'s `gyro.type` is `"custom"`, the parser never builds a gyr
 
 ## Why `Object`?
 
-`SwerveModuleDevices`/`SwerveDriveDevices` are deliberately vendor-agnostic. YAGSL supports mixing CTRE, REV, ThriftyBot, AndyMark, and Redux hardware across modules (see [Supported Hardware](../reference/hardware/)), and loads each vendor's library by reflection only when your JSON uses it, so there's no single common supertype to return instead of `Object`. The cast is the price of that flexibility.
+`SwerveModuleDevices` and `SwerveDriveDevices` work with any vendor on purpose. YAGSL lets you mix CTRE, REV, ThriftyBot, AndyMark and Redux hardware across modules (see [Supported Hardware](../reference/hardware/)). It loads each vendor's library only when your JSON uses it. So there's no shared type to return instead of `Object`, and the cast is the price of that flexibility.

@@ -59,7 +59,7 @@ Wheels should be aligned with the bevels facing the same way to get the absolute
 
 ## Absolute Encoder Offsets
 
-Unless your mechanical team is working with extreme precision and places the magnet perfectly centered with the swerve module wheel already straight for every single module, you will need to set an offset for each module so the absolute encoder reads the wheel orientation correctly.
+Each module needs an offset so its absolute encoder reads the wheel's direction correctly. The only way to skip it is to mount every magnet perfectly centered with the wheel already pointing straight, which almost never happens.
 
 {% hint style="warning" %}
 The Absolute Encoder offsets determine where the module should point on boot. When modules do not point straight forwards on boot, or after being commanded to go straight, there **IS** an issue with your Absolute Encoder Offsets.

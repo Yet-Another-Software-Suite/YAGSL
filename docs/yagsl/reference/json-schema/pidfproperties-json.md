@@ -19,14 +19,12 @@ Default closed-loop PID + feedforward gains shared by every module. Parsed into 
 
 These are the starting gains for SparkMAX NEO modules. See [Tune PIDF gains](../../tune-and-extend/tune-pidf-gains.md#starting-points) for every motor's.
 
-| Field | Type   | Required | Description                                                                                                                 |
-| ----- | ------ | -------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `p`   | number | yes      | Proportional gain. Volts per wheel rotation per second of error for `drive`, volts per rotation of error for `angle`.       |
-| `i`   | number | yes      | Integral gain.                                                                                                              |
-| `d`   | number | yes      | Derivative gain.                                                                                                            |
-| `s`   | number | no       | `kS`: static friction feedforward (`SimpleMotorFeedforward`).                                                               |
-| `v`   | number | no       | `kV`: velocity feedforward. If left as `0` for the **drive** motor, the parser auto-derives it from the motor's free speed. |
-| `a`   | number | no       | `kA`: acceleration feedforward.                                                                                             |
+* **`p`** (number, required): Proportional gain. Volts per wheel rotation per second of error for `drive`, volts per rotation of error for `angle`.
+* **`i`** (number, required): Integral gain.
+* **`d`** (number, required): Derivative gain.
+* **`s`** (number, optional): `kS`: static friction feedforward (`SimpleMotorFeedforward`).
+* **`v`** (number, optional): `kV`: velocity feedforward. If left as `0` for the **drive** motor, the parser auto-derives it from the motor's free speed.
+* **`a`** (number, optional): `kA`: acceleration feedforward.
 
 Both `drive` and `angle` are required top-level keys.
 
