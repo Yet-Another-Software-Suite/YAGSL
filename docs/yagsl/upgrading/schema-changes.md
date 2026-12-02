@@ -17,27 +17,25 @@ YAGSL `2026.10.08` and newer target WPILib `2027_alpha7` (Java 25) and run on th
 
 ### Vendordep
 
-| 2026                                                                           | 2027                                                                                                                                                                        |
-| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| One vendordep, `https://yet-another-software-suite.github.io/YAGSL/yagsl.json` | Two vendordeps, install exactly one: `https://cdn.yassrobotics.com/yagsl_commands2.json` (Commands v2) or `https://cdn.yassrobotics.com/yagsl_commands3.json` (Commands v3) |
-| Artifact `YAGSL-java`                                                          | Artifacts `YAGSL-core` plus `YAGSL-commands2` or `YAGSL-commands3`                                                                                                          |
-| Required REVLib, Phoenix 5, Phoenix 6, StudicaLib, ThriftyLib                  | Requires only the matching YAMS vendordep. Hardware vendor libraries are optional: install the ones for the devices in your config.                                         |
+* **Vendordep:** one vendordep, `https://yet-another-software-suite.github.io/YAGSL/yagsl.json`, became two. Install exactly one:
+  * `https://cdn.yassrobotics.com/yagsl_commands2.json` for Commands v2
+  * `https://cdn.yassrobotics.com/yagsl_commands3.json` for Commands v3
+* **Artifacts:** `YAGSL-java` became `YAGSL-core` plus `YAGSL-commands2` or `YAGSL-commands3`.
+* **Required libraries:** REVLib, Phoenix 5, Phoenix 6, StudicaLib and ThriftyLib were required. Now only the matching YAMS vendordep is. Install the hardware vendor libraries for the devices in your config.
 
 Delete the old `vendordeps/yagsl.json` and install the new vendordep for your command framework. See [Vendordep Installation](../reference/vendordep-installation.md).
 
 ### Packages and entry point
 
-| 2026                                                            | 2027                                                                                   |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `swervelib.parser.SwerveParser`                                 | `swervelib.commands2.SwerveParser` or `swervelib.commands3.SwerveParser`               |
-| `swervelib.parser.*` (JSON classes, `PIDFConfig`, deserializer) | `swervelib.core.parser.*`                                                              |
-| `swervelib.telemetry.*`                                         | `swervelib.core.telemetry.*`                                                           |
-| `yams.mechanisms.swerve.SwerveDrive`                            | `yams.commands2.swerve.SwerveDrive` or `yams.commands3.swerve.SwerveDrive`             |
-| `yams.mechanisms.config.SwerveDriveConfig`                      | `yams.commands2.config.SwerveDriveConfig` or `yams.commands3.config.SwerveDriveConfig` |
-| `yams.mechanisms.swerve.utility.SwerveInputStream`              | `yams.commands2.swerve.SwerveInputStream` or `yams.commands3.swerve.SwerveInputStream` |
-| `yams.mechanisms.swerve.SwerveModule`                           | `yams.core.mechanisms.swerve.SwerveModule`                                             |
-| `SwerveParser.parse(dir).createSwerveDrive(cfg)`                | `SwerveParser.createSwerveDrive(dir, cfg)`                                             |
-| WPILib `edu.wpi.first.*`                                        | WPILib `org.wpilib.*`                                                                  |
+* `swervelib.parser.SwerveParser` → `swervelib.commands2.SwerveParser` or `swervelib.commands3.SwerveParser`
+* `swervelib.parser.*` (JSON classes, `PIDFConfig`, deserializer) → `swervelib.core.parser.*`
+* `swervelib.telemetry.*` → `swervelib.core.telemetry.*`
+* `yams.mechanisms.swerve.SwerveDrive` → `yams.commands2.swerve.SwerveDrive` or `yams.commands3.swerve.SwerveDrive`
+* `yams.mechanisms.config.SwerveDriveConfig` → `yams.commands2.config.SwerveDriveConfig` or `yams.commands3.config.SwerveDriveConfig`
+* `yams.mechanisms.swerve.utility.SwerveInputStream` → `yams.commands2.swerve.SwerveInputStream` or `yams.commands3.swerve.SwerveInputStream`
+* `yams.mechanisms.swerve.SwerveModule` → `yams.core.mechanisms.swerve.SwerveModule`
+* `SwerveParser.parse(dir).createSwerveDrive(cfg)` → `SwerveParser.createSwerveDrive(dir, cfg)`
+* WPILib `edu.wpi.first.*` → WPILib `org.wpilib.*`
 
 `parse(...)` now returns the command framework agnostic `swervelib.core.parser.SwerveParser`, which has no `createSwerveDrive`, so the two calls can no longer be chained:
 
@@ -82,14 +80,12 @@ The rest of the YAMS API also moved (`yams.core.*`, `yams.commands2.*`, `yams.co
 
 What to change in an existing config:
 
-| Device                                                                                       | Old value                                          | New value                                          |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
-| CTRE (`talonfx_*`, `talonfxs_*`, `pigeon2_can`, `cancoder_can`) with `""`, wired to `can_s0` | `""`                                               | `""` (unchanged, but see the warning below)        |
-| CTRE with `""`, wired to `can_s2`                                                            | `""`                                               | `"2"`                                              |
-| CTRE on a CANivore                                                                           | the CANivore's name                                | unchanged                                          |
-| REV (`sparkmax_*`, `sparkflex_*`, `splineencoder_can`)                                       | a port name such as `"can_s1"`                     | the bus number, `"1"`                              |
-| ThriftyBot (`nova_*`)                                                                        | anything non-numeric                               | `""` or the bus number                             |
-| Redux (`canandgyro_can`, `canandmag_can`)                                                    | a ReduxLib bus string such as `"socketcan:can_s1"` | still works, but the bus number `"1"` is preferred |
+* **CTRE** (`talonfx_*`, `talonfxs_*`, `pigeon2_can`, `cancoder_can`) with `""`, wired to `can_s0`: keep `""`, but see the warning below.
+* **CTRE** with `""`, wired to `can_s2`: change to `"2"`.
+* **CTRE on a CANivore:** keep the CANivore's name.
+* **REV** (`sparkmax_*`, `sparkflex_*`, `splineencoder_can`): change a port name such as `"can_s1"` to the bus number, `"1"`.
+* **ThriftyBot** (`nova_*`): change anything non-numeric to `""` or the bus number.
+* **Redux** (`canandgyro_can`, `canandmag_can`): a ReduxLib bus string such as `"socketcan:can_s1"` still works, but the bus number `"1"` is preferred.
 
 {% hint style="danger" %}
 **The CTRE default bus changed.** In the first 2027 release (`2026.10.08`), a CTRE device with an empty `canbus` was on Phoenix 6's SystemCore default bus, `can_s2`. Since `2026.10.09` it is on `can_s0`, like every other vendor's devices. If your CTRE devices are wired to `can_s2`, set `"canbus": "2"` or they will not be found.
@@ -139,12 +135,10 @@ This is a breaking change, not an additive one. The parser silently ignores unkn
 
 ### `swervedrive.json`
 
-| Old (≤ 2026.4.1)          | New (≥ 2026.8.05)                  | Notes                                                                            |
-| ------------------------- | ---------------------------------- | -------------------------------------------------------------------------------- |
-| `imu: {type, id, canbus}` | `gyro: {type, id, canbus}`         | Renamed. The `type` strings changed too, and some gyros were removed. See below. |
-| `invertedIMU: boolean`    | `gyroInvert: boolean`              | Renamed.                                                                         |
-| _(none)_                  | `gyroAxis: "yaw"\|"pitch"\|"roll"` | New, optional, defaults to `"yaw"`.                                              |
-| `modules: string[]`       | `modules: string[]`                | Unchanged.                                                                       |
+* **`imu: {type, id, canbus}`** → **`gyro: {type, id, canbus}`.** Renamed. The `type` strings changed too, and some gyros were removed. See below.
+* **`invertedIMU`** → **`gyroInvert`.** Renamed.
+* **`gyroAxis`** (new, optional): `"yaw"`, `"pitch"` or `"roll"`, default `"yaw"`.
+* **`modules`:** unchanged.
 
 **Old:**
 
@@ -172,15 +166,13 @@ The `type` strings changed too. Old bare names became `<device>_<connection>` st
 
 ### Module JSON (e.g. `frontleft.json`)
 
-| Old (≤ 2026.4.1)                                                                                                        | New (≥ 2026.8.05)                                                                                                                                                                                      | Notes                                                                                                                                                                                                         |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `encoder: {type, id, canbus}`                                                                                           | `absoluteEncoder: {type, id, channel, canbus}`                                                                                                                                                         | Renamed, and gained a `channel` field for analog/DIO-connected encoders. `type` strings changed (`"cancoder"` → `"cancoder_can"`, etc.). See [Device Type Strings](../reference/json-schema/device-types.md). |
-| `absoluteEncoderOffset: number`                                                                                         | `absoluteEncoderOffset: number`                                                                                                                                                                        | Unchanged (degrees).                                                                                                                                                                                          |
-| `absoluteEncoderInverted: boolean`                                                                                      | `absoluteEncoderInverted: boolean`                                                                                                                                                                     | Unchanged, defaults to `false`.                                                                                                                                                                               |
-| `drive` / `angle`: `{type, id, canbus}`                                                                                 | Same shape, but `type` strings changed to `<controller>_<motor>` (e.g. `"sparkmax_neo"` unchanged, but `"talonfx"` alone became `"talonfx_krakenx60"` etc.; the motor is now part of the type string). | See [Device Type Strings](../reference/json-schema/device-types.md).                                                                                                                                          |
-| `conversionFactors: {drive: {gearRatio, diameter, factor}, angle: {gearRatio, factor}}` (optional, per-module override) | `gearing: {drive: {gearRatio, diameter}, angle: {gearRatio}}` (optional, per-module override)                                                                                                          | Renamed, and `factor` is gone. A module's `gearing.drive` replaces the shared drive gearing when its `gearRatio` isn't `0`; a module that sets only `gearRatio` keeps the shared wheel diameter, as before.   |
-| `inverted: {drive, angle}`                                                                                              | `inverted: {drive, angle}`                                                                                                                                                                             | Unchanged.                                                                                                                                                                                                    |
-| `location: {front, left}`                                                                                               | `location: {front, left}`                                                                                                                                                                              | Unchanged (inches).                                                                                                                                                                                           |
+* **`encoder: {type, id, canbus}`** → **`absoluteEncoder: {type, id, channel, canbus}`.** Renamed, with a new `channel` field for analog and DIO encoders. The `type` strings changed, such as `"cancoder"` to `"cancoder_can"`. See [Device Type Strings](../reference/json-schema/device-types.md).
+* **`absoluteEncoderOffset`:** unchanged (degrees).
+* **`absoluteEncoderInverted`:** unchanged, defaults to `false`.
+* **`drive` / `angle`: `{type, id, canbus}`:** same shape, but `type` is now `<controller>_<motor>`, with the motor as part of the string. `"sparkmax_neo"` is unchanged, but `"talonfx"` alone became `"talonfx_krakenx60"`, and so on. See [Device Type Strings](../reference/json-schema/device-types.md).
+* **`conversionFactors: {drive: {gearRatio, diameter, factor}, angle: {gearRatio, factor}}`** → **`gearing: {drive: {gearRatio, diameter}, angle: {gearRatio}}`**, both an optional per-module override. Renamed, and `factor` is gone. A module's `gearing.drive` replaces the shared drive gearing when its `gearRatio` isn't `0`. A module that sets only `gearRatio` keeps the shared wheel diameter, as before.
+* **`inverted: {drive, angle}`:** unchanged.
+* **`location: {front, left}`:** unchanged (inches).
 
 **Old:**
 
@@ -211,16 +203,11 @@ The `type` strings changed too. Old bare names became `<device>_<connection>` st
 
 ### `modules/physicalproperties.json`
 
-| Old (≤ 2026.4.1)                                                                        | New (≥ 2026.8.05)                                             | Notes                                                                                                                                                                                          |
-| --------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `conversionFactors: {drive: {gearRatio, diameter, factor}, angle: {gearRatio, factor}}` | `gearing: {drive: {gearRatio, diameter}, angle: {gearRatio}}` | Renamed and simplified. The precomputed `factor` override is gone; YAMS derives the conversion internally from `gearRatio`/`diameter`.                                                         |
-| `currentLimit: {drive, angle}`                                                          | `statorCurrentLimit: {drive, angle}`                          | Renamed. Defaults are still `40`/`20` A, but it is now a stator limit on every motor controller. It used to be a supply limit on a TalonFX or TalonFXS and the smart current limit on a SPARK. |
-| `friction: {drive, angle}`                                                              | _(removed)_                                                   | Configured the MapleSim simulation, which is gone.                                                                                                                                             |
-| `steerRotationalInertia: number`                                                        | _(removed)_                                                   | Configured the MapleSim simulation, which is gone.                                                                                                                                             |
-| `robotMass: number`                                                                     | _(removed)_                                                   | Configured the MapleSim simulation, which is gone.                                                                                                                                             |
-| `rampRate: {drive, angle}`                                                              | _(removed)_                                                   | No ramp is applied. The old default was 0.25 s.                                                                                                                                                |
-| `wheelGripCoefficientOfFriction: number`                                                | _(removed)_                                                   | Configured the MapleSim simulation, which is gone.                                                                                                                                             |
-| `optimalVoltage: number`                                                                | _(removed)_                                                   | No voltage compensation is applied. The old default was 12 V, also used for the default drive feedforward.                                                                                     |
+* **`conversionFactors: {drive: {gearRatio, diameter, factor}, angle: {gearRatio, factor}}`** → **`gearing: {drive: {gearRatio, diameter}, angle: {gearRatio}}`.** Renamed and simplified. The precomputed `factor` override is gone: YAMS works out the conversion from `gearRatio` and `diameter`.
+* **`currentLimit: {drive, angle}`** → **`statorCurrentLimit: {drive, angle}`.** Renamed. The defaults are still `40` and `20` A, but it's now a stator limit on every motor controller. It used to be a supply limit on a TalonFX or TalonFXS, and the smart current limit on a SPARK.
+* **`rampRate: {drive, angle}`:** removed. No ramp is applied. The old default was 0.25 s.
+* **`optimalVoltage`:** removed. No voltage compensation is applied. The old default was 12 V, which was also used for the default drive feedforward.
+* **`friction: {drive, angle}`, `steerRotationalInertia`, `robotMass` and `wheelGripCoefficientOfFriction`:** removed. They configured the MapleSim simulation, which is gone.
 
 **Old:**
 
@@ -253,13 +240,11 @@ The `type` strings changed too. Old bare names became `<device>_<connection>` st
 
 ### `modules/pidfproperties.json`
 
-| Old (≤ 2026.4.1)             | New (≥ 2026.8.05)                    | Notes                                                                                                                                                                            |
-| ---------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `p`, `i`, `d`                | `p`, `i`, `d`                        | Unchanged.                                                                                                                                                                       |
-| `f: number`                  | _(removed, replaced by `s`/`v`/`a`)_ | Old `f` was not a general feedforward: SPARKs and the Nova ignored it, and TalonFX and TalonFXS used it as kS. The new fields are a `SimpleMotorFeedforward` (`kS`, `kV`, `kA`). |
-| `iz: number` (integral zone) | _(removed)_                          | No longer configurable.                                                                                                                                                          |
-| `output: {min, max}` (clamp) | _(removed)_                          | No longer configurable via JSON.                                                                                                                                                 |
-| _(none)_                     | `s`, `v`, `a: number` (all optional) | New feedforward gains. If `drive.v` is left `0`/omitted, the parser auto-derives `kV` from the drive motor's free speed.                                                         |
+* **`p`, `i`, `d`:** unchanged.
+* **`f`:** removed, replaced by `s`, `v` and `a`. The old `f` wasn't a general feedforward: SPARKs and the Nova ignored it, and the TalonFX and TalonFXS used it as kS.
+* **`s`, `v`, `a` (new, all optional):** a `SimpleMotorFeedforward` (`kS`, `kV`, `kA`). If `drive.v` is `0` or left out, the parser works out `kV` from the drive motor's free speed.
+* **`iz` (integral zone):** removed. No longer configurable.
+* **`output: {min, max}` (clamp):** removed. No longer configurable from the JSON.
 
 **Old:**
 
