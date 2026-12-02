@@ -4,13 +4,17 @@ description: Chassis-level speed limiting, discretization, and lock pose
 
 # Chassis Control
 
-Beyond individual module behavior, `SwerveDrive` and `SwerveDriveConfig` control a few chassis-wide concerns: how fast the robot is allowed to go, how commanded velocities get corrected for a subtle simulation-of-motion error, and how to make the robot maximally hard to push.
+Beyond each module, `SwerveDrive` and `SwerveDriveConfig` control a few things for the whole robot:
+
+* how fast the robot may go
+* a small correction to commanded velocities, so the robot drives the path you asked for
+* how to make the robot as hard to push as possible
 
 ## Max Speed
 
-YAMS stores a maximum module speed, plus an optional maximum chassis linear and angular speed, and uses them for `SwerveDriveKinematics.desaturateWheelVelocities`: scaling down all module speeds proportionally if any one module would need to exceed the physical maximum.
+YAMS stores a maximum module speed, plus an optional maximum chassis speed and turning speed. It uses them with `SwerveDriveKinematics.desaturateWheelVelocities`: if any module would have to go faster than it can, every module's speed is scaled down by the same amount.
 
-`SwerveParser` works out the maximum module speed for you from each drive motor's free speed, its gear ratio and the wheel diameter, and applies the slowest module's value with `SwerveDriveConfig.withMaximumModuleSpeed(...)`, so every module can reach what it is asked for. The same number gives the drive motors a default feedforward `kV` when `pidfproperties.json` leaves the drive `v` at `0`.
+`SwerveParser` works out the maximum module speed for you, from each drive motor's free speed, gear ratio and wheel diameter. It uses the slowest module's value, with `SwerveDriveConfig.withMaximumModuleSpeed(...)`, so every module can reach what it's asked for. The same number sets the drive motors' default feedforward `kV` when `pidfproperties.json` leaves the drive `v` at `0`.
 
 The maximum speed represents the physical maximum speed of the robot. It is not a "slow mode" throttle (use `SwerveInputStream.withScaleTranslation`/`withScaleRotation`, or scale your controller input directly, for that).
 
@@ -39,7 +43,7 @@ var cfg = new SwerveDriveConfig()
     .withSimDiscretizationTime(Seconds.of(0.02)); // optionally different for simulation
 ```
 
-You don't need to write this yourself when you use YAGSL: `SwerveParser.createSwerveDrive(...)` sets both the real and the simulation discretization time to 20 ms (matching the default robot loop period) on the `SwerveDriveConfig` you hand it, replacing any value you set beforehand. The builder calls above matter when you construct a `SwerveDriveConfig` without `SwerveParser`, where no discretization correction is applied unless you set a time.
+You don't need to write this when you use YAGSL. `SwerveParser.createSwerveDrive(...)` sets both the real and the simulation discretization time to 20 ms, the default robot loop period, on the `SwerveDriveConfig` you give it. It replaces any value you set before. The builder calls above only matter if you build a `SwerveDriveConfig` without `SwerveParser`: then no correction is applied unless you set a time.
 
 ## Lock Pose
 

@@ -6,7 +6,7 @@ description: >-
 
 # Put devices on a different CAN bus
 
-The SystemCore has several CAN buses instead of one, so every CAN device in your YAGSL JSON (drive and angle motors, absolute encoders, the gyro) has a `canbus` field saying which bus it is wired to. YAGSL reads that field the same way for every vendor.
+The SystemCore has several CAN buses, not just one. So every CAN device in your YAGSL JSON (drive and angle motors, absolute encoders, the gyro) has a `canbus` field saying which bus it's wired to. YAGSL reads that field the same way for every vendor.
 
 {% hint style="warning" %}
 **Behavior change for CTRE devices.** An empty `canbus` now always means SystemCore bus `can_s0`, for every vendor. Before, CTRE devices with an empty `canbus` ended up on Phoenix 6's own SystemCore default, `can_s2`. If your TalonFX, CANcoder or Pigeon 2 devices are wired to `can_s2`, they now need `"canbus": "2"`.

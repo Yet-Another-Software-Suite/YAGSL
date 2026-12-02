@@ -20,7 +20,11 @@ Swerve Drives move around by moving each wheel to a specific angle/azimuth and r
 
 ## What is a swerve drive?
 
-A Swerve Drive typically consists of four Swerve Modules (which are in essence a drive motor, an angle/azimuth motor, and an absolute encoder), and a gyroscope (centered is best). The motors, absolute encoders, and gyroscope do not matter and can all work together with varying degrees of success. As a rule of thumb, if you can stick to one system do it (all REV, all CTRE). This will give you the best feature set, however they are not required to be the same. For all other use cases YAGSL is the best choice because it (and YAMS underneath it) was built with abstraction in mind, making all sensors and motor controllers functionally equivalent.
+A swerve drive usually has four swerve modules and a gyroscope, best placed at the robot's center. Each module is a drive motor, an angle (azimuth) motor and an absolute encoder.
+
+* Any mix of motors, absolute encoders and gyro can work together.
+* If you can, stick to one vendor (all REV, or all CTRE). That gives you the most features, but it isn't required.
+* YAGSL, and YAMS underneath it, treat every supported sensor and motor controller the same way, so mixed hardware works too.
 
 #### TL;DR
 
@@ -42,7 +46,10 @@ This is not a complete list and will grow over time.
 
 ## How does a Swerve Drive work in code?
 
-Swerve Drives move each module to a specific angle determined by the direction you want to go and heading you want to face. For FRC we can get these values by hand by calculating the kinematics of the robot, or use WPILib's `SwerveDriveKinematics` (`org.wpilib.math.kinematics`), which uses the module locations to determine what the rotation and speed of each wheel should be given a `ChassisVelocities` object, and returns a `SwerveModuleVelocity` array. The `SwerveModuleVelocity` can then be used to set the angle/azimuth and speed corresponding to each Swerve Module to go in the desired direction while facing the desired heading.
+A swerve drive turns each module to an angle based on the direction you want to go and the way you want to face.
+
+* You could work out those angles and speeds by hand from the robot's kinematics.
+* Or use WPILib's `SwerveDriveKinematics` (`org.wpilib.math.kinematics`). Give it a `ChassisVelocities` and it uses the module locations to return a `SwerveModuleVelocity` for each module: the angle to point at and the speed to drive.
 
 {% hint style="info" %}
 YAMS's `SwerveDrive` builds and manages `SwerveDriveKinematics`, `SwerveModuleVelocity`, and odometry for you internally based on the module locations in your JSON config. The illustration below shows what it's doing under the hood. It is useful for debugging, not something you need to write yourself.

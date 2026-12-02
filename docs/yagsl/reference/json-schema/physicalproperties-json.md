@@ -20,13 +20,11 @@ Default gearing and current limits shared by every module, unless a module's own
 }
 ```
 
-| Field                      | Type                | Required          | Description                                          |
-| -------------------------- | ------------------- | ----------------- | ---------------------------------------------------- |
-| `gearing.drive.gearRatio`  | number              | yes               | Drive motor reduction, as the `X` in `X:1`.          |
-| `gearing.drive.diameter`   | number (inches)     | yes               | Wheel diameter.                                      |
-| `gearing.angle.gearRatio`  | number              | yes               | Angle/steering motor reduction, as the `X` in `X:1`. |
-| `statorCurrentLimit.drive` | whole number (amps) | no (default `40`) | Drive motor stator current limit.                    |
-| `statorCurrentLimit.angle` | whole number (amps) | no (default `20`) | Angle motor stator current limit.                    |
+* **`gearing.drive.gearRatio`** (number, required): Drive motor reduction, as the `X` in `X:1`.
+* **`gearing.drive.diameter`** (number, in inches, required): Wheel diameter.
+* **`gearing.angle.gearRatio`** (number, required): Angle/steering motor reduction, as the `X` in `X:1`.
+* **`statorCurrentLimit.drive`** (whole number, in amps, optional, default `40`): Drive motor stator current limit.
+* **`statorCurrentLimit.angle`** (whole number, in amps, optional, default `20`): Angle motor stator current limit.
 
 See [Standard Conversion Factors](../standard-conversion-factors.md) for gear ratios/wheel diameters of common COTS swerve modules.
 

@@ -71,10 +71,22 @@ Note this is currently only supported on REV SPARK-family controllers in YAMS. C
 
 ## Offset Offloading (External vs. Internal Feedback Sensor)
 
-Offset offloading is where the absolute encoder position (or an attached absolute encoder's offset) is used directly as the motor controller's feedback sensor, instead of the SystemCore reading the absolute encoder and re-seeding a separate relative encoder in software. This usually means a faster, more direct control loop, at the cost of a little resilience if that sensor connection drops mid-match.
+Offset offloading means the motor controller uses the absolute encoder directly as its feedback sensor. The other way is for the SystemCore to read the absolute encoder and reset a separate relative encoder in software. Offloading usually gives a faster, more direct control loop. The cost is a little less resilience if that sensor's connection drops during a match.
 
-`SwerveDriveConfig.useExternalFeedbackSensor()` is hardcoded to always return `true` in the current YAMS release, so external feedback (offset offloading) is always used when the absolute encoder and the azimuth motor controller come from the same vendor. That covers an encoder attached directly to the motor controller's data port, including one attached to a Thrifty Nova, and same-vendor CAN pairs such as a CANcoder with a TalonFX. The one exception is an analog encoder on a SPARK's data port (`analog_attached`, `analog5v_attached`): YAMS can't use a SPARK's analog input as its feedback sensor, so the module reads it. `SwerveParser` hands the encoder to the motor controller as its external encoder, with `absoluteEncoderOffset` as the zero offset. When the vendors differ (for example a CANcoder with a SparkMAX), the absolute encoder is given to the YAMS `SwerveModule` instead, which reads it in robot code. There is no JSON field or builder setter to disable this yet.
+YAGSL always uses offset offloading when the absolute encoder and the azimuth motor controller come from the same vendor. (`SwerveDriveConfig.useExternalFeedbackSensor()` always returns `true` in the current YAMS release.)
+
+* **Same vendor:** an encoder plugged straight into the motor controller's data port (including a Thrifty Nova's), or a same-vendor CAN pair such as a CANcoder with a TalonFX. `SwerveParser` gives the encoder to the motor controller as its external encoder, with `absoluteEncoderOffset` as the zero offset.
+* **The one exception:** an analog encoder on a SPARK's data port (`analog_attached`, `analog5v_attached`). YAMS can't use a SPARK's analog input as its feedback sensor, so the module reads it instead.
+* **Different vendors** (such as a CANcoder with a SparkMAX): the absolute encoder goes to the YAMS `SwerveModule`, which reads it in robot code.
+
+There's no JSON field or builder setting to turn this off yet.
 
 ## Angular Velocity Compensation
 
-When translating and rotating at the same time, a swerve drive's actual path bows away from the commanded path unless you correct for it, a technique pioneered by Jack-in-the-bot. YAMS corrects for it with `SwerveDriveConfig.withGyroAngularVelocityScaleFactor(double scaleFactor)`, with `withSimGyroAngularVelocityScaleFactor(double)` as a simulation-only override. Both take a `[0, 1]` scale factor applied to the gyro's angular velocity for skew correction, and require `SwerveDriveConfig.withGyroVelocity(Supplier<AngularVelocity>)` to be set. See [Swerve Drive Drift: Causes and Tuning Order](../fix-a-problem/swerve-drift-causes.md) for where this fits in the tuning order, and note that [Chassis Speed Discretization](chassis-control.md) addresses a related but distinct skew problem.
+When a swerve drive drives and turns at the same time, its real path bows away from the one you commanded. Jack-in-the-bot pioneered the fix.
+
+* YAMS corrects it with `SwerveDriveConfig.withGyroAngularVelocityScaleFactor(double scaleFactor)`, and `withSimGyroAngularVelocityScaleFactor(double)` to use a different value in simulation.
+* Both take a scale factor from `0` to `1`, applied to the gyro's turning speed.
+* Both need `SwerveDriveConfig.withGyroVelocity(Supplier<AngularVelocity>)` to be set.
+
+See [Swerve Drive Drift: Causes and Tuning Order](../fix-a-problem/swerve-drift-causes.md) for when to tune it. [Chassis Speed Discretization](chassis-control.md) fixes a related, but different, skew problem.

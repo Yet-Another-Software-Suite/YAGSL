@@ -14,7 +14,13 @@ Click the generator's **Print** button and take the printout to the robot. Every
 
 The SystemCore has several CAN buses, so record which one each CAN device is wired to: `can_s0` (the default) through `can_s4`. CTRE devices on a [CANivore](https://store.ctr-electronics.com/canivore/) use the CANivore's name instead.
 
-Every device's CAN bus is entered the same way, whichever vendor made it: leave it empty for `can_s0`, or enter the bus number, `0` to `4` for `can_s0` to `can_s4` (so `1` is `can_s1`), and `5` to `24` for the Motioncore buses `can_d0` to `can_d19`. Only CTRE devices also accept a CANivore name. REV and Thrifty devices only accept a bus number. See [Put devices on a different CAN bus](../tune-and-extend/choose-a-can-bus.md).
+Every device's CAN bus is entered the same way, whoever made it:
+
+* Leave it empty for `can_s0`.
+* Or enter the bus number: `0` to `4` for `can_s0` to `can_s4` (so `1` is `can_s1`), and `5` to `24` for the Motioncore buses `can_d0` to `can_d19`.
+* Only CTRE devices also take a CANivore name. REV and Thrifty devices only take a bus number.
+
+See [Put devices on a different CAN bus](../tune-and-extend/choose-a-can-bus.md).
 
 ## Measuring module locations
 

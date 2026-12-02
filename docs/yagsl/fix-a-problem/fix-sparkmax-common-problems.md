@@ -24,7 +24,7 @@ The wire should also be tensioned just right. If it's over-tensioned, the wire m
 
 ## Absolute encoder attached via the SparkMax's duty-cycle port
 
-When you use an absolute encoder wired to the SparkMax through its Absolute Encoder board, give it an `_attached` type in the module JSON, such as `revthroughbore_attached` (see the [absolute encoder reference](../reference/hardware/absolute-encoders.md) for the exact type string for your device). YAGSL then reads it through the angle motor's SparkMax instead of creating a separate device, so `id` and `channel` are not used.
+Is your absolute encoder wired to the SparkMax through its Absolute Encoder board? Then give it an `_attached` type in the module JSON, such as `revthroughbore_attached`. The [absolute encoder reference](../reference/hardware/absolute-encoders.md) lists the type for each device. YAGSL reads it through the angle motor's SparkMax instead of creating a separate device, so `id` and `channel` aren't used.
 
 ```json
 {
@@ -33,7 +33,12 @@ When you use an absolute encoder wired to the SparkMax through its Absolute Enco
 ```
 
 {% hint style="success" %}
-When the absolute encoder is attached to the azimuth motor controller (e.g. a REV Throughbore wired into a SparkMax), YAGSL automatically wires it up as the SparkMax's closed-loop feedback sensor and applies `absoluteEncoderOffset` as its zero offset for you. There is no manual "set the `factor` to `360`" workaround to remember, and no `useExternalFeedbackSensor()`/`useInternalFeedbackSensor()` calls to make in your own code. Just set `absoluteEncoderOffset` in the module JSON (or via [**config.yagsl.com**](https://config.yagsl.com)) and the parser handles the rest.
+When the absolute encoder is plugged into the azimuth motor controller (such as a REV Throughbore in a SparkMax), YAGSL sets it up for you:
+
+* It makes the encoder the SparkMax's closed loop sensor.
+* It applies `absoluteEncoderOffset` as the encoder's zero offset.
+
+You don't need the old "set `factor` to `360`" trick, or any `useExternalFeedbackSensor()` / `useInternalFeedbackSensor()` calls. Just set `absoluteEncoderOffset` in the module JSON, or on [**config.yagsl.com**](https://config.yagsl.com).
 {% endhint %}
 
 {% hint style="info" %}
@@ -44,7 +49,7 @@ If you're migrating an old config that hand-set `physicalproperties.json`'s `fac
 
 Two things changed for REV hardware in YAGSL 2027:
 
-* **REVLib is no longer pulled in by the YAGSL vendordep.** YAGSL only requires YAMS and loads REVLib by reflection when your JSON uses a `sparkmax_*`/`sparkflex_*` device, so install the REVLib vendordep yourself or the parser fails at startup when it tries to build the first SPARK.
+* **The YAGSL vendordep no longer installs REVLib.** Install the REVLib vendordep yourself. YAGSL only loads REVLib when your JSON uses a `sparkmax_*` or `sparkflex_*` device, and without it the robot program fails at startup when it builds the first SPARK.
 * **`canbus` must be empty or a bus number.** `""` is SystemCore bus `can_s0`, `"1"` is `can_s1`, and so on. A name (such as a CANivore's) is rejected with an `IllegalArgumentException` saying REV devices only use the SystemCore and Motioncore CAN buses. See [How to put devices on a different CAN bus](../tune-and-extend/choose-a-can-bus.md).
 
 ## Status frame error

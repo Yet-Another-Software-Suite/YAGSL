@@ -5,7 +5,13 @@ description: Supported gyroscope/IMU types for swervedrive.json's gyro field
 # Gyroscopes
 
 {% hint style="danger" %}
-**Hardware support narrowed in the 2026.8.05 rewrite.** YAGSL only builds CAN gyros and, since 2027, the IMU inside the SystemCore. The SPI/I2C/USB-serial NavX (original NavX2 `navx`/`navx_spi`/ `navx_i2c`/`navx_mxp_serial`/`navx_usb`), the original CTRE **Pigeon** (gen 1), and the SPI gyros (**ADXRS450**, **ADIS16448**, **ADIS16470**) are **not supported** by the parser. If your robot uses a gyro that isn't in the list below, see [Schema Changes](../../upgrading/schema-changes.md) and use the [`custom` gyro type](gyroscopes.md#custom-gyro) to wire it up yourself.
+**Fewer gyros are supported since the 2026.8.05 rewrite.** YAGSL builds CAN gyros and, since 2027, the IMU inside the SystemCore. These are **not supported**:
+
+* the SPI, I2C and USB-serial NavX and NavX2 (`navx`, `navx_spi`, `navx_i2c`, `navx_mxp_serial`, `navx_usb`)
+* the original CTRE **Pigeon** (gen 1)
+* the SPI gyros (**ADXRS450**, **ADIS16448**, **ADIS16470**)
+
+If your gyro isn't in the list below, see [Schema Changes](../../upgrading/schema-changes.md), and use the [`custom` gyro type](gyroscopes.md#custom-gyro) to set it up yourself.
 {% endhint %}
 
 ## Gyroscope Checklist

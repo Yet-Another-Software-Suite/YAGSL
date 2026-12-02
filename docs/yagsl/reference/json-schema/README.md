@@ -30,7 +30,10 @@ src/main/deploy
 3. `modules/physicalproperties.json`: default gearing and current limits shared by every module.
 4. Each file listed in `swervedrive.json`'s `modules` array: one per swerve module, describing that module's hardware, wiring, and location. A module file may override the gearing from `physicalproperties.json` with its own `gearing` object.
 
-The JSON is read with WPILib's JSON library (avaje-jsonb), using adapters generated at compile time for the classes in `swervelib.core.parser.json`. Fields a class doesn't have (for example a `$schema` key, or a field left over from an older config) are ignored rather than rejected, and fields missing from a file keep the default listed on each page.
+The JSON is read with WPILib's JSON library (avaje-jsonb).
+
+* Fields YAGSL doesn't know, such as a `$schema` key or a field left over from an older config, are ignored, not rejected.
+* Fields missing from a file keep the default listed on each page.
 
 {% hint style="warning" %}
 Device `type` strings are **not** checked while the files are read. An invalid or unsupported `type` only fails later, when `SwerveParser.createSwerveDrive(...)` builds that device.

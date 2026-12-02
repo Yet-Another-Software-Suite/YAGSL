@@ -14,7 +14,13 @@ YAGSL's repository has two complete robot projects under [`examples/`](https://g
 ## What each one shows
 
 * **`commands2`**: a Command-based robot with a `SwerveDriveSubsystem` built from the configuration in `src/main/deploy/swerve/base`. It drives field relative for your alliance, drives to a point two ways (PathPlanner's pathfinding and YAMS's `driveToPose`), and runs PathPlanner autos. Its test builds the robot and runs it in simulation. [Set up PathPlanner](tune-and-extend/setup-pathplanner.md) and [Drive to a pose](tune-and-extend/drive-to-a-pose.md) explain the parts it uses.
-* **`commands3`**: an `OpModeRobot` whose swerve drive is a Commands v3 mechanism. Pick a teleop opmode on the Driver Station: Heading Control points the robot where the right stick points, Angular Velocity Control turns it with the right stick, and Demo Mode drives robot relative at 30% speed, for visitors at outreach events. Its autos (Leave Starting Area, Out And Back, Drive To Pose Square) drive to waypoints relative to where the robot starts, since Commands v3 has no PathPlanner support. Its test builds the robot and runs it in simulation.
+* **`commands3`**: an `OpModeRobot` whose swerve drive is a Commands v3 mechanism.
+  * Pick a teleop opmode on the Driver Station:
+    * **Heading Control** points the robot where the right stick points.
+    * **Angular Velocity Control** turns it with the right stick.
+    * **Demo Mode** drives robot relative at 30% speed, for visitors at outreach events.
+  * Its autos (Leave Starting Area, Out And Back, Drive To Pose Square) drive to waypoints relative to where the robot starts. Commands v3 has no PathPlanner support.
+  * Its test builds the robot and runs it in simulation.
 
 Both use a Pigeon 2, which simulates on every computer, and both have [live tuning](tune-and-extend/tune-pidf-gains.md#live-tuning) built in. Both record a [DataLog](tune-and-extend/view-your-datalog-in-advantagescope.md) every time they run, on the robot and in simulation, with the swerve drive under `Swerve/`.
 

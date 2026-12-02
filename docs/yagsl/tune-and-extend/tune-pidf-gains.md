@@ -182,7 +182,11 @@ Then tune the azimuth, then the drive. [Practice in simulation](../get-started/p
 * **`autoalign/rotation/p`, `/i`, `/d`** (per radian of error): Rotation controller.
 
 {% hint style="warning" %}
-**The units you type are not the units you read back.** YAMS' tunable fields use the units people think in: **degrees** and **RPM** for rotating mechanisms, **meters** and **meters per second** for linear ones (a swerve drive wheel is linear, so its velocity setpoint is in m/s). The read-only telemetry it publishes next to them, under `Mechanisms/swerve/...`, is in **rotations** and **rotations per second** (meters and m/s for linear measurements). So an azimuth setpoint of `90` (degrees) shows up as a `mechanism/position` of `0.25` (rotations). Check which table you're looking at before deciding a loop is "off by 360."
+**The units you type aren't the units you read back.**
+
+* **Tunable fields** use the units people think in: **degrees** and **RPM** for turning things, **meters** and **meters per second** for linear ones. A swerve wheel is linear, so its velocity setpoint is in m/s.
+* **Read-only telemetry** next to them, under `Mechanisms/swerve/...`, is in **rotations** and **rotations per second** (meters and m/s for linear values).
+* So an azimuth setpoint of `90` (degrees) shows up as a `mechanism/position` of `0.25` (rotations). Check which list you're looking at before deciding a loop is "off by 360".
 {% endhint %}
 
 | Quantity                       | Tunable (under `Tuning/`) | Read-only telemetry (under `Mechanisms/`) |

@@ -20,7 +20,7 @@ Prefer to work step by step? [Troubleshooting](troubleshooting.md) checks a swer
 ## On blocks: the modules don't point or spin correctly
 
 * **One or more modules spin "out of control":** [Troubleshooting](troubleshooting.md)
-* **One module acts up, or doesn't start in the right position every time:** A disconnected absolute encoder, an encoder too far from its magnet, a loose magnet, wrong gearing, a dying motor, or a module built incorrectly. See the [One module doesn't start in the right position](troubleshooting.md#one-module-doesnt-start-in-the-right-position) checks.
+* **One module acts up, or doesn't start in the right position every time:** see the [One module doesn't start in the right position](troubleshooting.md#one-module-doesnt-start-in-the-right-position) checks. Common causes: a disconnected absolute encoder, an encoder too far from its magnet, a loose magnet, wrong gearing, a dying motor, or a module built wrong.
 * **A module points the wrong way, or its readings go the wrong way when turned by hand:** [Determine inversion](determine-inversion.md), steps 1 and 2.
 * **In the spin test, one wheel pushes against the others:** That module's drive motor is inverted. See [Determine inversion](determine-inversion.md), step 3.
 * **In the spin test, the robot spins clockwise instead of counterclockwise:** A diagonal module swap, inverted drive motors, or offsets captured with the bevel gears facing right. See [Determine inversion](determine-inversion.md), step 3.

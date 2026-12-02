@@ -96,7 +96,7 @@ REV SparkFlex, brushless mode (same motor suffixes as SparkMAX, primarily used w
 * [Product page](https://www.revrobotics.com/next-generation-spark-neo/)
 * Same [REV Hardware Client](https://docs.revrobotics.com/rev-hardware-client-2) workflow and startup-disconnect caveat as SparkMAX.
 
-Both Spark controllers can read an absolute encoder plugged into their data port (the `_attached` encoder types): see [Absolute Encoders](absolute-encoders.md#attached-encoders). `canbus` must be `""` or a bus number; port names such as `"can_s1"` are no longer accepted.
+Both Spark controllers can read an absolute encoder plugged into their data port (the `_attached` encoder types). See [Absolute Encoders](absolute-encoders.md#attached-encoders). `canbus` must be `""` or a bus number. Port names such as `"can_s1"` aren't accepted anymore.
 
 ## Thrifty Nova
 

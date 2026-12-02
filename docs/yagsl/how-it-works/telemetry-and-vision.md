@@ -6,7 +6,11 @@ description: Telemetry verbosity, simulation, and fusing vision pose estimates
 
 ## Telemetry
 
-YAMS pushes swerve drive and module data to NetworkTables under `Mechanisms/<name>`, where `<name>` is the telemetry name you pass to `SwerveDriveConfig.withTelemetry(name, ...)`. This documentation and the YAGSL examples use `swerve`, so the paths below start with `Mechanisms/swerve`. This is the data most dashboards (Shuffleboard, Elastic, AdvantageScope) read to render swerve widgets. See the [AdvantageScope how-to guide](../tune-and-extend/set-up-advantagescope.md). Every one of these fields is also written to a WPILib DataLog automatically. See [How to view your DataLog in AdvantageScope](../tune-and-extend/view-your-datalog-in-advantagescope.md) to look at a recorded run after the fact.
+YAMS publishes swerve drive and module data to NetworkTables under `Mechanisms/<name>`.
+
+* `<name>` is the telemetry name you pass to `SwerveDriveConfig.withTelemetry(name, ...)`. These docs and the YAGSL examples use `swerve`, so the paths below start with `Mechanisms/swerve`.
+* Dashboards (Shuffleboard, Elastic, AdvantageScope) read this data to draw swerve widgets. See the [AdvantageScope guide](../tune-and-extend/set-up-advantagescope.md).
+* Every field is also saved to a WPILib DataLog. See [How to view your DataLog in AdvantageScope](../tune-and-extend/view-your-datalog-in-advantagescope.md) to look at a run afterwards.
 
 <figure><img src="../.gitbook/assets/yagsl-telemetry.png" alt="AdvantageScope with Mechanisms/swerve expanded: .type reads SwerveDrive, then chassis, field, gyro (a Rotation2d) with its value, loopTime, maxModuleVelocity, modules, pose, rotation (a Rotation2d) with its value, and states. gyro/value is graphed on the left axis, rising as the robot turns counterclockwise and wrapping at plus or minus pi radians."><figcaption><p>The Mechanisms/swerve NetworkTables tree as seen in AdvantageScope.</p></figcaption></figure>
 
@@ -37,7 +41,11 @@ Mechanisms/swerve/
 ```
 
 {% hint style="info" %}
-Units follow one rule in YAMS: read-only values are published in rotations and rotations per second (meters and meters per second for linear values such as the drive wheel), while values you can edit for live tuning are in degrees and RPM (meters and meters per second for linear values).
+Units follow one rule in YAMS:
+
+* **Read-only values** are in rotations and rotations per second.
+* **Values you edit for live tuning** are in degrees and RPM.
+* **Linear values**, such as the drive wheel's, are in meters and meters per second either way.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -99,7 +107,14 @@ public void simulationPeriodic()
 }
 ```
 
-Each `simIterate()` simulates 20 ms by default, so the motors' physics only move once per robot loop. On the real robot the motor controllers close their loops every millisecond, so a high gain that works on the robot can ring or buzz in a 20 ms simulation. To simulate in 1 ms steps, give the parser a base motor config with `withSimulationPeriod(...)`, which every drive and azimuth motor starts from, and call `simIterate()` that often from a `Notifier`. The Commands v3 example does this:
+Each `simIterate()` simulates 20 ms by default, so the motors only move once per robot loop. On the real robot the motor controllers close their loops every millisecond. So a high gain that works on the robot can ring or buzz in a 20 ms simulation.
+
+To simulate in 1 ms steps:
+
+1. Give the parser a base motor config with `withSimulationPeriod(...)`. Every drive and azimuth motor starts from it.
+2. Call `simIterate()` that often from a `Notifier`.
+
+The Commands v3 example does this:
 
 ```java
 var motorConfig = new SmartMotorControllerConfig(this).withSimulationPeriod(Milliseconds.of(1));
@@ -133,4 +148,8 @@ drive.addVisionMeasurement(visionPose, timestampSeconds, visionStdDevs);
 drive.setVisionMeasurementStdDevs(visionStdDevs);
 ```
 
-Feed this from your vision subsystem (PhotonVision, Limelight, etc.) every time a new pose estimate is available. To draw vision poses or targets on the dashboard, add them to the drive's own field with `drive.getField2d()` instead of creating a second `Field2d`. Standard deviations control how much the pose estimator trusts a given vision measurement relative to odometry: tighter (smaller) values pull the estimate toward vision more aggressively; looser (larger) values let odometry dominate. Tune these empirically; see [Swerve Drive Drift Causes](../fix-a-problem/swerve-drift-causes.md) if pose estimates drift or jump unexpectedly.
+Call this from your vision subsystem (PhotonVision, Limelight, and so on) every time it has a new pose estimate.
+
+* **Drawing vision on the dashboard:** add poses or targets to the drive's own field with `drive.getField2d()`, instead of creating a second `Field2d`.
+* **Standard deviations** set how much the pose estimator trusts each vision measurement compared to odometry. Smaller values pull the estimate toward vision harder. Larger values let odometry win.
+* Tune them by testing. If the pose drifts or jumps, see [Swerve Drive Drift Causes](../fix-a-problem/swerve-drift-causes.md).

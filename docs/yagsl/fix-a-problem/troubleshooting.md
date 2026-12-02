@@ -147,7 +147,11 @@ It ends short or long by about the same amount every time.
 ### Robot is drifting
 
 * **Slides off its line** (translational drift): the absolute encoder offsets ([stage 5](troubleshooting.md#stage-5-are-the-inversions-and-offsets-right)), the angle gear ratio ([stage 6](troubleshooting.md#stage-6-are-the-gear-ratios-and-wheel-size-right)), field-relative driving at every heading ([stage 7](troubleshooting.md#stage-7-does-the-code-drive-it-right)), and whether each module reaches its angle ([stage 8](troubleshooting.md#stage-8-are-the-pid-feedforward-and-current-limits-right)).
-* **Heading turns on its own** (rotational drift): a dying drive motor or a drifting gyro ([stage 2](troubleshooting.md#stage-2-do-the-sensors-and-motors-work)), the offsets ([stage 5](troubleshooting.md#stage-5-are-the-inversions-and-offsets-right)), wheel sizes and gearing overrides ([stage 1](troubleshooting.md#stage-1-is-it-built-right) and [stage 6](troubleshooting.md#stage-6-are-the-gear-ratios-and-wheel-size-right)), and whether each module reaches its speed ([stage 8](troubleshooting.md#stage-8-are-the-pid-feedforward-and-current-limits-right)).
+* **Heading turns on its own** (rotational drift). Check:
+  * a dying drive motor or a drifting gyro ([stage 2](troubleshooting.md#stage-2-do-the-sensors-and-motors-work))
+  * the offsets ([stage 5](troubleshooting.md#stage-5-are-the-inversions-and-offsets-right))
+  * wheel sizes and gearing overrides ([stage 1](troubleshooting.md#stage-1-is-it-built-right) and [stage 6](troubleshooting.md#stage-6-are-the-gear-ratios-and-wheel-size-right))
+  * whether each module reaches its speed ([stage 8](troubleshooting.md#stage-8-are-the-pid-feedforward-and-current-limits-right))
 * **Only while driving and rotating at once**: discretization, which YAGSL normally handles ([stage 9](troubleshooting.md#stage-9-is-the-code-right-for-odometry-and-autonomous)).
 
 ### Wheels not pointing straight

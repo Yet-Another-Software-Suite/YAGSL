@@ -17,8 +17,14 @@ Hand-editing the JSON files is still possible and fully supported. See the [JSON
 The generator is organized into seven tabs. Work through them in order, using the information you collected in [step 1](01-gather-your-robot-information.md):
 
 1. **Properties**: pick your **Module Type** and **Module Configuration** (for example SDS MK4i, L2). That fills in the drive and angle gear ratios and the wheel diameter, and sets each module's inversions for that module type. Measure your wheels: worn tread is smaller than the nominal diameter. Stator current limits for the drive and angle motors are optional.
-2. **Gyro**: pick the **Connection** (CAN, USB, SystemCore for the IMU built into the SystemCore, or Custom to supply your own in code), then the gyro on it, which axis reports yaw, and whether it needs to be inverted. A CAN gyro also needs its CAN ID and CAN bus, and a NavX3 on USB needs the SystemCore USB port it's plugged into.
-3. **Front Left**, **Front Right**, **Back Left**, **Back Right** (one tab each): for every module, set the drive motor type/ID, angle motor type/ID, absolute encoder type/ID (or channel, for an encoder on a SystemCore DIO or analog port), and the module's location relative to the robot center. The inversions start at the ones your module type set, and a module can override the gearing from the Properties tab. Thrifty Nova motor types (`nova_neo`, `nova_minion`, `nova_pulsar`, and so on) are in the motor list alongside TalonFX, TalonFXS, SparkMAX and SparkFlex.
+2. **Gyro**: pick the **Connection**, then the gyro on it, which axis reports yaw, and whether to invert it. The connections are CAN, USB, SystemCore (the IMU built into the SystemCore), or Custom (you supply it in code). A CAN gyro also needs its CAN ID and bus. A NavX3 on USB needs the SystemCore USB port it's plugged into.
+3. **Front Left**, **Front Right**, **Back Left**, **Back Right** (one tab each). For every module, set:
+   * the drive motor type and ID
+   * the angle motor type and ID
+   * the absolute encoder type and ID, or its channel for an encoder on a SystemCore DIO or analog port
+   * where the module sits relative to the robot's center
+
+   The inversions start at the ones your module type sets. A module can override the gearing from the Properties tab. Thrifty Nova motors (`nova_neo`, `nova_minion`, `nova_pulsar` and so on) are in the motor list with the TalonFX, TalonFXS, SparkMAX and SparkFlex.
 4. **PID/FF**: starting PID and feedforward gains for the drive and angle motors.
 
 ### CAN bus fields
@@ -45,5 +51,5 @@ You can leave absolute encoder offsets and final PIDF gains at their defaults fo
 When you're done, click **Download Config**. You get `swerve-config.zip`, which has `swervedrive.json` and the `modules` folder at its top level. You'll add it to your robot project in the [next step](02-install-yagsl.md#add-your-configuration).
 
 {% hint style="success" %}
-If you already have a config directory from a different robot, zip up its `swervedrive.json` and `modules` folder and use **Upload Config** to load it back into the generator to review or edit it, instead of starting from scratch. **Print** gives you a paper copy of the whole configuration for bring-up.
+Already have a config from another robot? Zip its `swervedrive.json` and `modules` folder, and load it with **Upload Config** to review or edit it instead of starting over. **Print** gives you a paper copy of the whole configuration for bring-up.
 {% endhint %}

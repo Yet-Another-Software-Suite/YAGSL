@@ -41,7 +41,7 @@ One file per swerve module (e.g. `frontleft.json`), referenced by name from `swe
 * **`inverted.angle`** (boolean, required): Invert the angle motor.
 * **`absoluteEncoderOffset`** (number, in degrees, required): Offset so the wheel reads "forward" when physically pointed forward with the bevel gear to the left. Determined by rotating the wheel to face forward and reading the raw absolute encoder value.
 * **`absoluteEncoderInverted`** (boolean, optional, default `false`): Invert the absolute encoder's reading.
-* **`absoluteEncoderGearRatio`** (number, optional, default `1`): How many times the absolute encoder turns for each turn of the module, as the `X` in `X:1`: above 0 and up to 1, since an absolute encoder only reads one rotation. Leave it out when the encoder turns with the module. In the config generator, it is under a module's **Advanced** section.
+* **`absoluteEncoderGearRatio`** (number, optional, default `1`): how many times the absolute encoder turns for each turn of the module, as the `X` in `X:1`. It must be above 0 and at most 1, since an absolute encoder only reads one rotation. Leave it out when the encoder turns with the module. In the config generator, it's in a module's **Advanced** section.
 * **`location.front`** (number, in inches, required): Distance from the robot's center to the module's center, along the front/back axis.
 * **`location.left`** (number, in inches, required): Distance from the robot's center to the module's center, along the left/right axis.
 

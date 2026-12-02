@@ -36,7 +36,12 @@ public Robot() {
 If you never call `DataLogManager.start()` yourself, it still starts lazily the first time YAMS creates a DataLog entry. Calling it explicitly, before you build the swerve drive, guarantees the log begins at power-on and lets you fold in DS/joystick data with `DriverStation.startDataLog(...)`.
 {% endhint %}
 
-On the real robot, `.wpilog` files are written to a `logs` folder on a USB drive if one is plugged in (`/u/logs`), otherwise to `/home/systemcore/logs` on the SystemCore's internal storage. In simulation, they land in your project's `logs/` folder next to `build.gradle`. WPILib initially names the file `WPILIB_TBD_<random>.wpilog` and renames it to a UTC timestamp (e.g. `WPILIB_20261009_010558.wpilog`) once the Driver Station connects, or to `WPILIB_<timestamp>_<event>_<match>.wpilog` when the FMS provides a match number.
+Where the `.wpilog` files go:
+
+* **On the robot:** a `logs` folder on a USB drive, if one is plugged in (`/u/logs`). Otherwise `/home/systemcore/logs` on the SystemCore's own storage.
+* **In simulation:** your project's `logs/` folder, next to `build.gradle`.
+
+WPILib first names a file `WPILIB_TBD_<random>.wpilog`. Once the Driver Station connects, it renames it to a UTC timestamp (such as `WPILIB_20261009_010558.wpilog`), or to `WPILIB_<timestamp>_<event>_<match>.wpilog` when the FMS gives a match number.
 
 {% hint style="warning" %}
 `WPILIB_TBD_*` files left over from a previous boot are deleted on startup, and the oldest logs are deleted when the storage has less than 50 MB free. Pull the logs you care about off the robot.
@@ -75,7 +80,11 @@ If you use the shorter `withTelemetry("swerve", TelemetryVerbosity.HIGH)` overlo
 Note the DataLog tree uses a top-level `Swerve` (the name you chose, no `Mechanisms` prefix), a _different_ root than the live NetworkTables tree covered in [Telemetry, Simulation & Vision](../how-it-works/telemetry-and-vision.md) (`Mechanisms/swerve`, from the telemetry name). Both describe the same data; AdvantageScope shows them as two separate branches in the field tree (`Swerve` for the DataLog-only entries, `NT` for the mirrored NetworkTables ones). See the sidebar in the screenshots below.
 {% endhint %}
 
-Which fields exist depends on the `TelemetryVerbosity`: `LOW` logs the pose, the gyro, the measured and desired module states and robot-relative chassis speeds, and the maximum module velocity; `MID` adds the field-relative chassis speeds; and `HIGH` adds the live tuning values.
+Which fields exist depends on the `TelemetryVerbosity`:
+
+* **`LOW`:** the pose, the gyro, the measured and desired module states, robot-relative chassis speeds, and the maximum module velocity.
+* **`MID`:** adds the field-relative chassis speeds.
+* **`HIGH`:** adds the live tuning values.
 {% endstep %}
 
 {% step %}
@@ -113,7 +122,7 @@ Add a tab to visualize the data:
 Scrub the timeline at the top of the window to step through the run, or hit play to watch it back at normal speed.
 
 {% hint style="success" %}
-Because this is just a file, you can open the same `.wpilog` in as many tabs/windows as you want, compare two different matches side by side, or hand the file to a teammate to look at independently. None of that requires the robot, the simulator, or AdvantageKit replay to be running.
+It's just a file, so you can open the same `.wpilog` in as many tabs or windows as you want, compare two matches side by side, or hand it to a teammate. None of that needs the robot, the simulator, or AdvantageKit replay running.
 {% endhint %}
 {% endstep %}
 {% endstepper %}
