@@ -110,7 +110,7 @@ The config generator's **Tuning Guide** walks through the full process; these ar
 ### How to Live Tune
 
 Tuning is available because `SwerveDriveSubsystem` names the drive `"swerve"` and configures
-`.withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH))` with both drive-to-pose
+`.withTelemetry("swerve", TelemetryVerbosity.HIGH)` with both drive-to-pose
 controllers set. With a different name, replace `swerve` in the keys below.
 
 1. **Start in simulation**, or with the robot on blocks. Tuning moves the robot.

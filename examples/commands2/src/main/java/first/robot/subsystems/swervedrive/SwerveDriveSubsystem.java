@@ -40,7 +40,6 @@ import yams.commands2.swerve.SwerveDrive;
 import yams.commands2.swerve.SwerveInputStream;
 import yams.core.mechanisms.swerve.SwerveModule;
 import yams.core.motorcontrollers.SmartMotorController;
-import yams.core.telemetry.SwerveDriveTelemetryConfig;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 
 public class SwerveDriveSubsystem extends SubsystemBase
@@ -68,7 +67,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
         // rotation gain leaves heading control and driveToPoseYAMS short of their target. At kP = 3 that dead zone
         // is under 4.5 degrees.
         .withRotationController(new PIDController(3, 0, 0))
-        .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
     File swerveDirectory = new File(Filesystem.getDeployDirectory(), "swerve/base");
     SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(swerveDirectory, cfg);

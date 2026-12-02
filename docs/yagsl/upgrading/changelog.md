@@ -24,6 +24,7 @@ All PR's should be based off of and merged into `main`.
 
 ## Next release
 
+* `withTelemetry(name, TelemetryVerbosity)` gives the modules that verbosity and logs the drive, every module and every motor to the DataLog under `Swerve`, the same as a `SwerveDriveTelemetryConfig` with `withDataLogName("Swerve")`. Before, only the drive itself was logged. The examples used a `SwerveDriveTelemetryConfig` at `HIGH`, which left their modules publishing at `LOW`. The examples and docs use this shorter form. A `SwerveDriveTelemetryConfig` still works, for choosing the DataLog name or the fields; its modules publish at `LOW`.
 No changes since `2026.12.02.1` yet.
 
 ## 2026.12.02.1

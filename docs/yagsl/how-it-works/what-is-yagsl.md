@@ -32,7 +32,7 @@ YAGSL 2027 is built on WPILib 2027 (`2027_alpha7`, Java 25) and runs on the Syst
 var cfg = new SwerveDriveConfig()
     .withStartingPose(new Pose2d(3, 3, Rotation2d.ZERO))
     .withSubsystem(this)
-    .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+    .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
 drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 ```
@@ -46,7 +46,7 @@ drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(),
 var cfg = new SwerveDriveConfig()
     .withStartingPose(new Pose2d(3, 3, Rotation2d.ZERO))
     .withMechanism(this)
-    .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+    .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
 drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 ```

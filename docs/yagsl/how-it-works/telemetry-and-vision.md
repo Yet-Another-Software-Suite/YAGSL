@@ -73,12 +73,12 @@ public enum TelemetryVerbosity {
 ```java
 var cfg = new SwerveDriveConfig()
     .withSubsystem(this) // .withMechanism(this) for Commands v3
-    .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+    .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
 drive = SwerveParser.createSwerveDrive(directory, cfg);
 ```
 
-`withTelemetry("swerve", TelemetryVerbosity.HIGH)` is the short form. Passing a `SwerveDriveTelemetryConfig` (`yams.core.telemetry.SwerveDriveTelemetryConfig`) also lets you choose the DataLog name with `.withDataLogName(...)`; with the short form, YAGSL logs under `Swerve/`. The DataLog is on by default, so every run is recorded; see [View your DataLog in AdvantageScope](../tune-and-extend/view-your-datalog-in-advantagescope.md).
+The verbosity applies to the drive and its modules, and YAGSL logs the drive, every module and every motor to the DataLog under `Swerve`. To choose the DataLog name, or which fields are published, pass a `SwerveDriveTelemetryConfig` (`yams.core.telemetry.SwerveDriveTelemetryConfig`) instead, with `.withDataLogName(...)`; its modules publish at `LOW`. The DataLog is on by default, so every run is recorded; see [View your DataLog in AdvantageScope](../tune-and-extend/view-your-datalog-in-advantagescope.md).
 
 Telemetry is only published while your code calls `drive.updateTelemetry()` every loop: from the subsystem's `periodic()` in Commands v2, or from `robotPeriodic()` in Commands v3, where a `Mechanism` has no `periodic()` of its own.
 
