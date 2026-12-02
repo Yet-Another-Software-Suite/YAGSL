@@ -25,6 +25,7 @@ import org.wpilib.command2.SubsystemBase;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.hardware.hal.RobotMode;
 import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.kinematics.SwerveModuleVelocity;
 import org.wpilib.simulation.DriverStationSim;
 import org.wpilib.simulation.SimHooks;
 import yams.commands2.config.SwerveDriveConfig;
@@ -202,13 +203,13 @@ abstract class AttachedEncoderTest {
 
       SimHooks.pauseTiming();
       for (int i = 0; i < 25; i++) {
-        drive.setAzimuthAngles(Rotation2d.ZERO);
+        pointWheels(drive, Rotation2d.ZERO);
         SimHooks.stepTiming(0.02);
         drive.simIterate();
         drive.updateTelemetry();
       }
       for (int i = 0; i < 75; i++) {
-        drive.setAzimuthAngles(Rotation2d.fromDegrees(90));
+        pointWheels(drive, Rotation2d.fromDegrees(90));
         SimHooks.stepTiming(0.02);
         drive.simIterate();
         drive.updateTelemetry();
@@ -253,4 +254,13 @@ abstract class AttachedEncoderTest {
           "srxmag",
           "thrifty",
           "andymarkhexbore");
+
+  /** Turn every wheel to exactly {@code angle}, without driving it. */
+  static void pointWheels(SwerveDrive drive, Rotation2d angle) {
+    SwerveModuleVelocity[] states = new SwerveModuleVelocity[drive.getModules().length];
+    for (int i = 0; i < states.length; i++) {
+      states[i] = new SwerveModuleVelocity(0, angle);
+    }
+    drive.setSwerveModuleStates(states, true);
+  }
 }

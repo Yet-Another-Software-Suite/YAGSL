@@ -304,6 +304,15 @@ abstract class SimGainsTest {
     return drive;
   }
 
+  /** Turn every wheel to exactly {@code angle}, without driving it. */
+  static void pointWheels(SwerveDrive drive, Rotation2d angle) {
+    SwerveModuleVelocity[] states = new SwerveModuleVelocity[drive.getModules().length];
+    for (int i = 0; i < states.length; i++) {
+      states[i] = new SwerveModuleVelocity(0, angle);
+    }
+    drive.setSwerveModuleStates(states, true);
+  }
+
   static Response measure(SwerveDrive drive) {
     if (realTime) {
       SimHooks.resumeTiming();
@@ -312,13 +321,13 @@ abstract class SimGainsTest {
     }
     SwerveModule module = drive.getModules()[0];
     for (int i = 0; i < 25; i++) {
-      drive.setAzimuthAngles(Rotation2d.ZERO);
+      pointWheels(drive, Rotation2d.ZERO);
       step(drive);
     }
     double settleAz = Double.NaN, peakAz = 0, finalAz = 0;
     boolean reachedAz = false;
     for (int i = 0; i < 50; i++) {
-      drive.setAzimuthAngles(Rotation2d.fromDegrees(AZIMUTH_TARGET_DEG));
+      pointWheels(drive, Rotation2d.fromDegrees(AZIMUTH_TARGET_DEG));
       step(drive);
       // A module may flip and point the other way; that is the same heading for a wheel.
       finalAz =
@@ -331,7 +340,7 @@ abstract class SimGainsTest {
       }
     }
     for (int i = 0; i < 25; i++) {
-      drive.setAzimuthAngles(Rotation2d.ZERO);
+      pointWheels(drive, Rotation2d.ZERO);
       step(drive);
     }
     SwerveModuleVelocity[] states = new SwerveModuleVelocity[drive.getModules().length];

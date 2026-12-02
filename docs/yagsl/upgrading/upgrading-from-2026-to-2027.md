@@ -557,10 +557,17 @@ autoCommand = drive.drive(() -> new ChassisVelocities(1.0, 0, 0)).withTimeout(2)
 
 ### Stopping, and pointing the wheels
 
-`stop()` commands zero speed with the closed loop, so the wheels hold still. `lockPose()` still turns the wheels into an X. New: `setAzimuthAngles(Rotation2d)` turns every module to one angle without driving.
+* `stop()` commands zero speed with the closed loop, so the wheels hold still.
+* `lockPose()` still turns the wheels into an X.
+* To point every wheel one way without driving, send zero speed states with `force` set to `true`. Forced states go exactly where they're sent, so optimization and the velocity deadband don't change them:
 
 ```java
-drive.setAzimuthAngles(Rotation2d.ZERO); // every wheel pointing forward
+// Every wheel pointing forward, without driving.
+SwerveModuleVelocity[] forward = new SwerveModuleVelocity[drive.getModules().length];
+for (int i = 0; i < forward.length; i++) {
+  forward[i] = new SwerveModuleVelocity(0, Rotation2d.ZERO);
+}
+drive.setSwerveModuleStates(forward, true);
 ```
 
 ### What the drive was asked to do
