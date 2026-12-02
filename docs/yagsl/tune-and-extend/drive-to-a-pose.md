@@ -22,7 +22,6 @@ description: Command the robot to a field-relative Pose2d without PathPlanner.
 import org.wpilib.math.controller.PIDController;
 import swervelib.commands2.SwerveParser;
 import yams.commands2.config.SwerveDriveConfig;
-import yams.core.telemetry.SwerveDriveTelemetryConfig;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 
 var cfg = new SwerveDriveConfig()
@@ -30,7 +29,7 @@ var cfg = new SwerveDriveConfig()
     .withSubsystem(this)
     .withTranslationController(new PIDController(4, 0, 0)) // input: meters of position error
     .withRotationController(new PIDController(3, 0, 0))    // input: radians of heading error
-    .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+    .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
 drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 ```
@@ -41,7 +40,6 @@ drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(),
 import org.wpilib.math.controller.PIDController;
 import swervelib.commands3.SwerveParser;
 import yams.commands3.config.SwerveDriveConfig;
-import yams.core.telemetry.SwerveDriveTelemetryConfig;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 
 var cfg = new SwerveDriveConfig()
@@ -49,7 +47,7 @@ var cfg = new SwerveDriveConfig()
     .withMechanism(this)
     .withTranslationController(new PIDController(4, 0, 0)) // input: meters of position error
     .withRotationController(new PIDController(3, 0, 0))    // input: radians of heading error
-    .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+    .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
 drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 ```

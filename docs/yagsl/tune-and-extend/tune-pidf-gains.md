@@ -140,7 +140,7 @@ var cfg = new SwerveDriveConfig()
     .withSubsystem(this) // withMechanism(this) on Commands v3
     .withTranslationController(new PIDController(4, 0, 0))
     .withRotationController(new PIDController(3, 0, 0))
-    .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+    .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 ```
 
 1. **Start in simulation**, or with the robot on blocks. Tuning moves the robot.

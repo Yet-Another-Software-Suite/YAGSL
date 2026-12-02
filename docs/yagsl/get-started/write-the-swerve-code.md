@@ -22,7 +22,6 @@ import swervelib.commands2.SwerveParser;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
 import yams.commands2.swerve.SwerveInputStream;
-import yams.core.telemetry.SwerveDriveTelemetryConfig;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 
 public class SwerveDriveSubsystem extends SubsystemBase
@@ -38,7 +37,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
         // Live tuning (steps 5 and 7) needs both drive-to-pose controllers.
         .withTranslationController(new PIDController(4, 0, 0))
         .withRotationController(new PIDController(3, 0, 0))
-        .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
     drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
   }
@@ -95,7 +94,6 @@ import swervelib.commands3.SwerveParser;
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.config.SwerveDriveConfig;
 import yams.commands3.swerve.SwerveDrive;
-import yams.core.telemetry.SwerveDriveTelemetryConfig;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 
 public class SwerveDriveMechanism implements Mechanism
@@ -114,7 +112,7 @@ public class SwerveDriveMechanism implements Mechanism
         // Live tuning (steps 5 and 7) needs both drive-to-pose controllers.
         .withTranslationController(new PIDController(4, 0, 0))
         .withRotationController(new PIDController(3, 0, 0))
-        .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
     // Every drive and azimuth motor's config starts from a copy of this one, then YAGSL applies the JSON on top.
     var motorConfig = new SmartMotorControllerConfig(this).withSimulationPeriod(SIMULATION_PERIOD);

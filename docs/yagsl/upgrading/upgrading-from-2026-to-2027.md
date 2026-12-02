@@ -274,7 +274,7 @@ See [Put devices on a different CAN bus](../tune-and-extend/choose-a-can-bus.md)
 2. Every other `swervelib.parser.*` becomes `swervelib.core.parser.*`.
 3. `swervelib.SwerveDrive` and `swervelib.SwerveInputStream` become `yams.commands2.swerve.SwerveDrive` and `yams.commands2.swerve.SwerveInputStream`.
 4. `swervelib.SwerveModule` becomes `yams.core.mechanisms.swerve.SwerveModule`.
-5. The new `SwerveDriveConfig` comes from `yams.commands2.config`, `SwerveDriveTelemetryConfig` from `yams.core.telemetry`, and `TelemetryVerbosity` from `yams.core.telemetry.enums`.
+5. The new `SwerveDriveConfig` comes from `yams.commands2.config`, and `TelemetryVerbosity` from `yams.core.telemetry.enums`.
 6. For WPILib, replace `edu.wpi.first.wpilibj2.command` with `org.wpilib.command2`, then `edu.wpi.first.` with `org.wpilib.`.
 
 Everything else in `swervelib` is gone: `SwerveController`, `SwerveDriveTest`, `math`, `imu`, `encoders`, `motors`, `simulation` and `telemetry`.
@@ -334,7 +334,7 @@ SwerveDriveConfig cfg = new SwerveDriveConfig()
     .withMaximumChassisSpeed(MetersPerSecond.of(4.5), RotationsPerSecond.of(1.5))
     .withTranslationController(new PIDController(5, 0, 0))
     .withRotationController(new PIDController(5, 0, 0))
-    .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+    .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
 SwerveDrive drive = SwerveParser.createSwerveDrive(directory, cfg);
 ```

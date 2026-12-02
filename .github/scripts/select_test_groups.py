@@ -41,7 +41,8 @@ JAVA_GROUPS = [
                     ' --tests "swervelib.commands2.SwerveParserFalconTest"'
                     ' --tests "swervelib.commands2.SwerveParserNavxTest"'
                     ' --tests "swervelib.commands2.SwerveParserNavxUsbTest"'
-                    ' --tests "swervelib.commands2.SwerveParserCosineCompensationTest"'},
+                    ' --tests "swervelib.commands2.SwerveParserCosineCompensationTest"'
+                    ' --tests "swervelib.commands2.SwerveParserTelemetryTest"'},
     # The JSON parser, schemas, CAN buses and reflection, without simulated drives.
     {"group": "parser", "test-filter": '--tests "swervelib.core.*"'},
 ]

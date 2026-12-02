@@ -73,7 +73,7 @@ var cfg = new SwerveDriveConfig()
 Numeric entries have their unit inserted after that prefix, for example `Swerve/meters_per_second/maxModuleVelocity`, `Swerve/modules/frontleft/degrees/encoder`, or `Swerve/modules/frontleft/azimuth/rotations/mechanism/position`. Struct entries such as `Swerve/pose`, `Swerve/rotation`, `Swerve/gyro` and `Swerve/states/current` do not. Tunable (live tuning) fields are never written to the DataLog.
 
 {% hint style="info" %}
-If you use the shorter `withTelemetry("swerve", TelemetryVerbosity.HIGH)` overload instead, `SwerveParser` names the drive's DataLog `Swerve` for you, but only the drive-level entries are created, not the per-module or per-motor ones. Pass a `SwerveDriveTelemetryConfig` with `withDataLogName(...)` as above to get all of them. A `SwerveDriveTelemetryConfig` without a DataLog name creates no dedicated entries at all (the `NT:` mirror is still recorded).
+The shorter `withTelemetry("swerve", TelemetryVerbosity.HIGH)`, as the examples use, logs the same entries under `Swerve`. Pass a `SwerveDriveTelemetryConfig` with `withDataLogName(...)` as above only to choose another name. A `SwerveDriveTelemetryConfig` without a DataLog name creates no dedicated entries at all (the `NT:` mirror is still recorded).
 {% endhint %}
 
 {% hint style="warning" %}

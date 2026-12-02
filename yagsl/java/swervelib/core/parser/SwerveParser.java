@@ -59,6 +59,8 @@ public class SwerveParser {
    * Module number mapped to the JSON name.
    */
   private static final HashMap<String, Integer> moduleConfigs = new HashMap<>();
+  /** The DataLog name of a drive given only a telemetry verbosity, with withTelemetry(name, verbosity). */
+  public static final String SHORT_FORM_DATALOG_NAME = "Swerve";
   /**
    * JSON reader. Uses the adapters avaje-jsonb generates for the {@code @Json} classes at compile time.
    */
@@ -182,6 +184,15 @@ public class SwerveParser {
       File directory, SwerveDriveConfig<?> swerveDriveConfig, Supplier<C> driveMotorConfigSupplier,
       Supplier<C> azimuthMotorConfigSupplier) {
     parse(directory);
+    // withTelemetry(name, verbosity), the short form, gives the modules that verbosity and logs the whole drive, its
+    // modules and motors to the DataLog under "Swerve", as withTelemetry(name, new SwerveDriveTelemetryConfig(verbosity)
+    // .withDataLogName("Swerve")) does. Converted before the modules are built, so they get their DataLog names too.
+    TelemetryVerbosity moduleVerbosity = swerveDriveConfig.getTelemetryVerbosity().orElse(TelemetryVerbosity.LOW);
+    if (swerveDriveConfig.getSwerveDriveTelemetryConfig().isEmpty() && swerveDriveConfig.getTelemetryVerbosity().isPresent())
+    {
+      swerveDriveConfig.withTelemetry(swerveDriveConfig.getTelemetryName(),
+                                      new SwerveDriveTelemetryConfig(moduleVerbosity).withDataLogName(SHORT_FORM_DATALOG_NAME));
+    }
     SwerveModule[] modules = new SwerveModule[swerveDriveJson.modules.length];
     SwerveModuleDevices[] moduleDevices = new SwerveModuleDevices[swerveDriveJson.modules.length];
     LinearVelocity maxModuleSpeed = null;
@@ -219,7 +230,8 @@ public class SwerveParser {
           moduleJson,
           hardware,
           i,
-          swerveDriveConfig);
+          swerveDriveConfig,
+          moduleVerbosity);
 
       moduleDevices[i] = new SwerveModuleDevices(
           hardware.driveMotorController.getMotorController(),
@@ -408,10 +420,9 @@ public class SwerveParser {
       ModuleJson moduleJson,
       ModuleHardware hardware,
       int moduleIndex,
-      SwerveDriveConfig<?> swerveDriveConfig)
+      SwerveDriveConfig<?> swerveDriveConfig,
+      TelemetryVerbosity telemetryVerbosity)
   {
-    TelemetryVerbosity telemetryVerbosity = swerveDriveConfig.getTelemetryVerbosity()
-                                                             .orElse(TelemetryVerbosity.LOW);
     SwerveModuleTelemetryConfig moduleTelemetryConfig = new SwerveModuleTelemetryConfig(telemetryVerbosity);
     swerveDriveConfig.getSwerveDriveTelemetryConfig()
                      .flatMap(SwerveDriveTelemetryConfig::getDataLogName)
@@ -459,12 +470,6 @@ public class SwerveParser {
         .withMaximumModuleSpeed(maxModuleSpeed)
         .withDiscretizationTime(Millisecond.of(20))
         .withSimDiscretizationTime(Millisecond.of(20));
-    if (config.getSwerveDriveTelemetryConfig().isEmpty() && config.getTelemetryVerbosity().isPresent())
-    {
-      // Force data-log, just incase.
-      config.withTelemetry(config.getTelemetryName(), new SwerveDriveTelemetryConfig(config.getTelemetryVerbosity().orElseThrow())
-          .withDataLogName("Swerve/"));
-    }
 
     // "custom" gyro type: skip applying the gyro so the user can configure it
     // themselves.

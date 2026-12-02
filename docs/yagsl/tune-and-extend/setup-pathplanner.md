@@ -67,7 +67,6 @@ import org.wpilib.system.Filesystem;
 import swervelib.commands2.SwerveParser;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
-import yams.core.telemetry.SwerveDriveTelemetryConfig;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 
 public class SwerveDriveSubsystem extends SubsystemBase {
@@ -77,7 +76,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
     var cfg = new SwerveDriveConfig()
         .withStartingPose(new Pose2d(3, 3, Rotation2d.ZERO))
         .withSubsystem(this)
-        .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
     drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 

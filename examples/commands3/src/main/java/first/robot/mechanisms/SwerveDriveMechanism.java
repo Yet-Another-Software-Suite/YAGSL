@@ -23,7 +23,6 @@ import swervelib.commands3.SwerveParser;
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.config.SwerveDriveConfig;
 import yams.commands3.swerve.SwerveDrive;
-import yams.core.telemetry.SwerveDriveTelemetryConfig;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 
 /**
@@ -63,7 +62,7 @@ public class SwerveDriveMechanism implements Mechanism
         // rotation gain leaves a heading error it can never close. At kP = 3 that dead zone is under 4.5 degrees,
         // inside driveToPose's 5 degree tolerance.
         .withRotationController(new PIDController(3, 0, 0))
-        .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
     // Every drive and azimuth motor's config starts from a copy of this one, then YAGSL applies the JSON on top.
     var motorConfig = new SmartMotorControllerConfig(this).withSimulationPeriod(SIMULATION_PERIOD);
