@@ -79,8 +79,9 @@ None of these are tuned for your robot. They're placeholders so the project buil
   the heading you asked for. Tune these with [live tuning](#live-tuning).
 - **The gyro cast in `SwerveDriveSubsystem`.** It casts `devices.gyro()` to a CTRE `Pigeon2`, the gyro in the
   example config, to read its full roll/pitch/yaw. If your `swervedrive.json` gyro is different, change the cast to
-  match (a Redux `Canandgyro` for `canandgyro_can`), or use `SwerveParser.createSwerveDrive(cfg)` and skip the raw
-  device. See [How to access raw hardware devices](https://docs.yagsl.com/how-to/access-raw-hardware-devices).
+  match (a Redux `Canandgyro` for `canandgyro_can`), or use `SwerveParser.createSwerveDrive(swerveDirectory, cfg)`
+  and skip the raw device. See
+  [Access raw hardware devices](https://yagsl.yassrobotics.com/tune-and-extend/access-raw-hardware-devices).
 
 > **Using a Redux Canandgyro?** ReduxLib 2027 only reaches its devices through Linux socketcan, so a Canandgyro
 > can't be created in desktop simulation on Windows or macOS. That's why this example uses a Pigeon2: it runs in

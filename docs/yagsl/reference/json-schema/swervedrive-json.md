@@ -11,6 +11,7 @@ Top-level drive configuration. Parsed into `swervelib.core.parser.json.SwerveDri
   },
   "gyroAxis": "yaw",
   "gyroInvert": false,
+  "cosineCompensation": true,
   "modules": ["frontleft.json", "frontright.json", "backleft.json", "backright.json"]
 }
 ```

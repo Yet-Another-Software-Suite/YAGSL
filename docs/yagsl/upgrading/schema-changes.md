@@ -163,6 +163,7 @@ This is a breaking change, not an additive one. The parser silently ignores unkn
   "gyro": { "type": "pigeon2_can", "id": 13, "canbus": "canivore" },
   "gyroAxis": "yaw",
   "gyroInvert": true,
+  "cosineCompensation": true,
   "modules": ["frontleft.json", "frontright.json", "backleft.json", "backright.json"]
 }
 ```
