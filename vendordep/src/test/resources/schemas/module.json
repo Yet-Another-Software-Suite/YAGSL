@@ -8,9 +8,13 @@
         "type": {
           "enum": [
             "talonfx_krakenx44",
+            "talonfx_krakenx44foc",
             "talonfx_krakenx60",
+            "talonfx_krakenx60foc",
             "talonfx_falcon",
+            "talonfx_falconfoc",
             "talonfx_falcon500",
+            "talonfx_falcon500foc",
             "talonfxs_neo",
             "talonfxs_neo2",
             "talonfxs_neo550",
@@ -66,9 +70,13 @@
           "type": "string",
           "enum": [
             "talonfx_krakenx44",
+            "talonfx_krakenx44foc",
             "talonfx_krakenx60",
+            "talonfx_krakenx60foc",
             "talonfx_falcon",
+            "talonfx_falconfoc",
             "talonfx_falcon500",
+            "talonfx_falcon500foc",
             "talonfxs_neo",
             "talonfxs_neo2",
             "talonfxs_neo550",

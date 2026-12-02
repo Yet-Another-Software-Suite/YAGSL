@@ -65,13 +65,21 @@ public class DeviceJson
         return DCMotor.getNeoVortex(1);
       case "minion":
         return DCMotor.getMinion(1);
+      // A TalonFX drives the FOC motors with FOC, and the others without. FOC needs Phoenix Pro.
       case "krakenx44":
         return DCMotor.getKrakenX44(1);
+      case "krakenx44foc":
+        return DCMotor.getKrakenX44Foc(1);
       case "krakenx60":
         return DCMotor.getKrakenX60(1);
+      case "krakenx60foc":
+        return DCMotor.getKrakenX60Foc(1);
       case "falcon":
       case "falcon500":
         return DCMotor.getFalcon500(1);
+      case "falconfoc":
+      case "falcon500foc":
+        return DCMotor.getFalcon500Foc(1);
       case "pulsar":
         // YAMS's own model, so a Talon FXS recognizes the Pulsar.
         return YMotors.getThriftyPulsar(1);

@@ -109,9 +109,9 @@ YAGSL 2027 runs on the SystemCore, which has five CAN buses, `can_s0` to `can_s4
 {% tab title="Motor controllers" %}
 **Supported in 2027**
 
-* TalonFX with a Kraken X60: `talonfx_krakenx60` (was `talonfx`, `krakenx60`, `krakenx60foc`)
-* TalonFX with a Kraken X44: `talonfx_krakenx44` (was `krakenx44`)
-* TalonFX with a Falcon 500: `talonfx_falcon` (was `falcon`, `falcon500`, `falcon500foc`)
+* TalonFX with a Kraken X60: `talonfx_krakenx60` (was `talonfx`, `krakenx60`), or `talonfx_krakenx60foc` with FOC (was `krakenx60foc`)
+* TalonFX with a Kraken X44: `talonfx_krakenx44` (was `krakenx44`), or `talonfx_krakenx44foc` with FOC
+* TalonFX with a Falcon 500: `talonfx_falcon` (was `falcon`, `falcon500`), or `talonfx_falcon500foc` with FOC (was `falcon500foc`)
 * SPARK MAX:
   * `sparkmax_neo` (was `neo`, `sparkmax`)
   * `sparkmax_neo550` (was `neo550`)

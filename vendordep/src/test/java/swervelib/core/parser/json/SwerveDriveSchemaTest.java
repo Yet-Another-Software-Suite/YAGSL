@@ -236,6 +236,8 @@ class SwerveDriveSchemaTest {
     "talonfx_krakenx60, revthroughbore_attached, false",
     "talonfxs_minion,   dutycycle_attached,      false",
     "talonfx_krakenx60, cancoder_can,            true",
+    "talonfx_krakenx60foc, revthroughbore_attached, false",
+    "talonfx_falcon500foc, cancoder_can,         true",
     "sparkmax_neo,      thrifty_attached,        false",
     "sparkflex_vortex,  thrifty_attached,        false",
     "sparkmax_neo,      thrifty_analog,          true",

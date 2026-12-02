@@ -2,6 +2,7 @@ package swervelib.core.parser.json;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -88,6 +89,17 @@ class DeviceJsonTest {
     DCMotor falcon500 = DeviceJson.getDCMotor("falcon500");
     assertEquals(falcon.freeSpeed, falcon500.freeSpeed, 1e-9);
     assertEquals(falcon.stallTorque, falcon500.stallTorque, 1e-9);
+  }
+
+  @Test
+  void getDCMotor_foc_returnsTheFOCMotors() {
+    assertEquals(DCMotor.getKrakenX44Foc(1).freeSpeed, DeviceJson.getDCMotor("krakenx44foc").freeSpeed, 1e-9);
+    assertEquals(DCMotor.getKrakenX60Foc(1).freeSpeed, DeviceJson.getDCMotor("krakenx60foc").freeSpeed, 1e-9);
+    assertEquals(DCMotor.getKrakenX60Foc(1).stallTorque, DeviceJson.getDCMotor("krakenx60foc").stallTorque, 1e-9);
+    assertEquals(DCMotor.getFalcon500Foc(1).freeSpeed, DeviceJson.getDCMotor("falconfoc").freeSpeed, 1e-9);
+    assertEquals(DCMotor.getFalcon500Foc(1).freeSpeed, DeviceJson.getDCMotor("falcon500foc").freeSpeed, 1e-9);
+    // The FOC and non-FOC motors differ, so a TalonFX drives each as named.
+    assertNotEquals(DeviceJson.getDCMotor("krakenx60").freeSpeed, DeviceJson.getDCMotor("krakenx60foc").freeSpeed);
   }
 
   @Test
