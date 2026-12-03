@@ -6,7 +6,7 @@ Describe your swerve drive in a web form. Drive it.</p>
 <p align="center">
   <a href="https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/ci.yml"><img src="https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/build-examples.yml"><img src="https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/build-examples.yml/badge.svg" alt="Examples"></a>
-  <a href="https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest"><img src="https://img.shields.io/github/v/release/Yet-Another-Software-Suite/YAGSL?label=release" alt="Latest release"></a>
+  <a href="https://github.com/Yet-Another-Software-Suite/YAGSL/releases"><img src="https://img.shields.io/github/v/release/Yet-Another-Software-Suite/YAGSL?label=release&include_prereleases&sort=date" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Yet-Another-Software-Suite/YAGSL" alt="License"></a>
 </p>
 
