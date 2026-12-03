@@ -1,106 +1,55 @@
-# Yet Another Generic Swerve Library (YAGSL)
-[![CI](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/ci.yml/badge.svg)](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/ci.yml) [![Release](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/release.yml/badge.svg)](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/release.yml) [![Examples](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/build-examples.yml/badge.svg)](https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/build-examples.yml)
+<h1 align="center">YAGSL</h1>
 
-YAGSL is a plug-and-play swerve drive library for FRC robots. It reads a JSON description of your
-swerve drive and builds a [YAMS](https://github.com/Yet-Another-Software-Suite/YAMS) `SwerveDrive`
-from it, which handles the kinematics, odometry and motor configuration so your team can focus on
-the rest of the robot. YAGSL targets WPILib `2027_alpha7` and the SystemCore. Full documentation
-lives at [docs.yagsl.com](https://docs.yagsl.com).
+<p align="center"><b>Yet Another Generic Swerve Library</b><br>
+Describe your swerve drive in a web form. Drive it.</p>
 
----
+<p align="center">
+  <a href="https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/ci.yml"><img src="https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/build-examples.yml"><img src="https://github.com/Yet-Another-Software-Suite/YAGSL/actions/workflows/build-examples.yml/badge.svg" alt="Examples"></a>
+  <a href="https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest"><img src="https://img.shields.io/github/v/release/Yet-Another-Software-Suite/YAGSL?label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Yet-Another-Software-Suite/YAGSL" alt="License"></a>
+</p>
 
-## Quick Links
-
-| Resource                | Link                                                                                                                |
-|-------------------------|---------------------------------------------------------------------------------------------------------------------|
-| Configuration Generator | **[config.yagsl.com](https://config.yagsl.com)**                                                                    |
-| Javadocs                | [yet-another-software-suite.github.io/YAGSL/javadocs](https://yet-another-software-suite.github.io/YAGSL/javadocs/) |
-| Library Source          | [github.com/Yet-Another-Software-Suite/YAGSL](https://github.com/Yet-Another-Software-Suite/YAGSL/)                 |
-| Wiki / Docs             | [docs.yagsl.com](https://docs.yagsl.com)                                                                            |
-| Example Projects        | [examples/](examples/)                                                                                              |
-| Migrating from 2026.4.1 | [MIGRATION.md](MIGRATION.md)                                                                                        |
+<p align="center">
+  <a href="https://docs.yagsl.com"><b>Documentation</b></a> ·
+  <a href="https://config.yagsl.com"><b>Config Generator</b></a> ·
+  <a href="https://javadocs.yassrobotics.com/yagsl/">Javadocs</a> ·
+  <a href="examples/">Examples</a> ·
+  <a href="MIGRATION.md">Upgrading from 2026</a>
+</p>
 
 ---
 
-## Project Setup
+YAGSL is an open-source swerve drive library for FRC, developed by current and former BroncBotz mentors. It reads a JSON description of your swerve drive and builds a [YAMS](https://github.com/Yet-Another-Software-Suite/YAMS) `SwerveDrive` from it. It runs on WPILib 2027 and the SystemCore, with Commands v2 or v3.
 
-### 1. Create a new WPILib project
+## Why YAGSL?
 
-Open **WPILib VS Code** `2027_alpha7` and create a new **Command-Based Robot (Java)** project using
-the template wizard. Teams may also use an existing 2027 project. Upgrading a 2026 project? Follow
-[MIGRATION.md](MIGRATION.md).
+- **No swerve math.** Fill in a [web form](https://config.yagsl.com) with your hardware. YAGSL handles the kinematics, odometry and motor setup.
+- **Mix and match hardware.** CTRE, REV, Thrifty, Redux and AndyMark motors, encoders and gyros, in any combination.
+- **Drive in simulation first.** Test your driving code before the robot is built.
+- **Grows with your team.** Vision, drive to a pose, PathPlanner and live tuning are there when you need them.
+- **Same code, any robot.** Swap the config folder, and the same code drives a different robot.
 
-### 2. Add the vendor dependency
+## Get started
 
-YAGSL has one vendordep for each WPILib command framework. Install the one your robot uses, and
-only one: they conflict with each other. Open **WPILib: Manage Vendor Libraries**, select
-**Install new libraries (online)**, and paste its URL:
+1. **Create a WPILib 2027 project**, or upgrade a 2026 one with [MIGRATION.md](MIGRATION.md).
+2. **Install one YAGSL vendordep**, for the command framework your robot uses. They conflict, so install only one. In VS Code, run **WPILib: Manage Vendor Libraries** → **Install new libraries (online)**, and paste:
+   - Commands v2: `https://cdn.yassrobotics.com/yagsl_commands2.json`
+   - Commands v3: `https://cdn.yassrobotics.com/yagsl_commands3.json`
 
-| Command framework | Vendordep URL                                       |
-|-------------------|-----------------------------------------------------|
-| Commands v2       | `https://cdn.yassrobotics.com/yagsl_commands2.json` |
-| Commands v3       | `https://cdn.yassrobotics.com/yagsl_commands3.json` |
+   VS Code then offers to install YAMS, which YAGSL needs. Also install the 2027 vendordep for each hardware vendor you use, such as Phoenix 6 or REVLib.
+3. **Generate your config** at [config.yagsl.com](https://config.yagsl.com), and unzip it into `src/main/deploy`.
+4. **Add the subsystem below** and drive.
 
-VS Code offers to install the matching YAMS vendordep, the only library YAGSL requires. Then
-install the 2027 vendordep for each hardware vendor in your configuration, such as Phoenix 6 for a
-TalonFX or REVLib for a SPARK MAX.
+[Your first swerve robot](https://docs.yagsl.com/get-started/tutorial) walks through each step.
 
-Run a Gradle build to download the libraries before continuing.
+## What it looks like
 
-### 3. Generate your configuration
-
-Visit **[config.yagsl.com](https://config.yagsl.com)** and fill in your robot's hardware details:
-
-- Gyro type and CAN ID
-- Drive and angle motor types and CAN IDs for each module
-- Absolute encoder types and CAN IDs
-- Wheel diameter, gear ratios, and module locations
-
-Download the generated ZIP and unzip it into your project's `src/main/deploy` directory so the
-layout looks like this:
-
-```text
-src/main/deploy
-└── swerve
-    └── base
-        ├── swervedrive.json
-        └── modules
-            ├── frontleft.json
-            ├── frontright.json
-            ├── backleft.json
-            ├── backright.json
-            ├── physicalproperties.json
-            └── pidfproperties.json
-```
-
----
-
-## Using YAGSL in Your Robot
-
-### SwerveDriveSubsystem
-
-Create a subsystem that wraps the `SwerveDrive` built by `SwerveParser`. This uses Commands v2; the
-[examples](examples/) show both command frameworks.
+A Commands v2 subsystem. The [examples](examples/) show both command frameworks.
 
 ```java
-import java.io.File;
-import java.util.function.DoubleSupplier;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.SubsystemBase;
-import org.wpilib.math.controller.PIDController;
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.system.Filesystem;
-import swervelib.commands2.SwerveParser;
-import yams.commands2.config.SwerveDriveConfig;
-import yams.commands2.swerve.SwerveDrive;
-import yams.commands2.swerve.SwerveInputStream;
-import yams.core.telemetry.SwerveDriveTelemetryConfig;
-import yams.core.telemetry.enums.TelemetryVerbosity;
-
 public class SwerveDriveSubsystem extends SubsystemBase
 {
-
   private final SwerveDrive drive;
 
   public SwerveDriveSubsystem()
@@ -110,25 +59,24 @@ public class SwerveDriveSubsystem extends SubsystemBase
         .withSubsystem(this)
         .withTranslationController(new PIDController(4, 0, 0))
         .withRotationController(new PIDController(3, 0, 0))
-        .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
-    // Reads the JSON configuration in deploy/swerve/base and creates the drive from it.
+    // Reads the JSON config in deploy/swerve/base and builds the drive.
     drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
   }
 
-  public SwerveInputStream getAngularVelocityStream(DoubleSupplier x, DoubleSupplier y,
-                                                    DoubleSupplier rot)
-  {
-    return SwerveInputStream.of(drive, x, y, rot);
-  }
-
-  /** Drive with a field relative {@link SwerveInputStream}. */
+  /** Drive field relative from joystick inputs. */
   public Command driveFieldRelative(SwerveInputStream stream)
   {
     return run(() -> drive.setFieldRelativeChassisSpeeds(stream.get()));
   }
 
-  /** Zero the odometry heading. Bind this to a button combo for field recovery. */
+  public SwerveInputStream getAngularVelocityStream(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rot)
+  {
+    return SwerveInputStream.of(drive, x, y, rot);
+  }
+
+  /** Make the way the robot faces "forward". Bind it to a button for field recovery. */
   public Command zeroOdometryHeading()
   {
     return runOnce(drive::zeroOdometryHeading);
@@ -137,8 +85,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
   @Override
   public void periodic()
   {
-    // The pose only updates here, so this has to run every loop.
-    drive.updateTelemetry();
+    drive.updateTelemetry(); // Updates the pose, so it must run every loop.
   }
 
   @Override
@@ -149,81 +96,34 @@ public class SwerveDriveSubsystem extends SubsystemBase
 }
 ```
 
-Without `withMaximumChassisSpeed(...)` on the `SwerveDriveConfig`, `SwerveInputStream` scales the
-joysticks to 4 m/s and 1 rotation per second. Set it to your robot's speed.
-
-### RobotContainer — Binding Controls
-
-Wire up your driver controller in `RobotContainer`. The example below uses an Xbox controller with
-**Menu + View** (Start + Back) as the gyro-reset combo so drivers can recover field orientation if
-the gyro drifts:
+Then, in `RobotContainer`:
 
 ```java
-import first.robot.subsystems.swervedrive.SwerveDriveSubsystem;
-import org.wpilib.command2.button.CommandXboxController;
-import yams.commands2.swerve.SwerveInputStream;
+SwerveInputStream driveInput = swerve.getAngularVelocityStream(
+        () -> -driverXbox.getLeftY(), () -> -driverXbox.getLeftX(), () -> -driverXbox.getRightX())
+    .withDeadband(0.05)
+    .withAllianceRelativeControl();
 
-public class RobotContainer
-{
-
-  final CommandXboxController driverXbox = new CommandXboxController(0);
-
-  private final SwerveDriveSubsystem swerve = new SwerveDriveSubsystem();
-
-  private final SwerveInputStream driveAngularVelocity =
-      swerve.getAngularVelocityStream(
-                () -> -driverXbox.getLeftY(),
-                () -> -driverXbox.getLeftX(),
-                () -> -driverXbox.getRightX())
-            .withDeadband(0.05)
-            .withAllianceRelativeControl();
-
-  public RobotContainer()
-  {
-    configureBindings();
-  }
-
-  private void configureBindings()
-  {
-    // Default drive command
-    swerve.setDefaultCommand(swerve.driveFieldRelative(driveAngularVelocity));
-
-    // Zero the heading with Menu + View. Use this if the field-relative heading drifts.
-    driverXbox.menu().and(driverXbox.view()).onTrue(swerve.zeroOdometryHeading());
-  }
-}
+swerve.setDefaultCommand(swerve.driveFieldRelative(driveInput));
+driverXbox.menu().and(driverXbox.view()).onTrue(swerve.zeroOdometryHeading());
 ```
 
-> **Why bind `zeroOdometryHeading()` to a button combo?**  
-> Gyros can drift or power on facing the wrong direction. A button combo (e.g., Start + Back, or
-> both bumpers) lets the driver instantly re-align field-relative control without touching the
-> Driver Station. Always bind this: it has saved matches.
+Set your robot's top speed with `withMaximumChassisSpeed(...)` on the `SwerveDriveConfig`. Without it, the joysticks drive at up to 4 m/s and 1 rotation per second.
 
----
+## Need help?
 
-## Configuration Tips
+- [**Find your problem**](https://docs.yagsl.com/fix-a-problem/fix-a-problem): match what your robot is doing to the fix.
+- [**Open an issue**](https://github.com/Yet-Another-Software-Suite/YAGSL/issues) for bugs and feature requests.
 
-- Use **[config.yagsl.com](https://config.yagsl.com)** to walk through every field interactively —
-  it validates your inputs and generates correct JSON.
-- Set `absoluteEncoderOffset` for each module by rotating every wheel to face forward, reading the
-  raw encoder value, and entering it as the offset.
-- Start with conservative PIDF values from the generator and tune drive `kP` first, then angle `kP`.
-- If modules spin out of control, invert the angle motor or encoder for that module.
-- The `pidfproperties_sim.json` file lets you use different gains in simulation without touching
-  your real robot config.
+## Contributing
 
----
+Pull requests are welcome. Base them on `main`.
 
 ## Maintainers
 
-- [@thenetworkgrinch](https://github.com/thenetworkgrinch)
+- [thenetworkgrinch](https://github.com/thenetworkgrinch)
 
-## Special Thanks
+## Thanks
 
-- **Team 7900 Trial N' Terror** — essential debugging and stability work
-- **Team 1466 Webb Robotics** — Falcon / TalonFX support
-
----
-
-> Found a bug? [Open an issue](https://github.com/Yet-Another-Software-Suite/YAGSL/issues) — we
-> actively monitor and fix them.
+- **Team 7900 Trial N' Terror**, for debugging and stability work
+- **Team 1466 Webb Robotics**, for Falcon and TalonFX support
