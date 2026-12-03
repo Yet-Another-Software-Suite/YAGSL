@@ -34,7 +34,6 @@ import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.smartdashboard.Field2d;
 import org.wpilib.system.Filesystem;
 import swervelib.commands2.SwerveParser;
-import swervelib.core.parser.SwerveParser.SwerveDriveDevices;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
 import yams.commands2.swerve.SwerveInputStream;
@@ -70,11 +69,9 @@ public class SwerveDriveSubsystem extends SubsystemBase
         .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
     File swerveDirectory = new File(Filesystem.getDeployDirectory(), "swerve/base");
-    SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(swerveDirectory, cfg);
-    drive = devices.swerveDrive();
-    gyro = (Pigeon2) devices.gyro();
-    // You can also create the SwerveDrive without the ability to retrieve the devices like this.
-    // drive = SwerveParser.createSwerveDrive(swerveDirectory, cfg);
+    drive = SwerveParser.createSwerveDrive(swerveDirectory, cfg);
+    // The gyro YAGSL created, for reading the Pigeon2 directly.
+    gyro = (Pigeon2) drive.getGyro().orElseThrow();
 
     configurePathPlanner();
   }
@@ -164,7 +161,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
    * <p>
    * {@link SwerveDrive#getGyroRotation3d()} already reports the robot's attitude, but yaw is the only axis MegaTag2
    * pose estimation actually requires. This subsystem reads the raw {@link Pigeon2} device (via
-   * {@link SwerveParser#createSwerveDriveDevices}, see "How to access raw hardware devices" in the docs) to show how
+   * {@link SwerveDrive#getGyro()}, see "How to access raw hardware devices" in the docs) to show how
    * to get at the IMU directly, e.g. for its roll and pitch rates. That's a
    * nice to have here, not a requirement. Any gyro that only reports yaw (NavX, ADIS16470, ADXRS450, or otherwise)
    * still works fine for MegaTag2, and feeding it real roll and pitch could help or hurt the resulting pose
@@ -186,7 +183,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
   // vendordep yet, so it is commented out until it does.
 //  /**
 //   * Get the robot's full 3 axis angular velocity (roll, pitch, and yaw rates), read directly off the raw
-//   * {@link Pigeon2} device obtained via {@link SwerveParser#createSwerveDriveDevices}. As with
+//   * {@link Pigeon2} device obtained via {@link SwerveDrive#getGyro()}. As with
 //   * {@link #getGyroRotation3d()}, only the yaw rate is required for MegaTag2. The roll and pitch rates are extra
 //   * accuracy this subsystem happens to have available because it grabbed the raw gyro, not something every robot
 //   * needs to supply.

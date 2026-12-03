@@ -15,8 +15,6 @@ import org.junit.jupiter.api.io.TempDir;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.math.system.DCMotor;
-import swervelib.core.parser.SwerveParser.SwerveDriveDevices;
-import swervelib.core.parser.SwerveParser.SwerveModuleDevices;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
 import yams.core.mechanisms.swerve.SwerveModule;
@@ -81,18 +79,15 @@ class SwerveParserFalconTest {
   void falconModulesBuildOnTalonFX() {
     File dir = configDir.toFile();
     SubsystemBase subsystem = new SubsystemBase() {};
-    SwerveDriveDevices<SwerveDrive> devices =
-        SwerveParser.createSwerveDriveDevices(
-            dir, new SwerveDriveConfig().withSubsystem(subsystem));
+    SwerveDrive drive =
+        SwerveParser.createSwerveDrive(dir, new SwerveDriveConfig().withSubsystem(subsystem));
 
-    assertNotNull(devices.swerveDrive());
+    assertNotNull(drive);
     DCMotor falcon = DCMotor.getFalcon500(1);
-    for (SwerveModuleDevices module : devices.modules()) {
-      assertInstanceOf(TalonFX.class, module.drive());
-      assertInstanceOf(TalonFX.class, module.azimuth());
-    }
     for (String name : MODULES) {
-      SwerveModule module = devices.swerveDrive().getModule(name).orElseThrow();
+      SwerveModule module = drive.getModule(name).orElseThrow();
+      assertInstanceOf(TalonFX.class, module.getDriveMotorController().getMotorController());
+      assertInstanceOf(TalonFX.class, module.getAzimuthMotorController().getMotorController());
       assertEquals(falcon.freeSpeed, module.getDriveMotorController().getDCMotor().freeSpeed, 1e-9);
       assertEquals(
           falcon.freeSpeed, module.getAzimuthMotorController().getDCMotor().freeSpeed, 1e-9);

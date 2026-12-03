@@ -506,7 +506,7 @@ for (SwerveModule module : drive.getModules()) {
 
 * `setGyro(...)`, `setGyroOffset(...)` → `resetOdometry(Pose2d)`
 * `zeroGyro()` → `zeroOdometryHeading()`
-* `getGyro()` → [`createSwerveDriveDevices(directory, cfg).gyro()`](#the-vendor-devices-yagsl-created)
+* `getGyro()` → [`getGyro()`](#the-vendor-devices-yagsl-created), which returns an `Optional<Object>`
 
 **Encoders**
 
@@ -576,12 +576,11 @@ drive.setSwerveModuleStates(forward, true);
 
 ### The vendor devices YAGSL created
 
-`SwerveParser.createSwerveDriveDevices(directory, cfg)` builds the drive like `createSwerveDrive(directory, cfg)`, and also returns the vendor objects YAGSL created: the gyro, and each module's drive motor, angle motor and absolute encoder.
+The drive keeps the vendor objects YAGSL created. `drive.getGyro()` returns the gyro, and each module's `getAbsoluteEncoder()` returns its absolute encoder. Its motor controllers come from `getDriveMotorController().getMotorController()` and `getAzimuthMotorController().getMotorController()`.
 
 ```java
-var devices = SwerveParser.createSwerveDriveDevices(directory, cfg);
-SwerveDrive drive = devices.swerveDrive();
-Pigeon2 pigeon = (Pigeon2) devices.gyro();
+SwerveDrive drive = SwerveParser.createSwerveDrive(directory, cfg);
+Pigeon2 pigeon = (Pigeon2) drive.getGyro().orElseThrow();
 ```
 
 See [Access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).

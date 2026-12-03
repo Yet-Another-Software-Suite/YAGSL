@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import com.ctre.phoenix6.hardware.CANcoder;
 import com.thrifty.nova.Nova;
 import java.io.File;
 import java.io.IOException;
@@ -15,8 +16,6 @@ import org.junit.jupiter.api.io.TempDir;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.math.system.DCMotor;
-import swervelib.core.parser.SwerveParser.SwerveDriveDevices;
-import swervelib.core.parser.SwerveParser.SwerveModuleDevices;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
 import yams.core.mechanisms.swerve.SwerveModule;
@@ -81,19 +80,16 @@ class SwerveParserNovaTest {
   void novaModulesBuildOnNova() {
     File dir = configDir.toFile();
     SubsystemBase subsystem = new SubsystemBase() {};
-    SwerveDriveDevices<SwerveDrive> devices =
-        SwerveParser.createSwerveDriveDevices(
-            dir, new SwerveDriveConfig().withSubsystem(subsystem));
+    SwerveDrive drive =
+        SwerveParser.createSwerveDrive(dir, new SwerveDriveConfig().withSubsystem(subsystem));
 
-    assertNotNull(devices.swerveDrive());
+    assertNotNull(drive);
     DCMotor neo = DCMotor.getNEO(1);
     DCMotor minion = DCMotor.getMinion(1);
-    for (SwerveModuleDevices module : devices.modules()) {
-      assertInstanceOf(Nova.class, module.drive());
-      assertInstanceOf(Nova.class, module.azimuth());
-    }
     for (String name : MODULES) {
-      SwerveModule module = devices.swerveDrive().getModule(name).orElseThrow();
+      SwerveModule module = drive.getModule(name).orElseThrow();
+      assertInstanceOf(Nova.class, module.getDriveMotorController().getMotorController());
+      assertInstanceOf(Nova.class, module.getAzimuthMotorController().getMotorController());
       assertEquals(neo.freeSpeed, module.getDriveMotorController().getDCMotor().freeSpeed, 1e-9);
       assertEquals(
           minion.freeSpeed, module.getAzimuthMotorController().getDCMotor().freeSpeed, 1e-9);
@@ -137,12 +133,15 @@ class SwerveParserNovaTest {
     }
 
     SubsystemBase subsystem = new SubsystemBase() {};
-    SwerveDriveDevices<SwerveDrive> devices =
-        SwerveParser.createSwerveDriveDevices(
+    SwerveDrive drive =
+        SwerveParser.createSwerveDrive(
             cancoderDir.toFile(), new SwerveDriveConfig().withSubsystem(subsystem));
-    assertNotNull(devices.swerveDrive());
-    for (SwerveModuleDevices module : devices.modules()) {
-      assertInstanceOf(Nova.class, module.azimuth());
+    assertNotNull(drive);
+    for (String name : MODULES) {
+      SwerveModule module = drive.getModule(name).orElseThrow();
+      assertInstanceOf(Nova.class, module.getAzimuthMotorController().getMotorController());
+      // The CANcoder is another vendor's, so YAGSL hands it to YAMS with its angle supplier.
+      assertInstanceOf(CANcoder.class, module.getAbsoluteEncoder().orElseThrow());
     }
   }
 }

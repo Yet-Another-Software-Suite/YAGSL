@@ -382,8 +382,8 @@ For Commands v3, import the `commands3` classes and use `withMechanism(this)` in
 
 - `SwerveParser.createSwerveDrive(dir, cfg)` is static: it reads the configuration directory and
   creates the drive in one call. There is no `SwerveParser.parse(dir)` to call first.
-- `SwerveParser.createSwerveDriveDevices(dir, cfg)` also returns the vendor devices YAGSL created: the
-  gyro, and each module's drive, angle and absolute encoder.
+- The drive keeps the vendor devices YAGSL created: `drive.getGyro()` returns the gyro, and each
+  module's `getAbsoluteEncoder()` returns its absolute encoder.
 - The old `maximumSpeed` and conversion factor arguments are gone. See
   [Behavior changes](#behavior-changes) for the maximum speed.
 - The parser sets the modules, the maximum module speed, a 20 ms discretization time, and the gyro
@@ -425,7 +425,7 @@ A Commands v3 `Mechanism` has no `periodic()`. Call `updateTelemetry()` from
 | `zeroGyro()` | `zeroOdometryHeading()`, which turns the pose to face 0 and leaves the gyro alone. |
 | `getOdometryHeading()` | `getPose().getRotation()` |
 | `getYaw()`, `getPitch()`, `getRoll()`, `getGyroRotation3d()` | `getGyroRotation3d()` |
-| `getGyro()` | `createSwerveDriveDevices(dir, cfg).gyro()` |
+| `getGyro()` | `getGyro()`, which returns an `Optional<Object>` |
 | `setGyro(Rotation3d)` | `resetOdometry(Pose2d)` |
 | `setGyroOffset(Rotation3d)` | `resetOdometry(Pose2d)`: the pose estimator keeps the offset between the gyro and the pose |
 | `addVisionMeasurement(...)`, `setVisionMeasurementStdDevs(...)` | Same |
