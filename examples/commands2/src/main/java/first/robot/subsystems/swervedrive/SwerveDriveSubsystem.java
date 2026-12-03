@@ -310,11 +310,6 @@ public class SwerveDriveSubsystem extends SubsystemBase
     drive.simIterate();
   }
 
-  public Pose2d getSimPose()
-  {
-    return drive.getSimPose();
-  }
-
   public SwerveDrivePoseEstimator createPoseEstimator()
   {
     return new SwerveDrivePoseEstimator(drive.getKinematics(), gyro.getRotation2d(), drive.getModulePositions(), drive.getConfig().getInitialPose());

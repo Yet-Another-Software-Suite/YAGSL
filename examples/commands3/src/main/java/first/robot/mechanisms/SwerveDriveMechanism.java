@@ -4,11 +4,13 @@ import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Inches;
 import static org.wpilib.units.Units.Milliseconds;
 
+import com.ctre.phoenix6.hardware.Pigeon2;
 import java.io.File;
 import java.util.List;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.math.controller.PIDController;
+import org.wpilib.math.estimator.SwerveDrivePoseEstimator;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Rotation3d;
@@ -20,6 +22,7 @@ import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.Time;
 import swervelib.commands3.SwerveParser;
+import swervelib.core.parser.SwerveParser.SwerveDriveDevices;
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.config.SwerveDriveConfig;
 import yams.commands3.swerve.SwerveDrive;
@@ -48,6 +51,7 @@ public class SwerveDriveMechanism implements Mechanism
   public static final Time  SIMULATION_PERIOD          = Milliseconds.of(1);
 
   private final SwerveDrive drive;
+  // private Pigeon2           gyro;
 
   /**
    * Parse the YAGSL configuration and create the swerve drive.
@@ -66,10 +70,15 @@ public class SwerveDriveMechanism implements Mechanism
 
     // Every drive and azimuth motor's config starts from a copy of this one, then YAGSL applies the JSON on top.
     var motorConfig = new SmartMotorControllerConfig(this).withSimulationPeriod(SIMULATION_PERIOD);
-    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg,
-                                           motorConfig);
-    // Use SwerveParser.createSwerveDriveDevices(directory, cfg, motorConfig) instead to also get the raw vendor devices (motor controllers,
-    // encoders, and the gyro) YAGSL created.
+
+    File swerveDirectory = new File(Filesystem.getDeployDirectory(), "swerve/base");
+
+    // If you need the gyro you would retrieve from the SwerveDriveDevices.
+    // SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(swerveDirectory, cfg, motorConfig);
+    // drive = devices.swerveDrive();
+    // gyro = (Pigeon2) devices.gyro();
+    // You can also create the SwerveDrive without the ability to retrieve the devices like this.
+    drive = SwerveParser.createSwerveDrive(swerveDirectory, cfg, motorConfig);
   }
 
   /**
@@ -183,6 +192,49 @@ public class SwerveDriveMechanism implements Mechanism
   public Field2d getField2d()
   {
     return drive.getField2d();
+  }
+
+  /**
+   * Reset the pose estimator (and, in simulation, the ground truth pose) to the given pose.
+   *
+   * @param pose Pose to reset to. Field relative, blue-origin.
+   */
+  public void resetOdometry(Pose2d pose)
+  {
+    drive.resetOdometry(pose);
+  }
+
+  /**
+   * Fuse a vision-derived pose measurement.
+   *
+   * @param visionPose       Vision-measured {@link Pose2d}, field relative, blue-origin.
+   * @param timestampSeconds Timestamp the measurement was taken at, matching
+   *                         {@link org.wpilib.system.Timer#getTimestamp()}.
+   */
+  public void addVisionMeasurement(Pose2d visionPose, double timestampSeconds)
+  {
+    drive.addVisionMeasurement(visionPose, timestampSeconds);
+  }
+
+  /**
+   * Create a separate {@link SwerveDrivePoseEstimator} that starts where the drive's configured initial pose is.
+   *
+   * @return A new {@link SwerveDrivePoseEstimator}.
+   */
+  public SwerveDrivePoseEstimator createPoseEstimator()
+  {
+    return new SwerveDrivePoseEstimator(drive.getKinematics(), drive.getGyroRotation3d().toRotation2d(),
+                                        drive.getModulePositions(), drive.getConfig().getInitialPose());
+  }
+
+  /**
+   * Update a pose estimator made by {@link #createPoseEstimator()} with the gyro heading and module positions.
+   *
+   * @param visionPoseEstimator Pose estimator to update.
+   */
+  public void updatePoseEstimator(SwerveDrivePoseEstimator visionPoseEstimator)
+  {
+    visionPoseEstimator.update(drive.getGyroRotation3d().toRotation2d(), drive.getModulePositions());
   }
 
   /**
