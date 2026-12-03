@@ -24,6 +24,7 @@ All PR's should be based off of and merged into `main`.
 
 ## Next release
 
+* Uses YAMS `2026.12.03`.
 * `withTelemetry(name, TelemetryVerbosity)` gives the modules that verbosity and logs the drive, every module and every motor to the DataLog under `Swerve`, the same as a `SwerveDriveTelemetryConfig` with `withDataLogName("Swerve")`. Before, only the drive itself was logged. The examples used a `SwerveDriveTelemetryConfig` at `HIGH`, which left their modules publishing at `LOW`. The examples and docs use this shorter form. A `SwerveDriveTelemetryConfig` still works, for choosing the DataLog name or the fields; its modules publish at `LOW`.
 * **Breaking: `SwerveDriveDevices` is gone.** `SwerveParser.createSwerveDriveDevices(...)`, `SwerveDriveDevices` and `SwerveModuleDevices` were removed. Call `createSwerveDrive(...)` and ask the drive for the vendor objects: `drive.getGyro()` for the gyro, a module's `getAbsoluteEncoder()` for its absolute encoder, and `getDriveMotorController().getMotorController()` or `getAzimuthMotorController().getMotorController()` for its motors. See [Access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
 
