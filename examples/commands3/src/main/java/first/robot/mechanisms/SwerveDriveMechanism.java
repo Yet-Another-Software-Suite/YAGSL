@@ -4,7 +4,6 @@ import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Inches;
 import static org.wpilib.units.Units.Milliseconds;
 
-import com.ctre.phoenix6.hardware.Pigeon2;
 import java.io.File;
 import java.util.List;
 import org.wpilib.command3.Command;
@@ -22,7 +21,6 @@ import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.Time;
 import swervelib.commands3.SwerveParser;
-import swervelib.core.parser.SwerveParser.SwerveDriveDevices;
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.config.SwerveDriveConfig;
 import yams.commands3.swerve.SwerveDrive;
@@ -73,12 +71,9 @@ public class SwerveDriveMechanism implements Mechanism
 
     File swerveDirectory = new File(Filesystem.getDeployDirectory(), "swerve/base");
 
-    // If you need the gyro you would retrieve from the SwerveDriveDevices.
-    // SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(swerveDirectory, cfg, motorConfig);
-    // drive = devices.swerveDrive();
-    // gyro = (Pigeon2) devices.gyro();
-    // You can also create the SwerveDrive without the ability to retrieve the devices like this.
     drive = SwerveParser.createSwerveDrive(swerveDirectory, cfg, motorConfig);
+    // If you need the gyro, ask the drive for the one YAGSL created.
+    // gyro = (Pigeon2) drive.getGyro().orElseThrow();
   }
 
   /**

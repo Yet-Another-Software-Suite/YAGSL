@@ -8,7 +8,7 @@ YAGSL 2027 is split into a command framework agnostic core and one small package
 
 * **`swervelib.commands2`** (artifact `YAGSL-commands2`): `SwerveParser` for Commands v2. Returns a `yams.commands2.swerve.SwerveDrive` bound to your `Subsystem`.
 * **`swervelib.commands3`** (artifact `YAGSL-commands3`): `SwerveParser` for Commands v3. Returns a `yams.commands3.swerve.SwerveDrive` bound to your `Mechanism`.
-* **`swervelib.core.parser`** (artifact `YAGSL-core`): the base `SwerveParser` (JSON reading, the `SwerveDriveDevices` and `SwerveModuleDevices` records), `CANBuses` and `PIDFConfig`.
+* **`swervelib.core.parser`** (artifact `YAGSL-core`): the base `SwerveParser` (JSON reading), `CANBuses` and `PIDFConfig`.
 * **`swervelib.core.parser.json`** and **`.json.modules`** (artifact `YAGSL-core`): the classes each JSON file is read into: `SwerveDriveJson`, `ModuleJson`, `DeviceJson`, `PhysicalPropertiesJson` and `PIDFPropertiesJson`.
 * **`swervelib.core.parser.deserializer`** and **`.reflections`** (artifact `YAGSL-core`): `ReflectionsManager` and the per-vendor device classes, loaded by reflection.
 * **`swervelib.core.telemetry`** (artifact `YAGSL-core`): `SwerveDriveTelemetry`.
@@ -47,7 +47,7 @@ SwerveDrive drive = SwerveParser.createSwerveDrive(
 {% endtab %}
 {% endtabs %}
 
-The `createSwerveDrive` and `createSwerveDriveDevices` methods are in `swervelib.commands2.SwerveParser` and `swervelib.commands3.SwerveParser`. `readJson` is in `swervelib.core.parser.SwerveParser`.
+The `createSwerveDrive` methods are in `swervelib.commands2.SwerveParser` and `swervelib.commands3.SwerveParser`. `readJson` is in `swervelib.core.parser.SwerveParser`.
 
 ### `createSwerveDrive(directory, config)`
 
@@ -76,15 +76,15 @@ SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig config,
 
 Same, but each drive motor's config starts from a copy of `driveMotorConfig` and each azimuth motor's from a copy of `azimuthMotorConfig`, for when they need different settings.
 
-### `createSwerveDriveDevices(directory, config)`
+### The vendor devices YAGSL created
 
-```java
-SwerveDriveDevices<SwerveDrive> createSwerveDriveDevices(File directory, SwerveDriveConfig config)
-```
+The `SwerveDrive` keeps the vendor objects YAGSL built. Use them for the rare vendor-specific method that `SmartMotorController` doesn't have:
 
-Same as `createSwerveDrive`, but returns a `SwerveDriveDevices<SwerveDrive>` record: `swerveDrive()`, `gyro()` and `modules()`, with one `SwerveModuleDevices` per module holding its `drive()`, `azimuth()` and `absoluteEncoder()`. It has the same two overloads with base motor configs as `createSwerveDrive`.
+* `drive.getGyro()`: the gyro, empty for a `custom` gyro
+* `module.getAbsoluteEncoder()`: a module's absolute encoder
+* `module.getDriveMotorController().getMotorController()` and `module.getAzimuthMotorController().getMotorController()`: its motor controllers
 
-This is the one place YAGSL gives you something other than YAMS objects. Next to the `SwerveDrive`, it returns the raw vendor motor controller, encoder and gyro objects it built. Use them for the rare vendor-specific method that `SmartMotorController` doesn't have. `gyro()` is `null` for a `custom` gyro. See [How to access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
+See [How to access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
 
 ### `readJson(file, type)`
 

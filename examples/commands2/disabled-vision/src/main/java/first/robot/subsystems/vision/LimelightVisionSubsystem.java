@@ -109,7 +109,7 @@ public class LimelightVisionSubsystem extends SubsystemBase
     //
     // Only yaw is actually required for MegaTag2. SwerveDriveSubsystem.getGyroRotation3d() and
     // getGyroAngularVelocity() happen to report real pitch, roll, and per axis angular velocity here because they
-    // read straight off the Pigeon2 obtained through SwerveParser.createSwerveDriveDevices(), see
+    // read straight off the Pigeon2 from SwerveDrive.getGyro(), see
     // "How to access raw hardware devices" in the docs. That's not a requirement though. Any gyro that only reports
     // yaw (NavX, ADIS16470, ADXRS450, or otherwise) is perfectly sufficient for MegaTag2, and feeding real pitch and
     // roll from a full IMU is optional. Depending on your camera mount and how noisy that extra data is, it could

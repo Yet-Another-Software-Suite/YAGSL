@@ -149,21 +149,20 @@ public class SwerveParser {
 
   /**
    * Read the JSON configuration in a directory, build the {@link SwerveModule}s and gyro from it and apply them to the
-   * given {@link SwerveDriveConfig}, collecting the raw vendor hardware devices created along the way. The
-   * command-framework specific parsers create the {@code SwerveDrive} from the configured {@link SwerveDriveConfig}
-   * afterwards.
+   * given {@link SwerveDriveConfig}. The gyro and absolute encoder objects go to YAMS along with them, so
+   * {@code SwerveDrive.getGyro()} and {@code SwerveModule.getAbsoluteEncoder()} return them. The command-framework
+   * specific parsers create the {@code SwerveDrive} from the configured {@link SwerveDriveConfig} afterwards.
    *
    * @param directory           Directory holding {@code swervedrive.json} and its {@code modules} folder.
    * @param swerveDriveConfig   {@link SwerveDriveConfig} to apply the modules, gyro, etc. to.
    * @param motorConfigSupplier Creates a new, empty {@link SmartMotorControllerConfig} bound to the swerve drive's
    *                            command-framework owner (Subsystem or Mechanism).
    * @param <C>                 {@link SmartMotorControllerConfig} type of the command framework.
-   * @return {@link SwerveDriveHardware} containing the raw devices created for the swerve drive.
    * @throws UncheckedIOException if the directory or any of its configuration files can't be read.
    */
-  protected static <C extends SmartMotorControllerConfig<C>> SwerveDriveHardware buildSwerveDrive(
+  protected static <C extends SmartMotorControllerConfig<C>> void buildSwerveDrive(
       File directory, SwerveDriveConfig<?> swerveDriveConfig, Supplier<C> motorConfigSupplier) {
-    return buildSwerveDrive(directory, swerveDriveConfig, motorConfigSupplier, motorConfigSupplier);
+    buildSwerveDrive(directory, swerveDriveConfig, motorConfigSupplier, motorConfigSupplier);
   }
 
   /**
@@ -177,10 +176,9 @@ public class SwerveParser {
    *                                   command-framework owner (Subsystem or Mechanism).
    * @param azimuthMotorConfigSupplier Creates the config each azimuth motor starts from, bound to the same owner.
    * @param <C>                        {@link SmartMotorControllerConfig} type of the command framework.
-   * @return {@link SwerveDriveHardware} containing the raw devices created for the swerve drive.
    * @throws UncheckedIOException if the directory or any of its configuration files can't be read.
    */
-  protected static <C extends SmartMotorControllerConfig<C>> SwerveDriveHardware buildSwerveDrive(
+  protected static <C extends SmartMotorControllerConfig<C>> void buildSwerveDrive(
       File directory, SwerveDriveConfig<?> swerveDriveConfig, Supplier<C> driveMotorConfigSupplier,
       Supplier<C> azimuthMotorConfigSupplier) {
     parse(directory);
@@ -194,7 +192,6 @@ public class SwerveParser {
                                       new SwerveDriveTelemetryConfig(moduleVerbosity).withDataLogName(SHORT_FORM_DATALOG_NAME));
     }
     SwerveModule[] modules = new SwerveModule[swerveDriveJson.modules.length];
-    SwerveModuleDevices[] moduleDevices = new SwerveModuleDevices[swerveDriveJson.modules.length];
     LinearVelocity maxModuleSpeed = null;
 
     for (int i = 0; i < modules.length; i++) {
@@ -232,19 +229,12 @@ public class SwerveParser {
           i,
           swerveDriveConfig,
           moduleVerbosity);
-
-      moduleDevices[i] = new SwerveModuleDevices(
-          hardware.driveMotorController.getMotorController(),
-          hardware.azimuthMotorController.getMotorController(),
-          hardware.absoluteEncoder.getSecond());
     }
 
-    Object gyroDevice = configureSwerveDrive(
+    configureSwerveDrive(
         swerveDriveConfig,
         modules,
         maxModuleSpeed);
-
-    return new SwerveDriveHardware(gyroDevice, moduleDevices);
   }
 
   /**
@@ -442,7 +432,7 @@ public class SwerveParser {
         .withTelemetry(getModuleName(moduleIndex), moduleTelemetryConfig);
 
     if (hardware.absoluteEncoderVendor != hardware.azimuthMotorVendor) {
-      config.withAbsoluteEncoder(hardware.absoluteEncoder.getFirst());
+      config.withAbsoluteEncoder(hardware.absoluteEncoder.getSecond(), hardware.absoluteEncoder.getFirst());
     }
 
     return new SwerveModule(config);
@@ -458,10 +448,8 @@ public class SwerveParser {
    * @param config       {@link SwerveDriveConfig} to apply the gyro/modules/etc. to.
    * @param modules      {@link SwerveModule}s to apply.
    * @param maxModuleSpeed Maximum module speed to apply.
-   * @return Raw gyro device (e.g. a {@code Pigeon2} instance), or {@code null} if the configured gyro type is
-   * {@code "custom"} (the caller is expected to supply/own their own gyro in that case).
    */
-  private static Object configureSwerveDrive(
+  private static void configureSwerveDrive(
       SwerveDriveConfig<?> config,
       SwerveModule[] modules,
       LinearVelocity maxModuleSpeed) {
@@ -474,17 +462,16 @@ public class SwerveParser {
     // "custom" gyro type: skip applying the gyro so the user can configure it
     // themselves.
     if ("custom".equalsIgnoreCase(swerveDriveJson.gyro.type)) {
-      return null;
+      return;
     }
 
     // YAMS rotates the raw gyro attitude into the robot's frame (withGyroHeadingAxis) and inverts the heading
     // (withGyroInverted) itself, so the gyro attitude is passed through untouched.
     Pair<Supplier<Rotation3d>, Object> gyro = swerveDriveJson.gyro.getGyro();
     config
-        .withRotation(gyro.getFirst())
+        .withGyro(gyro.getSecond(), gyro.getFirst())
         .withGyroHeadingAxis(parseGyroAxis(swerveDriveJson.gyroAxis))
         .withGyroInverted(swerveDriveJson.gyroInvert);
-    return gyro.getSecond();
   }
 
   static GyroAxis parseGyroAxis(String rawAxis) {
@@ -505,49 +492,5 @@ public class SwerveParser {
       Pair<Supplier<Angle>, Object> absoluteEncoder,
       VENDOR azimuthMotorVendor,
       VENDOR absoluteEncoderVendor) {
-  }
-
-  /**
-   * Raw hardware devices created for a single {@link SwerveModule} by {@link SwerveParser}.
-   *
-   * @param drive           Raw drive motor controller device (e.g. a vendor {@code SparkMax} or {@code TalonFX}
-   *                        instance).
-   * @param azimuth         Raw azimuth/angle motor controller device.
-   * @param absoluteEncoder Raw absolute encoder device (e.g. a {@code CANcoder}, {@code AnalogEncoder}, or
-   *                        {@code DutyCycleEncoder} instance, or the azimuth motor controller's own device when its
-   *                        integrated absolute encoder feedback is used instead of a separate device).
-   */
-  public static record SwerveModuleDevices(
-      Object drive,
-      Object azimuth,
-      Object absoluteEncoder) {
-  }
-
-  /**
-   * Raw hardware devices created by {@link #buildSwerveDrive(File, SwerveDriveConfig, Supplier)}.
-   *
-   * @param gyro    Raw gyro device (e.g. a {@code Pigeon2} instance), or {@code null} if the configured gyro type is
-   *                {@code "custom"} (the caller is expected to supply/own their own gyro in that case).
-   * @param modules Raw devices for each module, in the same order as {@link SwerveDriveJson#modules}.
-   */
-  protected static record SwerveDriveHardware(
-      Object gyro,
-      SwerveModuleDevices[] modules) {
-  }
-
-  /**
-   * Raw hardware devices created by a command-framework specific {@code SwerveParser#createSwerveDriveDevices},
-   * alongside the {@code SwerveDrive} it built.
-   *
-   * @param swerveDrive {@code SwerveDrive} built from these devices.
-   * @param gyro        Raw gyro device (e.g. a {@code Pigeon2} instance), or {@code null} if the configured gyro
-   *                    type is {@code "custom"} (the caller is expected to supply/own their own gyro in that case).
-   * @param modules     Raw devices for each module, in the same order as {@link SwerveDriveJson#modules}.
-   * @param <D>         {@code SwerveDrive} type of the command framework.
-   */
-  public static record SwerveDriveDevices<D extends SwerveDrive>(
-      D swerveDrive,
-      Object gyro,
-      SwerveModuleDevices[] modules) {
   }
 }

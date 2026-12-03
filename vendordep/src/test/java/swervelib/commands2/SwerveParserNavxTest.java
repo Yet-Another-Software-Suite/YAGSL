@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.hardware.hal.HAL;
-import swervelib.core.parser.SwerveParser.SwerveDriveDevices;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
 
@@ -82,13 +81,13 @@ class SwerveParserNavxTest {
   @Test
   void navx3GyroBuilds() {
     SubsystemBase subsystem = new SubsystemBase() {};
-    SwerveDriveDevices<SwerveDrive> devices =
-        SwerveParser.createSwerveDriveDevices(
+    SwerveDrive drive =
+        SwerveParser.createSwerveDrive(
             configDir.toFile(), new SwerveDriveConfig().withSubsystem(subsystem));
 
-    assertNotNull(devices.swerveDrive());
-    assertInstanceOf(Navx.class, devices.gyro());
+    assertNotNull(drive);
+    assertInstanceOf(Navx.class, drive.getGyro().orElseThrow());
     // A navX with no reading yet still gives the drive a heading.
-    assertNotNull(devices.swerveDrive().getGyroRotation3d());
+    assertNotNull(drive.getGyroRotation3d());
   }
 }

@@ -1,101 +1,67 @@
 ---
 description: >-
-  Get the actual vendor motor controller/encoder/gyro objects SwerveParser
-  built, for configuration that isn't exposed through SmartMotorController.
+  Get the actual vendor motor controller, encoder and gyro objects YAGSL
+  built, for settings that SmartMotorController doesn't cover.
 ---
 
 # Access raw hardware devices
 
 {% hint style="info" %}
-Most robot code never needs this page. `SwerveDrive`, `SwerveModule` and YAMS's `SmartMotorController` cover driving, telemetry and almost all motor settings. Use `createSwerveDriveDevices` when you need:
+Most robot code never needs this page. `SwerveDrive`, `SwerveModule` and YAMS's `SmartMotorController` cover driving, telemetry and almost all motor settings. Reach for the raw objects when you need:
 
 * a vendor-specific method that `SmartMotorController` doesn't have, such as a CTRE `TalonFXConfigurator` option, a REV `SparkMax` signal, or a `CANcoder` setting
 * the real hardware object instead of a wrapper, for something like the gyro's turning rate (see the example below)
 {% endhint %}
 
-`SwerveParser.createSwerveDrive(directory, config)` gives you a fully built `SwerveDrive`. Everything inside it (the motor controllers, absolute encoders and gyro) is wrapped and hidden. `SwerveParser.createSwerveDriveDevices(directory, config)` builds exactly the same hardware, but also gives you the raw vendor objects it created, next to the `SwerveDrive`.
+`SwerveParser.createSwerveDrive(directory, config)` builds every motor controller, absolute encoder and gyro. The `SwerveDrive` it returns keeps them, so you ask the drive for the one you need.
 
 {% stepper %}
 {% step %}
-### Call `createSwerveDriveDevices` instead of `createSwerveDrive`
+### Ask the drive for the device
 
-{% tabs %}
-{% tab title="Commands v2" %}
-```java
-import swervelib.commands2.SwerveParser;
-import swervelib.core.parser.SwerveParser.SwerveDriveDevices;
-import yams.commands2.swerve.SwerveDrive;
+* **Gyro:** `drive.getGyro()`
+* **Drive motor:** `drive.getModule(name).orElseThrow().getDriveMotorController().getMotorController()`
+* **Azimuth motor:** `drive.getModule(name).orElseThrow().getAzimuthMotorController().getMotorController()`
+* **Absolute encoder:** `drive.getModule(name).orElseThrow().getAbsoluteEncoder()`
 
-SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
+`name` is the module's JSON file name without `.json`, such as `"frontleft"`.
 
-drive = devices.swerveDrive();
-```
-{% endtab %}
-
-{% tab title="Commands v3" %}
-```java
-import swervelib.commands3.SwerveParser;
-import swervelib.core.parser.SwerveParser.SwerveDriveDevices;
-import yams.commands3.swerve.SwerveDrive;
-
-SwerveDriveDevices<SwerveDrive> devices = SwerveParser.createSwerveDriveDevices(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
-
-drive = devices.swerveDrive();
-```
-{% endtab %}
-{% endtabs %}
-
-`SwerveDriveDevices` and `SwerveModuleDevices` are nested in the command framework agnostic `swervelib.core.parser.SwerveParser`; the `SwerveParser` you call is still the one from `swervelib.commands2` or `swervelib.commands3`, matching your vendordep.
-
-{% hint style="danger" %}
-Call **either** `createSwerveDrive(...)` **or** `createSwerveDriveDevices(...)` for a given parsed directory, not both. Each call builds the hardware from scratch, so calling both would construct every motor controller, encoder, and gyro twice (two CAN objects fighting over the same ID).
-{% endhint %}
+`getGyro()` and `getAbsoluteEncoder()` return an `Optional<Object>`. The motor controllers return an `Object`.
 {% endstep %}
 
 {% step %}
-### Read the devices back out
+### Cast it to the vendor's class
 
-`SwerveDriveDevices<D>` is a record with three components:
-
-* **`swerveDrive`** (your `SwerveDrive`): The same object `createSwerveDrive(...)` would have returned: `yams.commands2.swerve.SwerveDrive` or `yams.commands3.swerve.SwerveDrive`. Use it exactly as normal.
-* **`gyro`** (`Object`): The raw gyro device, or `null` if `gyro.type` is `"custom"`. See the table below.
-* **`modules`** (`SwerveModuleDevices[]`): One entry per module, in the same order as the `modules` array in `swervedrive.json`.
-
-The gyro object depends on `gyro.type`:
-
-| `gyro.type`           | Raw device                                      |
-| --------------------- | ----------------------------------------------- |
-| `pigeon2_can`         | CTRE `com.ctre.phoenix6.hardware.Pigeon2`       |
-| `canandgyro_can`      | Redux `com.reduxrobotics.canandgyro.Canandgyro` |
-| `navx3_can`           | Studica `com.studica.frc.Navx`                  |
-| `systemcore_internal` | WPILib `org.wpilib.hardware.imu.OnboardIMU`     |
-| `custom`              | `null`                                          |
-
-Each `SwerveModuleDevices` is in turn:
-
-* **`drive`** (`Object`): Raw drive motor controller (a REV `SparkMax`/`SparkFlex`, a CTRE `TalonFX`/`TalonFXS`, or a Thrifty `Nova`).
-* **`azimuth`** (`Object`): Raw azimuth/angle motor controller.
-* **`absoluteEncoder`** (`Object`): the raw absolute encoder.
-  * For a separate device, that device: a `CANcoder`, `Canandmag`, WPILib `AnalogEncoder` or `DutyCycleEncoder`, and so on.
-  * For an `_attached` encoder, the vendor's handle for it, not a second device. On a SPARK that's its absolute encoder or analog sensor object. On a Nova it's just the `FeedbackSensorType.ABS` marker: read the encoder through the `Nova` in `azimuth`.
-
-Cast each `Object` to whatever vendor type you know it to be from your `swervedrive.json`/module JSON `type` strings (see [Device Type Strings](../reference/json-schema/device-types.md)):
+Cast each object to the class you know it is from your JSON `type` strings (see [Device Type Strings](../reference/json-schema/device-types.md)):
 
 ```java
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.TalonFX;
-import swervelib.core.parser.SwerveParser.SwerveModuleDevices;
+import yams.core.mechanisms.swerve.SwerveModule;
 
-SwerveModuleDevices frontLeft = devices.modules()[0];
+SwerveModule frontLeft = drive.getModule("frontleft").orElseThrow();
 
-TalonFX driveMotor = (TalonFX) frontLeft.drive();
-CANcoder absoluteEncoder = (CANcoder) frontLeft.absoluteEncoder();
+TalonFX driveMotor = (TalonFX) frontLeft.getDriveMotorController().getMotorController();
+CANcoder absoluteEncoder = (CANcoder) frontLeft.getAbsoluteEncoder().orElseThrow();
 
 driveMotor.getConfigurator().apply(myCustomTalonConfig);
 ```
 
+The gyro is one of these, by `gyro.type`:
+
+* **`pigeon2_can`**: CTRE `com.ctre.phoenix6.hardware.Pigeon2`
+* **`canandgyro_can`**: Redux `com.reduxrobotics.canandgyro.Canandgyro`
+* **`navx3_can`**: Studica `com.studica.frc.Navx`
+* **`systemcore_internal`**: WPILib `org.wpilib.hardware.imu.OnboardIMU`
+* **`custom`**: none, so `getGyro()` is empty
+
+The absolute encoder is:
+
+* For a separate device, that device: a `CANcoder`, `Canandmag`, WPILib `AnalogEncoder` or `DutyCycleEncoder`, and so on.
+* For an `_attached` encoder, the vendor's handle for it, not a second device. On a SPARK that's its absolute encoder or analog sensor object. On a Nova it's just the `FeedbackSensorType.ABS` marker: read the encoder through the azimuth `Nova`.
+
 {% hint style="warning" %}
-Nothing checks that `modules[i]` is the type you expect. YAGSL supports mixing vendors, such as a CTRE drive motor with a REV angle motor. So casting every module the same way in a loop can throw a `ClassCastException`. Cast each module based on what its own JSON says.
+YAGSL lets you mix vendors, such as a CTRE drive motor with a REV angle motor. So casting every module the same way in a loop can throw a `ClassCastException`. Cast each module based on what its own JSON says.
 {% endhint %}
 
 {% hint style="info" %}
@@ -106,12 +72,11 @@ YAGSL only loads a vendor's classes when your JSON uses that vendor's devices. B
 {% step %}
 ### Example: gyro angular rates for vision
 
-`SwerveDrive.getGyroRotation3d()` already gives you the robot's full attitude (roll, pitch and yaw, with `gyroAxis` and `gyroInvert` applied), so you don't need the raw device for orientation. What YAMS doesn't expose is the gyro's angular _rates_. If you'd like to feed a vision coprocessor real roll, pitch and yaw rates (for example for MegaTag2), you need the raw device:
+`SwerveDrive.getGyroRotation3d()` already gives you the robot's full attitude (roll, pitch and yaw, with `gyroAxis` and `gyroInvert` applied), so you don't need the raw device for orientation. What YAMS doesn't expose is the gyro's angular _rates_. To feed a vision coprocessor real roll, pitch and yaw rates (for example for MegaTag2), use the raw device:
 
 ```java
 import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.hardware.Pigeon2;
-import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.units.measure.AngularVelocity;
 
 private Pigeon2 gyro;
@@ -121,39 +86,33 @@ private StatusSignal<AngularVelocity> gyroZ;
 
 public SwerveDriveSubsystem() {
   // ... build cfg as usual ...
-  SwerveDriveDevices<SwerveDrive> devices =
-      SwerveParser.createSwerveDriveDevices(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
-  drive = devices.swerveDrive();
+  drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
 
-  gyro = (Pigeon2) devices.gyro();
+  gyro = (Pigeon2) drive.getGyro().orElseThrow();
   gyroX = gyro.getAngularVelocityXDevice();
   gyroY = gyro.getAngularVelocityYDevice();
   gyroZ = gyro.getAngularVelocityZDevice();
 }
-
-public Rotation3d getGyroRotation3d() {
-  return drive.getGyroRotation3d(); // robot attitude, already corrected for axis and inversion
-}
 ```
 
-Then hand the attitude and rates to your vision coprocessor's orientation input. Whether the extra roll/pitch data actually improves your pose estimate depends on your camera mount and how noisy that IMU data is; it isn't automatically better than yaw-only, just more complete.
+Then hand the attitude and rates to your vision coprocessor's orientation input. Extra roll and pitch data isn't automatically better than yaw only. It depends on your camera mount and how noisy the IMU is.
 
 {% hint style="info" %}
-This pattern is vendor-specific: per-axis `StatusSignal`s are CTRE Pigeon2 methods. A different gyro's raw device exposes angular velocity differently, or not at all, in which case the attitude from `SwerveDrive.getGyroRotation3d()` is what you have, and that's fine: yaw is all MegaTag2 actually requires.
+Per-axis `StatusSignal`s are CTRE Pigeon2 methods. Another gyro exposes its rates differently, or not at all. Then the attitude from `drive.getGyroRotation3d()` is what you have, and that's fine: yaw is all MegaTag2 requires.
 {% endhint %}
 
 {% hint style="warning" %}
-The raw device's own readings (`gyro.getRotation3d()`, `gyro.getYaw()`, ...) are **not** corrected for `gyroAxis`, `gyroInvert` or a zeroed heading, and they don't follow the simulated robot in simulation. Prefer `drive.getGyroRotation3d()` for orientation and keep the raw device for what only it can give you.
+The raw device's own readings (`gyro.getRotation3d()`, `gyro.getYaw()`, ...) are **not** corrected for `gyroAxis`, `gyroInvert` or a zeroed heading, and they don't follow the simulated robot in simulation. Use `drive.getGyroRotation3d()` for orientation, and the raw device only for what only it can give you.
 {% endhint %}
 {% endstep %}
 
 {% step %}
 ### Handle a `custom` gyro
 
-If `swervedrive.json`'s `gyro.type` is `"custom"`, the parser never builds a gyro device at all, see [How to use a custom gyro](use-a-custom-gyro.md), so `devices.gyro()` is `null`. Your own gyro object (the one you constructed to call `SwerveDriveConfig.withGyro(...)`) is already in scope wherever you built it; there's nothing to retrieve here.
+If `swervedrive.json`'s `gyro.type` is `"custom"`, YAGSL never builds a gyro (see [How to use a custom gyro](use-a-custom-gyro.md)), so `drive.getGyro()` is empty. You built that gyro yourself, so you already have it. To get it back from the drive too, give it to YAMS with `cfg.withGyro(myGyro, myGyro::getRotation3d)`.
 {% endstep %}
 {% endstepper %}
 
 ## Why `Object`?
 
-`SwerveModuleDevices` and `SwerveDriveDevices` work with any vendor on purpose. YAGSL lets you mix CTRE, REV, ThriftyBot, AndyMark and Redux hardware across modules (see [Supported Hardware](../reference/hardware/)). It loads each vendor's library only when your JSON uses it. So there's no shared type to return instead of `Object`, and the cast is the price of that flexibility.
+YAGSL lets you mix CTRE, REV, ThriftyBot, AndyMark and Redux hardware across modules (see [Supported Hardware](../reference/hardware/)). It loads each vendor's library only when your JSON uses it. So there's no shared type to return instead of `Object`, and the cast is the price of that flexibility.
