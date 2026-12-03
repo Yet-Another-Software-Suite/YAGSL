@@ -54,12 +54,12 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
-<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
+<li><a href="#SHORT_FORM_DATALOG_NAME" tabindex="0">SHORT_FORM_DATALOG_NAME</a></li>
 <li><a href="#swerveDriveJson" tabindex="0">swerveDriveJson</a></li>
 <li><a href="#pidfPropertiesJson" tabindex="0">pidfPropertiesJson</a></li>
 <li><a href="#physicalPropertiesJson" tabindex="0">physicalPropertiesJson</a></li>
@@ -105,34 +105,6 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- ======== NESTED CLASS SUMMARY ======== -->
-<li>
-<section class="nested-class-summary" id="nested-class-summary">
-<h2>Nested Class Summary</h2>
-<div class="caption"><span>Nested Classes</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Class</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="SwerveParser.SwerveDriveDevices.html" class="type-name-link" title="class in swervelib.core.parser">SwerveParser.SwerveDriveDevices</a>&lt;<a href="SwerveParser.SwerveDriveDevices.html#type-param-D" title="type parameter in SwerveParser.SwerveDriveDevices">D</a> extends <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/swerve/SwerveDrive.html" title="class or interface in yams.core.mechanisms.swerve" class="external-link">SwerveDrive</a>&gt;</code></div>
-<div class="col-last even-row-color">
-<div class="block">Raw hardware devices created by a command-framework specific <code>SwerveParser#createSwerveDriveDevices</code>,
-alongside the <code>SwerveDrive</code> it built.</div>
-</div>
-<div class="col-first odd-row-color"><code>protected static final record&nbsp;</code></div>
-<div class="col-second odd-row-color"><code><a href="SwerveParser.SwerveDriveHardware.html" class="type-name-link" title="class in swervelib.core.parser">SwerveParser.SwerveDriveHardware</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Raw hardware devices created by <a href="#buildSwerveDrive(java.io.File,yams.core.mechanisms.config.SwerveDriveConfig,java.util.function.Supplier)"><code>buildSwerveDrive(File, SwerveDriveConfig, Supplier)</code></a>.</div>
-</div>
-<div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="SwerveParser.SwerveModuleDevices.html" class="type-name-link" title="class in swervelib.core.parser">SwerveParser.SwerveModuleDevices</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Raw hardware devices created for a single <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/swerve/SwerveModule.html" title="class or interface in yams.core.mechanisms.swerve" class="external-link"><code>SwerveModule</code></a> by <a href="SwerveParser.html" title="class in swervelib.core.parser"><code>SwerveParser</code></a>.</div>
-</div>
-</div>
-</section>
-</li>
 <!-- =========== FIELD SUMMARY =========== -->
 <li>
 <section class="field-summary" id="field-summary">
@@ -157,9 +129,14 @@ alongside the <code>SwerveDrive</code> it built.</div>
 <div class="col-last even-row-color">
 <div class="block">Parsed modules/pidfproperties.json</div>
 </div>
-<div class="col-first odd-row-color"><code>static <a href="json/SwerveDriveJson.html" title="class in swervelib.core.parser.json">SwerveDriveJson</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#swerveDriveJson" class="member-name-link">swerveDriveJson</a></code></div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#SHORT_FORM_DATALOG_NAME" class="member-name-link">SHORT_FORM_DATALOG_NAME</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">The DataLog name of a drive given only a telemetry verbosity, with withTelemetry(name, verbosity).</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="json/SwerveDriveJson.html" title="class in swervelib.core.parser.json">SwerveDriveJson</a></code></div>
+<div class="col-second even-row-color"><code><a href="#swerveDriveJson" class="member-name-link">swerveDriveJson</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Parsed swervedrive.json</div>
 </div>
 </div>
@@ -191,15 +168,15 @@ alongside the <code>SwerveDrive</code> it built.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static &lt;C extends <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/motorcontrollers/SmartMotorControllerConfig.html" title="class or interface in yams.core.motorcontrollers" class="external-link">SmartMotorControllerConfig</a>&lt;C&gt;&gt;<br><a href="SwerveParser.SwerveDriveHardware.html" title="class in swervelib.core.parser">SwerveParser.SwerveDriveHardware</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static &lt;C extends <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/motorcontrollers/SmartMotorControllerConfig.html" title="class or interface in yams.core.motorcontrollers" class="external-link">SmartMotorControllerConfig</a>&lt;C&gt;&gt;<br>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#buildSwerveDrive(java.io.File,yams.core.mechanisms.config.SwerveDriveConfig,java.util.function.Supplier)" class="member-name-link">buildSwerveDrive</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;directory,
  <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link">SwerveDriveConfig</a>&lt;?&gt;&nbsp;swerveDriveConfig,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;C&gt;&nbsp;motorConfigSupplier)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Read the JSON configuration in a directory, build the <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/swerve/SwerveModule.html" title="class or interface in yams.core.mechanisms.swerve" class="external-link"><code>SwerveModule</code></a>s and gyro from it and apply them to the
-given <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link"><code>SwerveDriveConfig</code></a>, collecting the raw vendor hardware devices created along the way.</div>
+given <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link"><code>SwerveDriveConfig</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static &lt;C extends <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/motorcontrollers/SmartMotorControllerConfig.html" title="class or interface in yams.core.motorcontrollers" class="external-link">SmartMotorControllerConfig</a>&lt;C&gt;&gt;<br><a href="SwerveParser.SwerveDriveHardware.html" title="class in swervelib.core.parser">SwerveParser.SwerveDriveHardware</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static &lt;C extends <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/motorcontrollers/SmartMotorControllerConfig.html" title="class or interface in yams.core.motorcontrollers" class="external-link">SmartMotorControllerConfig</a>&lt;C&gt;&gt;<br>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#buildSwerveDrive(java.io.File,yams.core.mechanisms.config.SwerveDriveConfig,java.util.function.Supplier,java.util.function.Supplier)" class="member-name-link">buildSwerveDrive</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;directory,
  <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link">SwerveDriveConfig</a>&lt;?&gt;&nbsp;swerveDriveConfig,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;C&gt;&nbsp;driveMotorConfigSupplier,
@@ -231,6 +208,23 @@ separate suppliers, such as copies of a base config.</div>
 <section class="field-details" id="field-detail">
 <h2>Field Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="SHORT_FORM_DATALOG_NAME">
+<h3>SHORT_FORM_DATALOG_NAME</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">SHORT_FORM_DATALOG_NAME</span></div>
+<div class="block">The DataLog name of a drive given only a telemetry verbosity, with withTelemetry(name, verbosity).</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#swervelib.core.parser.SwerveParser.SHORT_FORM_DATALOG_NAME">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="swerveDriveJson">
 <h3>swerveDriveJson</h3>
@@ -320,13 +314,13 @@ type doesn't have (e.g. <code>$schema</code>) are ignored.</div>
 <h3>buildSwerveDrive</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="type-parameters">&lt;C extends <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/motorcontrollers/SmartMotorControllerConfig.html" title="class or interface in yams.core.motorcontrollers" class="external-link">SmartMotorControllerConfig</a>&lt;C&gt;&gt;</span>
-<span class="return-type"><a href="SwerveParser.SwerveDriveHardware.html" title="class in swervelib.core.parser">SwerveParser.SwerveDriveHardware</a></span>&nbsp;<span class="element-name">buildSwerveDrive</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;directory,
+<span class="return-type">void</span>&nbsp;<span class="element-name">buildSwerveDrive</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;directory,
  <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link">SwerveDriveConfig</a>&lt;?&gt;&nbsp;swerveDriveConfig,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;C&gt;&nbsp;motorConfigSupplier)</span></div>
 <div class="block">Read the JSON configuration in a directory, build the <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/swerve/SwerveModule.html" title="class or interface in yams.core.mechanisms.swerve" class="external-link"><code>SwerveModule</code></a>s and gyro from it and apply them to the
-given <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link"><code>SwerveDriveConfig</code></a>, collecting the raw vendor hardware devices created along the way. The
-command-framework specific parsers create the <code>SwerveDrive</code> from the configured <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link"><code>SwerveDriveConfig</code></a>
-afterwards.</div>
+given <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link"><code>SwerveDriveConfig</code></a>. The gyro and absolute encoder objects go to YAMS along with them, so
+<code>SwerveDrive.getGyro()</code> and <code>SwerveModule.getAbsoluteEncoder()</code> return them. The command-framework
+specific parsers create the <code>SwerveDrive</code> from the configured <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link"><code>SwerveDriveConfig</code></a> afterwards.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="buildSwerveDrive(java.io.File,yams.core.mechanisms.config.SwerveDriveConfig,java.util.function.Supplier)-type-param-C"><code>C</code> - <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/motorcontrollers/SmartMotorControllerConfig.html" title="class or interface in yams.core.motorcontrollers" class="external-link"><code>SmartMotorControllerConfig</code></a> type of the command framework.</span></dd>
@@ -335,8 +329,6 @@ afterwards.</div>
 <dd><code>swerveDriveConfig</code> - <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link"><code>SwerveDriveConfig</code></a> to apply the modules, gyro, etc. to.</dd>
 <dd><code>motorConfigSupplier</code> - Creates a new, empty <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/motorcontrollers/SmartMotorControllerConfig.html" title="class or interface in yams.core.motorcontrollers" class="external-link"><code>SmartMotorControllerConfig</code></a> bound to the swerve drive's
                            command-framework owner (Subsystem or Mechanism).</dd>
-<dt>Returns:</dt>
-<dd><a href="SwerveParser.SwerveDriveHardware.html" title="class in swervelib.core.parser"><code>SwerveParser.SwerveDriveHardware</code></a> containing the raw devices created for the swerve drive.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/UncheckedIOException.html" title="class or interface in java.io" class="external-link">UncheckedIOException</a></code> - if the directory or any of its configuration files can't be read.</dd>
 </dl>
@@ -348,7 +340,7 @@ afterwards.</div>
 <h3>buildSwerveDrive</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="type-parameters">&lt;C extends <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/motorcontrollers/SmartMotorControllerConfig.html" title="class or interface in yams.core.motorcontrollers" class="external-link">SmartMotorControllerConfig</a>&lt;C&gt;&gt;</span>
-<span class="return-type"><a href="SwerveParser.SwerveDriveHardware.html" title="class in swervelib.core.parser">SwerveParser.SwerveDriveHardware</a></span>&nbsp;<span class="element-name">buildSwerveDrive</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;directory,
+<span class="return-type">void</span>&nbsp;<span class="element-name">buildSwerveDrive</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&nbsp;directory,
  <a href="https://yet-another-software-suite.github.io/YAMS/javadocs/yams/core/mechanisms/config/SwerveDriveConfig.html" title="class or interface in yams.core.mechanisms.config" class="external-link">SwerveDriveConfig</a>&lt;?&gt;&nbsp;swerveDriveConfig,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;C&gt;&nbsp;driveMotorConfigSupplier,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;C&gt;&nbsp;azimuthMotorConfigSupplier)</span></div>
@@ -364,8 +356,6 @@ limits, idle mode, wrapping and telemetry) are applied on top of what each suppl
 <dd><code>driveMotorConfigSupplier</code> - Creates the config each drive motor starts from, bound to the swerve drive's
                                   command-framework owner (Subsystem or Mechanism).</dd>
 <dd><code>azimuthMotorConfigSupplier</code> - Creates the config each azimuth motor starts from, bound to the same owner.</dd>
-<dt>Returns:</dt>
-<dd><a href="SwerveParser.SwerveDriveHardware.html" title="class in swervelib.core.parser"><code>SwerveParser.SwerveDriveHardware</code></a> containing the raw devices created for the swerve drive.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/UncheckedIOException.html" title="class or interface in java.io" class="external-link">UncheckedIOException</a></code> - if the directory or any of its configuration files can't be read.</dd>
 </dl>
