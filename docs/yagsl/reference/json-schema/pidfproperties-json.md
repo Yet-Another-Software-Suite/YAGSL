@@ -20,7 +20,7 @@ Default closed-loop PID + feedforward gains shared by every module. Parsed into 
 These are the starting gains for SparkMAX NEO modules. See [Tune PIDF gains](../../tune-and-extend/tune-pidf-gains.md#starting-points) for every motor's.
 
 * **`p`** (number, required): Proportional gain. Volts per wheel rotation per second of error for `drive`, volts per rotation of error for `angle`.
-* **`i`** (number, required): Integral gain.
+* **`i`** (number, required): Integral gain. Leave it at `0`: see [Tune PIDF gains](../../tune-and-extend/tune-pidf-gains.md#the-basic-idea).
 * **`d`** (number, required): Derivative gain.
 * **`s`** (number, optional): `kS`: static friction feedforward (`SimpleMotorFeedforward`).
 * **`v`** (number, optional): `kV`: velocity feedforward. If left as `0` for the **drive** motor, the parser auto-derives it from the motor's free speed.

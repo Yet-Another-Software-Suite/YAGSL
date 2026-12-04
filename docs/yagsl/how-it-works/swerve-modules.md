@@ -125,7 +125,7 @@ There are two PID loops involved in a Swerve Module: one for the drive motor, th
 
 #### Drive motor PID
 
-Tune it as if it were a flywheel. This is documented here:
+Tune it as if it were a flywheel: P first, with no I, then feedforward for a closer fit. This is documented here:
 
 {% embed url="https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-flywheel.html" %}
 
