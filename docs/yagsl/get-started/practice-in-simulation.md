@@ -12,12 +12,14 @@ Live tuning needs `TelemetryVerbosity.HIGH` and both drive-to-pose controllers, 
 
 <figure><img src="../.gitbook/assets/yagsl-ascope-enable-tuning.png" alt="AdvantageScope connected to the simulation with four numbered markers. 1 is the tuning mode button beside the sidebar search, which makes the values editable. 2 is the running switch under Tuning/swerve/Live Tuning, which starts the tuning command. 3 is the enabled switch under Tuning/swerve/modules/azimuth, which turns azimuth tuning on. 4 is the angle field under Tuning/swerve/modules/azimuth, where you type the setpoint."><figcaption><p>In AdvantageScope: turn on tuning mode (1), click <code>running</code> to start the tuning command (2), turn one tuning mode on (3), then type the setpoint (4).</p></figcaption></figure>
 
-**Tune the azimuth first**, so the wheels point where they're told while you tune the drive. Steering holds a position, and PID alone is enough for that, whichever method you use for the drive.
+**Leave `feedback/i` at `0`** for both the azimuth and the drive. I builds up while the wheels are off target and keeps pushing after they get there, so it causes overshoot. P and D steer the wheels, and for the drive, `feedforward/v` closes the gap that I would.
+
+**Tune the azimuth first**, so the wheels point where they're told while you tune the drive. Steering holds a position, so P and D are all it needs.
 
 1. Set `Tuning/swerve/modules/azimuth/enabled` to `true`, then switch `modules/azimuth/angle` between `0` and `45`.
 2. Start with a small `feedback/p`. The wheels crawl toward the angle.
 3. Raise `feedback/p` until the wheels overshoot the angle and swing back.
-4. Add `feedback/d` until the overshoot is gone.
+4. Add `feedback/d` until the overshoot is gone. If the wheels buzz, D is too high: lower P a little and try again.
 
 To see it, graph three things for one module, in degrees:
 
@@ -31,25 +33,18 @@ The motor's position and the absolute encoder should line up exactly, so the abs
 
 **Then tune the drive.** Turn azimuth tuning off, set `modules/drive/enabled` to `true`, and switch `modules/drive/velocity` between `0` and `2` meters per second. Graph that speed against what a module's drive motor measures, such as `Mechanisms/swerve/modules/frontleft/drive/measurement/velocity`. Both are in meters per second.
 
-Pick one of these methods. PID only is often enough to get started.
+Tune the feedforward first, then the feedback. Feedforward works out the voltage each speed needs, so the wheels land on their speed, and P only fixes the small errors left. Without `v`, P alone always stops short of the setpoint.
+
+YAGSL works out a `v` from the drive motor's free speed and your gearing whenever `drive.v` is `0` in `pidfproperties.json`, so the drive moves before you've tuned anything. It comes from the motor alone, without your module's friction, so tune it from there.
+
+Pick one of these ways to do it.
 
 {% tabs %}
-{% tab title="PID only" %}
-Use the feedback gains alone, starting with every gain at `0`.
-
-1. Raise `feedback/p`. The wheels speed up but stop short of the setpoint. More P gets closer, and too much makes the speed shake.
-2. Add `feedback/i` until the speed reaches the setpoint. Too much I overshoots.
-
-<figure><img src="../.gitbook/assets/yagsl-tune-drive-pid.gif" alt="A recording of AdvantageScope tuning the drive of the YAGSL example in simulation with feedback only. A line graph shows the speed typed into Tuning/swerve/modules/drive/velocity stepping between 0 and 2 meters per second and the speed the front left drive motor measures, with the swerve view beside it. Step 1, P 0.4 and I 0: the speed settles at about 0.7 meters per second. Step 2, P 2 and I 0: it settles at about 1.5. Step 3, P 2 and I 5: it reaches 2 meters per second."><figcaption><p>PID only, recorded in simulation: P alone stops short, and I closes the gap.</p></figcaption></figure>
-{% endtab %}
-
-{% tab title="PID and FF" %}
-Feedforward works out the voltage each speed needs, so feedback only fixes small errors. The wheels reach their speed sooner and track paths better than with PID only.
-
+{% tab title="By hand" %}
 1. With every feedback gain at `0`, raise `feedforward/v` until the speed lands on the setpoint.
 2. Add `feedback/p` so it gets there faster and holds.
 
-<figure><img src="../.gitbook/assets/yagsl-tune-drive-pid-ff.gif" alt="A recording of AdvantageScope tuning the drive of the YAGSL example in simulation with feedforward and feedback. A line graph shows the speed typed into Tuning/swerve/modules/drive/velocity stepping between 0 and 2 meters per second and the speed the front left drive motor measures, with the swerve view beside it. Step 1, V 0.5 and P 0: the speed settles at about 1.6 meters per second. Step 2, V 0.64 and P 0: it lands on 2. Step 3, V 0.64 and P 2: it gets there faster and holds."><figcaption><p>PID and FF, recorded in simulation: V lands on the setpoint, then P makes it quicker.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/yagsl-tune-drive-pid-ff.gif" alt="A recording of AdvantageScope tuning the drive of the YAGSL example in simulation with feedforward and feedback. A line graph shows the speed typed into Tuning/swerve/modules/drive/velocity stepping between 0 and 2 meters per second and the speed the front left drive motor measures, with the swerve view beside it. Step 1, V 0.5 and P 0: the speed settles at about 1.6 meters per second. Step 2, V 0.64 and P 0: it lands on 2. Step 3, V 0.64 and P 2: it gets there faster and holds."><figcaption><p>Recorded in simulation: V lands on the setpoint, then P makes it quicker.</p></figcaption></figure>
 {% endtab %}
 
 {% tab title="Config generator" %}
@@ -67,7 +62,7 @@ When you're done, **Download pidfproperties.json** gives you the gains to copy i
 
 **Or press Auto.** Auto runs the same tests as WPILib's SysId: it drives every wheel slowly, then quickly, each way, and fits the feedforward to how they moved. Then it works out a P to go with it and fills in all six gains. Auto gets close, not perfect, so check its gains against the graph and adjust from there.
 
-In this recording Auto found `feedforward/v` = 0.63, close to the 0.64 found by hand in the other tabs. Its `feedback/p` made the speed shake a little in simulation, so P is lowered to 2 at the end.
+In this recording Auto found `feedforward/v` = 0.63, close to the 0.64 found by hand. Its `feedback/p` made the speed shake a little in simulation, so P is lowered to 2 at the end.
 
 <figure><img src="../.gitbook/assets/yagsl-tune-drive-auto.gif" alt="A recording of the config generator&#x27;s live tuner connected to the YAGSL example in simulation, in Drive mode, starting with every gain at 0. Auto is pressed and runs four tests while the graph shows the wheel speed: slowly forward, slowly backward, quickly forward and quickly backward. It then fills in the gains: feedback/p 5.76, feedforward/v 0.63 and feedforward/a 0.1. With the setpoint switching between 0 and 1 meter per second the speed shakes a little around it, so feedback/p is lowered to 2 by typing it and clicking away, and the speed then tracks the setpoint without shaking."><figcaption><p>Auto works out the gains with SysId's tests. They're a starting point to check against the graph.</p></figcaption></figure>
 {% endtab %}

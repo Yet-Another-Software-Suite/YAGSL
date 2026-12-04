@@ -19,23 +19,30 @@ This has been hashed and boiled down to the simplest form like this before:
 * **D**: if you're getting close to where you want to be, slow down.
   * [Video](https://www.youtube.com/watch?v=qKy98Cbcltw) found by 78, found by [this CD post](https://www.chiefdelphi.com/t/finally-i-understand-pid/450811)
 
+**Leave `i` at `0`** for both the drive and the angle motor. I keeps pushing after the wheel reaches its target, so it overshoots, and a swerve module doesn't need it: the angle motor needs only P and D, and the drive's feedforward `v` closes the gap I would.
+
 <figure><img src="../.gitbook/assets/pid_explainer.png" alt=""><figcaption></figcaption></figure>
 
 ## Tuning procedure
 
-Another good way to describe it, [from CTRE](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/device-specific/talonfx/closed-loop-requests.html):
+Tune the angle motor first, so the wheels point where they're told while you tune the drive.
 
-Manual tuning typically follows this process:
+**Angle motor:**
 
-1. Set $$P$$, $$I$$, and $$D$$ to zero.
-2. Increase $$P$$ until the output **starts** to **oscillate** **around** the setpoint.
-3. Increase $$D$$ as much as possible **without** introducing **jittering** to the response.
+1. Set `p`, `i` and `d` to `0`.
+2. Raise `p` until the wheels overshoot the angle and swing back.
+3. Add `d` until the overshoot is gone. If the wheels buzz, `d` is too high: lower `p` a little and try again.
 
 <figure><img src="../.gitbook/assets/yagsl-azimuth-kp-kd.gif" alt="A recording of AdvantageScope live tuning an MK4i L3 module's azimuth in simulation, with a SparkMax and a CANCoder, stepping the angle between 0 and 60 degrees. With kD at 0: kP 100000 oscillates about 10 degrees each way and never settles, kP 300 overshoots about 12 degrees then settles, kP 2 crawls and falls short, kP 1000 oscillates about 8 degrees each way, and kP 100 is fast with no overshoot. Then, with kP raised to 200: kD 15 wobbles about 8 degrees, kD 2.5 buzzes slightly, kD 0 overshoots about 6 degrees, and kD 1 is fast with no overshoot."><figcaption><p>Tuning kP, then kD, on an MK4i L3 azimuth in simulation. Sometimes kP is all you need. Optimal solutions (including power optimization) can involve feedforward, however.</p></figcaption></figure>
 
-In this recording, kP 100 alone is fast with no overshoot, so it needs no kD. Too much kD does not make it slow: it wobbles or buzzes. Start with a kP that overshoots a little, then add kD until the overshoot is gone.
+In this recording, kP 100 alone is fast with no overshoot, so it needs no kD. Too much kD does not make it slow: it wobbles or buzzes.
 
-For the drive motor, also set the feedforward terms (`s`, `v`, `a`; see below) before fine-tuning `P`; a good feedforward means `P` only has to correct small errors.
+**Drive motor:** feedforward first, then feedback.
+
+1. With `p`, `i` and `d` at `0`, raise `v` until the speed lands on the setpoint.
+2. Add `p` so it gets there faster and holds.
+
+P alone always stops short of the setpoint, because it only pushes while there's an error. `v` supplies the voltage each speed needs, so `p` only has to fix small errors. `s` and `a` are optional, for a closer fit.
 
 ## WPILib walkthrough
 
@@ -90,7 +97,7 @@ You can also add a `pidfproperties_sim.json` alongside it. YAGSL will load that 
 
 The config generator fills these in when you pick a motor type, so a generated `pidfproperties.json` already has them. They were checked in YAGSL's simulation on 5.36:1 and 6.75:1 drive gearing, and 12.8:1, 18.75:1 and 21.43:1 azimuth gearing. Your robot will still need tuning, but they're close enough to drive.
 
-* They're PID only. `i` and the feedforward (`s`, `v`, `a`) start at `0`. With drive `v` at `0`, YAGSL works out the drive's kV from the motor's free speed and your gearing.
+* They're P and D only. `i` and the feedforward (`s`, `v`, `a`) start at `0`. With drive `v` at `0`, YAGSL works out the drive's kV from the motor's free speed and your gearing.
 * Drive gains are in volts per wheel rotation per second of error. Angle gains are in volts per rotation of error. The gains no longer depend on the motor controller's own units, so old SparkMAX values like `0.0020645` are far too small.
 
 {% tabs %}
@@ -161,7 +168,7 @@ var cfg = new SwerveDriveConfig()
 
 <figure><img src="../.gitbook/assets/yagsl-ascope-enable-tuning.png" alt="AdvantageScope connected to the simulation with four numbered markers. 1 is the tuning mode button beside the sidebar search, which makes the values editable. 2 is the running switch under Tuning/swerve/Live Tuning, which starts the tuning command. 3 is the enabled switch under Tuning/swerve/modules/azimuth, which turns azimuth tuning on. 4 is the angle field under Tuning/swerve/modules/azimuth, where you type the setpoint."><figcaption><p>In AdvantageScope: turn on tuning mode (1), click <code>running</code> to start the tuning command (2), turn one tuning mode on (3), then type the setpoint (4).</p></figcaption></figure>
 
-Then tune the azimuth, then the drive. [Practice in simulation](../get-started/practice-in-simulation.md) walks through both with recordings, and shows three ways to tune the drive: PID only, PID and FF, or the config generator's live tuner.
+Then tune the azimuth, then the drive. [Practice in simulation](../get-started/practice-in-simulation.md) walks through both with recordings, by hand or with the config generator's live tuner.
 
 <figure><img src="../.gitbook/assets/yagsl-live-tuning-save.png" alt="The tuning values map to the JSON: azimuth/feedback/p to angle.p, azimuth/feedback/d to angle.d, drive/feedforward/v to drive.v and drive/feedback/p to drive.p. In simulation they go into pidfproperties_sim.json, on the real robot into pidfproperties.json."><figcaption><p>Where the live values belong.</p></figcaption></figure>
 
