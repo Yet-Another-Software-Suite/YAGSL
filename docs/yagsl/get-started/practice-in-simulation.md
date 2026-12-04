@@ -12,7 +12,7 @@ Live tuning needs `TelemetryVerbosity.HIGH` and both drive-to-pose controllers, 
 
 <figure><img src="../.gitbook/assets/yagsl-ascope-enable-tuning.png" alt="AdvantageScope connected to the simulation with four numbered markers. 1 is the tuning mode button beside the sidebar search, which makes the values editable. 2 is the running switch under Tuning/swerve/Live Tuning, which starts the tuning command. 3 is the enabled switch under Tuning/swerve/modules/azimuth, which turns azimuth tuning on. 4 is the angle field under Tuning/swerve/modules/azimuth, where you type the setpoint."><figcaption><p>In AdvantageScope: turn on tuning mode (1), click <code>running</code> to start the tuning command (2), turn one tuning mode on (3), then type the setpoint (4).</p></figcaption></figure>
 
-**Leave `feedback/i` at `0`** for both the azimuth and the drive. I builds up while the wheels are off target and keeps pushing after they get there, so it causes overshoot. P and D steer the wheels, and for the drive, `feedforward/v` closes the gap that I would.
+**Leave `feedback/i` at `0`** for both the azimuth and the drive. I builds up while the wheels are off target and keeps pushing after they get there, so it causes overshoot. P and D are all the azimuth needs, and for the drive, `feedforward/v` closes the gap that I would.
 
 **Tune the azimuth first**, so the wheels point where they're told while you tune the drive. Steering holds a position, so P and D are all it needs.
 
@@ -33,11 +33,12 @@ The motor's position and the absolute encoder should line up exactly, so the abs
 
 **Then tune the drive.** Turn azimuth tuning off, set `modules/drive/enabled` to `true`, and switch `modules/drive/velocity` between `0` and `2` meters per second. Graph that speed against what a module's drive motor measures, such as `Mechanisms/swerve/modules/frontleft/drive/measurement/velocity`. Both are in meters per second.
 
-Tune the feedforward first, then the feedback. Feedforward works out the voltage each speed needs, so the wheels land on their speed, and P only fixes the small errors left. Without `v`, P alone always stops short of the setpoint.
+Tune the PID first. Leave `feedforward/v` where it starts: when `drive.v` is `0` in `pidfproperties.json`, YAGSL works out a `v` from the drive motor's free speed and your gearing, so the speed already gets close and P only has to fix what's left.
 
-YAGSL works out a `v` from the drive motor's free speed and your gearing whenever `drive.v` is `0` in `pidfproperties.json`, so the drive moves before you've tuned anything. It comes from the motor alone, without your module's friction, so tune it from there.
+1. Raise `feedback/p` until the speed gets to the setpoint quickly and holds. Too much P makes the speed shake.
+2. Leave `feedback/i` at `0`. If the speed still stops short, that's `v`'s job, not I's: tune the feedforward below.
 
-Pick one of these ways to do it.
+**For a closer fit, tune the feedforward.** It works out the voltage each speed needs, so the wheels reach their speed sooner and track paths better. Pick one of these ways to do it.
 
 {% tabs %}
 {% tab title="By hand" %}
