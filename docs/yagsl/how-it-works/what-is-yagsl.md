@@ -12,7 +12,7 @@ YAMS ([Yet Another Mechanism Suite](https://yams.yamgen.com/)) is a general-purp
 
 YAGSL adds the part FRC teams redo every season. It takes a description of _your_ robot's hardware (motor controllers, absolute encoders, gyro, gear ratios, where each module sits) and turns it into the Java objects YAMS needs: `SwerveDriveConfig`, `SwerveModuleConfig` and `SmartMotorControllerConfig`. You don't hand-write that code for every robot.
 
-YAGSL 2027 is built on WPILib 2027 (`2027_alpha7`, Java 25) and runs on the SystemCore.
+YAGSL 2027 is built on WPILib 2027 (Java 25) and runs on the SystemCore.
 
 <figure><img src="../.gitbook/assets/yagsl.png" alt="created by DeltaDizzy"><figcaption><p>Diagram depicting a drive subsystem and where <code>SwerveDrive</code> fits into one. (created by DeltaDizzy)</p></figcaption></figure>
 

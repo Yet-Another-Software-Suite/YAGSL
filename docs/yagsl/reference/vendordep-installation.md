@@ -6,7 +6,7 @@ description: >-
 
 # Vendordeps and offline install
 
-YAGSL 2027 targets WPILib `2027_alpha7` (Java 25) on the SystemCore. It is published as **two** vendordeps, one per WPILib command framework. Install exactly one of them: each one declares a conflict with the other. For step-by-step instructions, see [Install YAGSL](../get-started/02-install-yagsl.md).
+YAGSL 2027 targets WPILib 2027 (Java 25) on the SystemCore. It is published as **two** vendordeps, one per WPILib command framework. Install exactly one of them: each one declares a conflict with the other. For step-by-step instructions, see [Install YAGSL](../get-started/02-install-yagsl.md).
 
 | Command framework | Vendordep name        | Vendordep URL                                       |
 | ----------------- | --------------------- | --------------------------------------------------- |
@@ -23,35 +23,35 @@ The URLs above always install the latest release. To pin a project to one releas
 
 ## Offline
 
-Every [GitHub release](https://github.com/Yet-Another-Software-Suite/YAGSL/releases) has a `<version>-YAGSL-Offline.zip` asset (for example `2026.10.09-YAGSL-Offline.zip`). It contains a `maven` folder and a `vendordeps` folder that merge into your WPILib `2027_alpha7` home folder, which the WPILib installer creates:
+Every [GitHub release](https://github.com/Yet-Another-Software-Suite/YAGSL/releases) has a `<version>-YAGSL-Offline.zip` asset (for example `2026.10.09-YAGSL-Offline.zip`). It contains a `maven` folder and a `vendordeps` folder that merge into your WPILib 2027 home folder, which the WPILib installer creates. The folder is named after the WPILib release you installed, such as `2027` or `2027_alpha7`. The paths below use `2027`, so change it to match your folder:
 
 | OS      | Extract into                                                                             |
 | ------- | ---------------------------------------------------------------------------------------- |
-| Windows | `C:\Users\Public\wpilib\2027_alpha7`                                                     |
-| Linux   | `~/.local/share/wpilib/2027_alpha7`, or `$XDG_DATA_HOME/wpilib/2027_alpha7` if it is set |
-| macOS   | `~/.wpilib/2027_alpha7`                                                                  |
+| Windows | `C:\Users\Public\wpilib\2027`                                                     |
+| Linux   | `~/.local/share/wpilib/2027`, or `$XDG_DATA_HOME/wpilib/2027` if it is set |
+| macOS   | `~/.wpilib/2027`                                                                  |
 
 {% tabs %}
 {% tab title="Windows (PowerShell)" %}
 ```powershell
-Expand-Archive -Path "$HOME\Downloads\2026.10.09-YAGSL-Offline.zip" -DestinationPath "C:\Users\Public\wpilib\2027_alpha7" -Force
+Expand-Archive -Path "$HOME\Downloads\2026.10.09-YAGSL-Offline.zip" -DestinationPath "C:\Users\Public\wpilib\2027" -Force
 ```
 {% endtab %}
 
 {% tab title="Linux" %}
 ```bash
-unzip -o ~/Downloads/2026.10.09-YAGSL-Offline.zip -d "${XDG_DATA_HOME:-$HOME/.local/share}/wpilib/2027_alpha7"
+unzip -o ~/Downloads/2026.10.09-YAGSL-Offline.zip -d "${XDG_DATA_HOME:-$HOME/.local/share}/wpilib/2027"
 ```
 {% endtab %}
 
 {% tab title="macOS" %}
 ```bash
-unzip -o ~/Downloads/2026.10.09-YAGSL-Offline.zip -d ~/.wpilib/2027_alpha7
+unzip -o ~/Downloads/2026.10.09-YAGSL-Offline.zip -d ~/.wpilib/2027
 ```
 {% endtab %}
 {% endtabs %}
 
-Afterwards you should have `wpilib/2027_alpha7/maven/swervelib/...` and `wpilib/2027_alpha7/vendordeps/yagsl_commands2.json` / `yagsl_commands3.json`. Then run **WPILib: Manage Vendor Libraries → Install new libraries (offline)** and pick **YAGSL (Commands v2)** or **YAGSL (Commands v3)**.
+Afterwards you should have `wpilib/2027/maven/swervelib/...` and `wpilib/2027/vendordeps/yagsl_commands2.json` / `yagsl_commands3.json`. Then run **WPILib: Manage Vendor Libraries → Install new libraries (offline)** and pick **YAGSL (Commands v2)** or **YAGSL (Commands v3)**.
 
 {% hint style="info" %}
 The offline zip only contains YAGSL. YAMS and any vendor libraries you need have to be installed offline separately.
@@ -97,10 +97,10 @@ If a config uses a device whose vendor library is missing, the project still bui
 {% endhint %}
 
 {% hint style="warning" %}
-**The AndyMark CAN Hex Bore encoder (`andymarkhexbore_can`) is not available in the 2027 builds yet.** AndyMark's library has no `2027_alpha7` release, so YAGSL 2027 is built without its device class. See [Absolute Encoders](hardware/absolute-encoders.md) for what to use instead.
+**The AndyMark CAN Hex Bore encoder (`andymarkhexbore_can`) is not available in the 2027 builds yet.** AndyMark's library has no 2027 release yet, so YAGSL 2027 is built without its device class. See [Absolute Encoders](hardware/absolute-encoders.md) for what to use instead.
 {% endhint %}
 
-Use the 2027 (`2027_alpha7`) release of each vendor library, installed from the vendor's own vendordep URL or the WPILib Vendor Dependencies panel. See the [WPILib guide to installing 3rd-party libraries](https://docs.wpilib.org/en/stable/docs/software/vscode-overview/3rd-party-libraries.html#installing-libraries).
+Use the 2027 release of each vendor library, installed from the vendor's own vendordep URL or the WPILib Vendor Dependencies panel. See the [WPILib guide to installing 3rd-party libraries](https://docs.wpilib.org/en/stable/docs/software/vscode-overview/3rd-party-libraries.html#installing-libraries).
 
 You'll also want the vendor's own tuning/firmware tools installed on your development machine (not a robot-code dependency, but needed to configure/calibrate hardware):
 

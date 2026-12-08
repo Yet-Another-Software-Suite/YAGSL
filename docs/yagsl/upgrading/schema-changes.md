@@ -13,7 +13,7 @@ If you are coming from a pre-2026.8.05 config, do both, starting with the older 
 
 ## Migrating to YAGSL 2027
 
-YAGSL `2026.10.08` and newer target WPILib `2027_alpha7` (Java 25) and run on the SystemCore. Your `swerve/` directory keeps the same files and fields, so most of the work is in the build setup and your Java imports.
+YAGSL `2026.10.08` and newer target WPILib 2027 (Java 25) and run on the SystemCore. Your `swerve/` directory keeps the same files and fields, so most of the work is in the build setup and your Java imports.
 
 ### Vendordep
 
@@ -102,7 +102,7 @@ See [Control system and CAN buses](../reference/json-schema/#control-system-and-
 * **Thrifty Nova** (`nova_*`) is supported again, through YAMS's `NovaWrapper`, including absolute encoders plugged into the Nova (`thrifty_attached` and the other `_attached` types). New type strings: `thrifty_attached` and `thrifty_analog`. See [Motor Controllers](../reference/hardware/motor-controllers.md#thrifty-nova).
 * **`systemcore_internal`** now works: it is the IMU built into the SystemCore. See [Gyroscopes](../reference/hardware/gyroscopes.md#systemcore-imu).
 * **`navx3_usb`** is new: a NavX3 plugged into a SystemCore USB port. See [Gyroscopes](../reference/hardware/gyroscopes.md#navx3-over-usb).
-* **`andymarkhexbore_can` is not available yet**, because AndyMark's library has no `2027_alpha7` release. Use a different encoder connection until it does.
+* **`andymarkhexbore_can` is not available yet**, because AndyMark's library has no 2027 release yet. Use a different encoder connection until it does.
 * **`channel`** on `_dio` and `_analog` absolute encoders is a SystemCore SmartIO channel.
 
 ### Gyro API
@@ -117,7 +117,7 @@ The JSON files are now read with WPILib's JSON library (avaje-jsonb) instead of 
 
 ### 2027 migration checklist
 
-1. Install WPILib `2027_alpha7` and move the project to it.
+1. Install the latest WPILib 2027 release and move the project to it.
 2. Remove `vendordeps/yagsl.json`. Install `yagsl_commands2.json` **or** `yagsl_commands3.json`, the matching YAMS vendordep, and the 2027 vendor libraries for the hardware you use.
 3. Update imports: `swervelib.parser.SwerveParser` to `swervelib.commands2.SwerveParser` (or `commands3`), and the YAMS classes to their `yams.commands2.*` / `yams.commands3.*` / `yams.core.*` packages.
 4. Replace `SwerveParser.parse(dir).createSwerveDrive(cfg)` with the static `SwerveParser.createSwerveDrive(dir, cfg)`.

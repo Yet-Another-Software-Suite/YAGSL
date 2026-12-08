@@ -1,6 +1,6 @@
 # 3. Install YAGSL
 
-YAGSL 2027 is built on WPILib 2027 (`2027_alpha7`) and Java 25, and runs on the SystemCore. Install the matching WPILib release first, then create or open your robot project.
+YAGSL 2027 is built on WPILib 2027 and Java 25, and runs on the SystemCore. Install the latest WPILib 2027 release first, then create or open your robot project. YAGSL will move to the full 2027 release when it comes out.
 
 ## Add the YAGSL vendordep
 
@@ -55,7 +55,7 @@ YAGSL does not require any hardware vendor library. It only loads a vendor's cla
 Use the 2027 build of each vendor library. If your configuration names a device whose vendor library is not installed, the project still builds, but the robot program fails at startup when `SwerveParser` tries to create that device.
 
 {% hint style="warning" %}
-The AndyMark library has not published a `2027_alpha7` vendordep yet. Until it does, the `andymarkhexbore_can` encoder cannot be used with YAGSL 2027. Wire the encoder to a SmartIO port or the angle motor controller instead.
+The AndyMark library has not published a 2027 vendordep yet. Until it does, the `andymarkhexbore_can` encoder cannot be used with YAGSL 2027. Wire the encoder to a SmartIO port or the angle motor controller instead.
 {% endhint %}
 
 [Vendordeps and offline install](../reference/vendordep-installation.md#optional-vendor-libraries) lists which vendor library each device type string needs.
