@@ -24,6 +24,23 @@ All PR's should be based off of and merged into `main`.
 
 ## Next release
 
+These changes are on `main` and will be in the next release. To try them now, install the dev build. A new one is built every night when `main` has changed.
+
+| Command framework | YAGSL dev vendordep URL                                       | YAMS dev vendordep URL                                      |
+| ----------------- | ------------------------------------------------------------- | ----------------------------------------------------------- |
+| Commands v2       | `https://cdn.yassrobotics.com/dev/yagsl/yagsl_commands2.json` | `https://cdn.yassrobotics.com/dev/yams/yams_commands2.json` |
+| Commands v3       | `https://cdn.yassrobotics.com/dev/yagsl/yagsl_commands3.json` | `https://cdn.yassrobotics.com/dev/yams/yams_commands3.json` |
+
+1. Run **WPILib: Manage Vendor Libraries**, then **Install new libraries (online)**.
+2. Paste the YAGSL dev URL for your command framework.
+3. Do the same with the YAMS dev URL. A YAGSL dev build can use YAMS changes that are not released yet.
+
+They replace the YAGSL and YAMS vendordeps you have, and show up with **- dev build** at the end of their names. To go back, install the [release URLs](../reference/vendordep-installation.md).
+
+{% hint style="warning" %}
+Only the newest dev build is kept. If a build says it cannot find a dev version of YAGSL or YAMS, install the dev URLs again to get the newest ones. Use a release at competitions.
+{% endhint %}
+
 * Uses YAMS `2026.12.03`.
 * `withTelemetry(name, TelemetryVerbosity)` gives the modules that verbosity and logs the drive, every module and every motor to the DataLog under `Swerve`, the same as a `SwerveDriveTelemetryConfig` with `withDataLogName("Swerve")`. Before, only the drive itself was logged. The examples used a `SwerveDriveTelemetryConfig` at `HIGH`, which left their modules publishing at `LOW`. The examples and docs use this shorter form. A `SwerveDriveTelemetryConfig` still works, for choosing the DataLog name or the fields; its modules publish at `LOW`.
 * **Breaking: `SwerveDriveDevices` is gone.** `SwerveParser.createSwerveDriveDevices(...)`, `SwerveDriveDevices` and `SwerveModuleDevices` were removed. Call `createSwerveDrive(...)` and ask the drive for the vendor objects: `drive.getGyro()` for the gyro, a module's `getAbsoluteEncoder()` for its absolute encoder, and `getDriveMotorController().getMotorController()` or `getAzimuthMotorController().getMotorController()` for its motors. See [Access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
