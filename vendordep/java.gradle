@@ -119,7 +119,7 @@ javadoc {
                 'https://github.wpilib.org/allwpilib/docs/release/java/',
                 'https://codedocs.revrobotics.com/java/',
                 'https://api.ctr-electronics.com/phoenix6/stable/java/',
-                'https://yet-another-software-suite.github.io/YAMS/javadocs/'
+                'https://javadocs.yassrobotics.com/yams/'
         tags 'todo:X"',
                 'apiNote:a:API Note:',
                 'implSpec:a:Implementation Requirements:',

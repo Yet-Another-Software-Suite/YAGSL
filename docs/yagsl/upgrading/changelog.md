@@ -22,7 +22,7 @@ YAGSL repository
 
 All PR's should be based off of and merged into `main`.
 
-## Next release
+## Upcoming changes
 
 These changes are on `main` and will be in the next release. To try them now, install the dev build. A new one is built every night when `main` has changed.
 

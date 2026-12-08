@@ -115,14 +115,9 @@ jobs:
     permissions:
       contents: write
       actions: read
-      pages: write
-      deployments: read
-      id-token: write
     env:
       releaseVersion: ${{ inputs.releaseVersion }}
       workingDirectory: ${{ github.workspace }}/vendordep
-    environment:
-      name: github-pages
     steps:
       - run: git config --global user.name "thenetworkgrinch" && git config --global user.email "thenetworkgrinch@noreply.users.github.com"
 
@@ -196,49 +191,21 @@ jobs:
           done
 
       # Laid out like /srv/maven on the CDN: the maven repo (swervelib/...) and the vendordep JSONs
-      # at the root. publish-maven-cdn uploads it.
+      # at the root, and the javadocs in apidocs/yagsl/, which javadocs.yassrobotics.com serves.
+      # publish-maven-cdn uploads it.
       - name: Stage the CDN upload
         run: |
-          mkdir -p cdn
-          cp -r ${{ env.workingDirectory }}/build/maven/releases/. cdn/
-          cp ${{ env.workingDirectory }}/build/maven/yagsl_commands*.json cdn/
+          maven=${{ env.workingDirectory }}/build/maven
+          mkdir -p cdn/apidocs/yagsl
+          cp -r "$maven/releases/." cdn/
+          cp "$maven"/yagsl_commands*.json cdn/
+          cp -r "$maven/javadocs" cdn/apidocs/yagsl/javadocs
+          find cdn/ -type f -not -path 'cdn/apidocs/*'
 
       - uses: actions/upload-artifact@v7
         with:
           name: maven-cdn
           path: cdn/
-
-      # GitHub Pages hosts the javadocs and, until it is retired for releases, a mirror of the
-      # maven repo and vendordep JSONs.
-      - name: Checkout gh-pages branch
-        uses: actions/checkout@v7
-        with:
-          ref: gh-pages
-          path: gh-pages
-
-      - name: Copy this release into gh-pages
-        run: rsync -r ${{ env.workingDirectory }}/build/maven/ gh-pages/
-
-      - name: Push to gh-pages
-        run: git add . && git commit -m "Automatically add YAGSL version ${{ inputs.releaseVersion }}" && git push
-        working-directory: gh-pages
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload to GitHub Pages
-        uses: actions/upload-pages-artifact@v4
-        with:
-          name: github-pages
-          retention-days: '90'
-          path: gh-pages/
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-
-      - name: Output CDN Tree
-        run: find cdn/ -type f
 
       # Builds the release description: a table of the example projects attached to the release, a
       # "What's new" list of every commit since the previous full (non-prerelease, non-draft)
@@ -392,7 +359,7 @@ jobs:
           pr_branch: "publish_yagsl_commands3_${{ inputs.releaseVersion }}"
         continue-on-error: true
 
-  # Uploads the release (every maven artifact and both vendordep JSONs) to cdn.yassrobotics.com. The
+  # Uploads the release (every maven artifact, both vendordep JSONs and the javadocs) to the CDN. The
   # yams-deploy account only accepts MAVEN_SSH_KEY through `rrsync -wo /srv/maven`: it can write
   # files under /srv/maven, but cannot read them back, run commands or reach anything else. The
   # secrets live in the maven-cloud environment, which only deploys from main.
