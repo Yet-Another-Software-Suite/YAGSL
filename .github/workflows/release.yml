@@ -115,9 +115,14 @@ jobs:
     permissions:
       contents: write
       actions: read
+      pages: write
+      deployments: read
+      id-token: write
     env:
       releaseVersion: ${{ inputs.releaseVersion }}
       workingDirectory: ${{ github.workspace }}/vendordep
+    environment:
+      name: github-pages
     steps:
       - run: git config --global user.name "thenetworkgrinch" && git config --global user.email "thenetworkgrinch@noreply.users.github.com"
 
@@ -191,21 +196,55 @@ jobs:
           done
 
       # Laid out like /srv/maven on the CDN: the maven repo (swervelib/...) and the vendordep JSONs
-      # at the root, and the javadocs in apidocs/yagsl/, which javadocs.yassrobotics.com serves.
-      # publish-maven-cdn uploads it.
+      # at the root. publish-maven-cdn uploads it.
       - name: Stage the CDN upload
         run: |
-          maven=${{ env.workingDirectory }}/build/maven
-          mkdir -p cdn/apidocs/yagsl
-          cp -r "$maven/releases/." cdn/
-          cp "$maven"/yagsl_commands*.json cdn/
-          cp -r "$maven/javadocs" cdn/apidocs/yagsl/javadocs
-          find cdn/ -type f -not -path 'cdn/apidocs/*'
+          mkdir -p cdn
+          cp -r ${{ env.workingDirectory }}/build/maven/releases/. cdn/
+          cp ${{ env.workingDirectory }}/build/maven/yagsl_commands*.json cdn/
+          find cdn/ -type f
 
       - uses: actions/upload-artifact@v7
         with:
           name: maven-cdn
           path: cdn/
+
+      # GitHub Pages only gets the javadocs, which javadocs.yassrobotics.com serves. The rest of
+      # gh-pages (the maven repo and vendordep JSONs of older releases) is never changed again, but
+      # stays deployed for the 2026 vendordeps that still point at it, since a Pages deployment
+      # replaces the whole site.
+      - name: Checkout gh-pages branch
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      # Replaced whole, so pages for removed classes go away.
+      - name: Copy the javadocs into gh-pages
+        run: |
+          rm -rf gh-pages/javadocs
+          cp -r ${{ env.workingDirectory }}/build/maven/javadocs gh-pages/javadocs
+
+      - name: Push to gh-pages
+        run: |
+          git add -A javadocs
+          git diff --cached --quiet || git commit -m "Javadocs for YAGSL version ${{ inputs.releaseVersion }}"
+          git push
+        working-directory: gh-pages
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload to GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages
+          retention-days: '90'
+          path: gh-pages/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
       # Builds the release description: a table of the example projects attached to the release, a
       # "What's new" list of every commit since the previous full (non-prerelease, non-draft)
@@ -359,7 +398,7 @@ jobs:
           pr_branch: "publish_yagsl_commands3_${{ inputs.releaseVersion }}"
         continue-on-error: true
 
-  # Uploads the release (every maven artifact, both vendordep JSONs and the javadocs) to the CDN. The
+  # Uploads the release (every maven artifact and both vendordep JSONs) to cdn.yassrobotics.com. The
   # yams-deploy account only accepts MAVEN_SSH_KEY through `rrsync -wo /srv/maven`: it can write
   # files under /srv/maven, but cannot read them back, run commands or reach anything else. The
   # secrets live in the maven-cloud environment, which only deploys from main.
