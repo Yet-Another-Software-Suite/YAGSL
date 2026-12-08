@@ -68,7 +68,7 @@ Not every vendor can use a bus name:
 * **Thrifty (`nova_*`):** Empty, a bus number, or its `CANPort` name only.
 * **Studica (`navx3_can`):** Empty, a bus number, or its `CANPort` name only.
 * **Redux (`canandgyro_can`, `canandmag_can`):** Empty, a bus number or its `CANPort` name, or a ReduxLib bus string such as `socketcan:can_s1`.
-* **AndyMark (`andymarkhexbore_can`):** `canbus` is not used; the device is created from its CAN ID alone. It doesn't work with YAGSL 2027 yet, because the AndyMark library has no `2027_alpha7` build.
+* **AndyMark (`andymarkhexbore_can`):** `canbus` is not used; the device is created from its CAN ID alone. It doesn't work with YAGSL 2027 yet, because the AndyMark library has no 2027 build yet.
 
 So a SPARK on `can_s1` is `"1"` or `"CAN_S1"`. Giving a REV, Thrifty or Studica device anything other than a bus number or `CANPort` name, such as `"can_s1"` or a CANivore's name, stops the robot program at startup with an `IllegalArgumentException` like:
 

@@ -6,7 +6,7 @@ description: >-
 
 # Upgrading from 2026 to 2027
 
-YAGSL was rewritten for 2027. It used to be a complete swerve library; now it reads your JSON configuration and builds a [YAMS](https://yams.yassrobotics.com) `SwerveDrive`, and YAMS does the driving, odometry, simulation and telemetry. This page takes a project on YAGSL `2026.4.1` (WPILib `2026.2.1`) to YAGSL 2027 on WPILib `2027_alpha7` and the SystemCore. Go through the steps in order.
+YAGSL was rewritten for 2027. It used to be a complete swerve library; now it reads your JSON configuration and builds a [YAMS](https://yams.yassrobotics.com) `SwerveDrive`, and YAMS does the driving, odometry, simulation and telemetry. This page takes a project on YAGSL `2026.4.1` (WPILib `2026.2.1`) to YAGSL 2027 on WPILib 2027 and the SystemCore. Go through the steps in order.
 
 ## Steps
 
@@ -31,11 +31,11 @@ Every module also needs an absolute encoder now: the 2026 `none` encoder is gone
 {% step %}
 ### Move the project to WPILib 2027
 
-Install WPILib `2027_alpha7`, which comes with Java 25. The easiest way to get a 2027 `build.gradle`, `settings.gradle` and `.wpilib/wpilib_preferences.json` is to start from [`example-commands2.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands2.zip) or [`example-commands3.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands3.zip), or to create a new project with WPILib `2027_alpha7`.
+Install the latest WPILib 2027 release, which comes with Java 25. The easiest way to get a 2027 `build.gradle`, `settings.gradle` and `.wpilib/wpilib_preferences.json` is to start from [`example-commands2.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands2.zip) or [`example-commands3.zip`](https://github.com/Yet-Another-Software-Suite/YAGSL/releases/latest/download/example-commands3.zip), or to create a new project with WPILib 2027.
 
 |  | 2026 | 2027 |
 | --- | --- | --- |
-| WPILib | `2026.2.1` | `2027_alpha7` (GradleRIO `2027.0.0-alpha-7`) |
+| WPILib | `2026.2.1` | The latest 2027 release |
 | Robot controller | roboRIO | SystemCore |
 | Java | 17 | 25 |
 | Gradle | 8.10.2 | 9.4.1 |

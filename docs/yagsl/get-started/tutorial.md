@@ -12,7 +12,7 @@ Swerve drives are complicated and will not "just work" on the first try. If you'
 
 ## Prerequisites
 
-* WPILib 2027 (`2027_alpha7`) installed, and a WPILib Java robot project (new or existing) that uses either Commands v2 or Commands v3. YAGSL supports both, see [Install YAGSL](02-install-yagsl.md).
+* The latest WPILib 2027 release installed, and a WPILib Java robot project (new or existing) that uses either Commands v2 or Commands v3. YAGSL supports both, see [Install YAGSL](02-install-yagsl.md).
 * A SystemCore robot controller.
 * Your swerve modules are physically assembled and wired (motors, absolute encoders, gyroscope all on the robot).
 * You know how to deploy code to your robot and open a driver dashboard (Shuffleboard, Elastic, or AdvantageScope).
