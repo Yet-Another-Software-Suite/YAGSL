@@ -103,7 +103,7 @@ Which `_attached` types work depends on the angle motor controller:
 * **TalonFX / TalonFXS:** None. Use a `_can`, `_dio` or `_analog` encoder.
 
 {% hint style="warning" %}
-`andymarkhexbore_can` is still a valid type string, but AndyMark's library has no `2027_alpha7` release yet, so the YAGSL 2027 artifacts are built without its device class and selecting it fails when the drive is created. Wire the encoder to a SmartIO port (`andymarkhexbore_dio` / `andymarkhexbore_analog`) or to the angle motor controller (`andymarkhexbore_attached`) instead.
+`andymarkhexbore_can` is still a valid type string, but AndyMark's library has no 2027 release yet, so the YAGSL 2027 artifacts are built without its device class and selecting it fails when the drive is created. Wire the encoder to a SmartIO port (`andymarkhexbore_dio` / `andymarkhexbore_analog`) or to the angle motor controller (`andymarkhexbore_attached`) instead.
 {% endhint %}
 
 See [Absolute Encoders](../hardware/absolute-encoders.md) for per-device notes and calibration tips.

@@ -61,7 +61,7 @@ If a module spins continuously without settling, try inverting its angle motor b
 | Generic duty-cycle                                                                                          | `dutycycle_attached`       | Plugged into the angle motor controller's duty-cycle port                         |
 
 {% hint style="warning" %}
-`andymarkhexbore_can` is still accepted by the schema, but AndyMark's library has no `2027_alpha7` release yet, so the YAGSL 2027 artifacts are built without its device class and creating the drive with it fails. Use `andymarkhexbore_dio`, `andymarkhexbore_analog` or `andymarkhexbore_attached` for now.
+`andymarkhexbore_can` is still accepted by the schema, but AndyMark's library has no 2027 release yet, so the YAGSL 2027 artifacts are built without its device class and creating the drive with it fails. Use `andymarkhexbore_dio`, `andymarkhexbore_analog` or `andymarkhexbore_attached` for now.
 {% endhint %}
 
 ### Attached encoders
