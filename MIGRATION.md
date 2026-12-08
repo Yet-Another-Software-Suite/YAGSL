@@ -438,7 +438,7 @@ A Commands v3 `Mechanism` has no `periodic()`. Call `updateTelemetry()` from
 | `setMotorIdleMode(boolean)` | Per motor: `module.getDriveMotorController().setZeroPower(MotorMode.BRAKE)` |
 | `setMaximumAttainableSpeeds(...)`, `setMaximumAllowableSpeeds(...)` | `SwerveDriveConfig.withMaximumChassisSpeed(...)`, `withMaximumModuleSpeed(...)` |
 | `getMaximumChassisVelocity()`, `getMaximumChassisAngularVelocity()` | `getConfig().getMaximumChassisLinearVelocity()`, `getMaximumChassisAngularVelocity()`; both `Optional` |
-| `setHeadingCorrection(...)`, `getSwerveController()` | Removed. Use `SwerveInputStream` heading control and `SwerveDriveConfig.withRotationController(...)`. |
+| `setHeadingCorrection(...)`, `getSwerveController()` | Removed; the drive no longer holds its heading on its own. To hold it while the rotation stick is at rest, use `SwerveInputStream.withTranslationOnly(() -> Math.abs(controller.getRightX()) < 0.1)` with `SwerveDriveConfig.withRotationController(...)`. |
 | `setChassisDiscretization(...)` | Set by the parser to 20 ms |
 | `setAngularVelocityCompensation(...)` | `SwerveDriveConfig.withGyroAngularVelocityScaleFactor(double)` |
 | `setCosineCompensator(boolean)` | Per module: `module.getConfig().withCosineCompensation(boolean)` |

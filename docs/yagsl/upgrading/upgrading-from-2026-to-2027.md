@@ -423,6 +423,24 @@ setDefaultCommand(run(() -> drive.setFieldRelativeChassisSpeeds(input.get())));
 
 Heading, aim and translation-only control use the rotation PID from `SwerveDriveConfig.withRotationController(...)`, which replaces `controllerproperties.json`'s `heading` PID, and throw if it isn't set. There's no replacement for the old `SwerveController`'s slew rate limiters.
 
+### Heading correction
+
+`SwerveDrive.setHeadingCorrection(...)` is gone, and the drive no longer holds its heading on its own. In 2026, heading correction kept the robot facing the same way while you drove with the rotation stick at rest.
+
+To get the same behavior, turn on translation-only control whenever the rotation stick is at rest:
+
+```java
+SwerveInputStream input = SwerveInputStream.of(drive, () -> -controller.getLeftY(), () -> -controller.getLeftX())
+    .withControllerRotationAxis(() -> -controller.getRightX())
+    .withDeadband(0.1)
+    // Hold the heading while the rotation stick is at rest.
+    .withTranslationOnly(() -> Math.abs(controller.getRightX()) < 0.1);
+```
+
+* **What it does:** when you let go of the rotation stick, the robot locks the heading it has at that moment and holds it. Move the stick and it spins as usual.
+* **Gains:** it holds the heading with the rotation PID from `SwerveDriveConfig.withRotationController(...)`. The old `heading` gains from `controllerproperties.json` don't carry over, so start from the examples' `kP` of `3`.
+* **One difference:** 2026 only corrected while the robot was moving. This also holds the heading while the robot stands still.
+
 ### Cosine compensation
 
 Cosine compensation slows a module's wheel while the module is still turning toward its angle, by the cosine of how far it has left to turn, so it doesn't push the robot the wrong way. The module files' `useCosineCompensator` is gone. It's one setting for the whole drive now, `cosineCompensation` in `swervedrive.json`, and it's on unless you set it to `false`:
@@ -494,7 +512,7 @@ for (SwerveModule module : drive.getModules()) {
 * `drive(ChassisSpeeds, Translation2d)` → `withCenterOfRotation(...)`
 * `setAngularVelocityCompensation(...)` → `withGyroAngularVelocityScaleFactor(...)`
 * `setModuleStateOptimization(...)` → `withModuleStateOptimization(...)`
-* `setHeadingCorrection(...)` → `withRotationController(...)`, with `SwerveInputStream` heading control
+* `setHeadingCorrection(...)` → `withRotationController(...)`, with `SwerveInputStream.withTranslationOnly(...)`. See [Heading correction](#heading-correction).
 * `setChassisDiscretization(...)`: the parser sets 20 ms
 
 **Set on each motor instead**

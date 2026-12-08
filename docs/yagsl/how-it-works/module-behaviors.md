@@ -36,7 +36,14 @@ for (SwerveModule module : drive.getModules()) {
 
 ## Heading Correction / Heading-Snap Control
 
-Heading correction keeps the robot facing a fixed heading while translating with no rotation input, or snaps to a heading chosen by a second controller axis.
+Heading correction keeps the robot facing a fixed heading while translating with no rotation input, or snaps to a heading chosen by a second controller axis. The drive doesn't do either on its own anymore (2026's `setHeadingCorrection(...)` is gone).
+
+To hold the heading while the rotation stick is at rest, turn on translation-only control while the stick is inside the deadband:
+
+```java
+SwerveInputStream holdingStream = angularVelocityStream.clone()
+    .withTranslationOnly(() -> Math.abs(driver.getRightX()) < 0.1);
+```
 
 Heading control lives in your robot code via `SwerveInputStream` (`yams.commands2.swerve.SwerveInputStream` for Commands v2, `yams.commands3.swerve.SwerveInputStream` for Commands v3), and the PID gains for it are supplied directly in Java through `SwerveDriveConfig.withRotationController(PIDController)`:
 

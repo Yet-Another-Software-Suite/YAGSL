@@ -304,7 +304,7 @@ If you're on old gyro/motor hardware that's no longer supported, budget time to 
 * **Creating the drive** changed from `new SwerveParser(dir).createSwerveDrive(maximumSpeed)` to `SwerveParser.createSwerveDrive(dir, new SwerveDriveConfig()...)`. See [Deploy and Drive](../get-started/05-deploy-and-drive.md).
 * **No odometry thread.** The old drive updated its odometry on its own thread. Now the pose only updates when you call `drive.updateTelemetry()`, so call it every loop.
 * **Maximum speed.** The old `maximumSpeed` argument is gone. YAGSL works out the maximum module speed from the drive motor's free speed and gearing, but doesn't set a maximum chassis speed. Without `SwerveDriveConfig.withMaximumChassisSpeed(...)`, `SwerveInputStream` scales the joysticks to 4 m/s and 1 rotation per second.
-* **Heading correction** was a JSON-configured PID run inside `SwerveDrive.drive()`. It's now built in your code with `SwerveInputStream`, with gains from `SwerveDriveConfig.withRotationController(PIDController)`. See `controllerproperties.json` above.
+* **Heading correction** was a JSON-configured PID run inside `SwerveDrive.drive()`. It's removed, and the drive no longer holds its heading on its own. To hold it while the rotation stick is at rest, use `SwerveInputStream.withTranslationOnly(...)`, with gains from `SwerveDriveConfig.withRotationController(PIDController)`. See [Heading correction](upgrading-from-2026-to-2027.md#heading-correction).
 * **Module encoder auto-synchronization**, `SwerveDrive.setModuleEncoderAutoSynchronize(boolean, double)`, is now set per motor controller with `SmartMotorControllerConfig.withFeedbackSynchronizationThreshold(Angle)`.
 * **`SwerveDrive.pushOffsetsToEncoders()` and `SwerveDrive.restoreInternalOffset()`** are removed. The parser picks external or internal feedback for you. See [Module Behaviors](../how-it-works/module-behaviors.md#offset-offloading-external-vs.-internal-feedback-sensor).
 * **Auto-centering modules** (`SwerveDrive.setAutoCenteringModules`, `SwerveModule.setAntiJitter`), which snapped idle modules back to `0°`, was not carried over. Open an issue if you need it back.
@@ -318,7 +318,7 @@ If you're on old gyro/motor hardware that's no longer supported, budget time to 
 3. Rename `encoder`→`absoluteEncoder` in every module file, add a `channel` (usually `0` if CAN), add `absoluteEncoderInverted: false`.
 4. Update every `type` string to the new `<device>_<connection>` convention. See [Device Type Strings](../reference/json-schema/device-types.md).
 5. Replace `conversionFactors`→`gearing` in `physicalproperties.json`, dropping any `factor` override. Replace `currentLimit`→`statorCurrentLimit`.
-6. Delete `controllerproperties.json`; move any heading-lock behavior into robot code via `SwerveInputStream`.
+6. Delete `controllerproperties.json`; move any heading-lock behavior into robot code via `SwerveInputStream` (see [Heading correction](upgrading-from-2026-to-2027.md#heading-correction)).
 7. Re-tune PIDF from scratch using the new `p`/`i`/`d`/`s`/`v`/`a` shape; old gains don't transfer.
 8. Delete any `rampRate`/`friction`/`robotMass`/`steerRotationalInertia`/ `wheelGripCoefficientOfFriction`/`optimalVoltage` fields. They're ignored now.
 9. Continue with the [2027 migration checklist](schema-changes.md#id-2027-migration-checklist) above.
