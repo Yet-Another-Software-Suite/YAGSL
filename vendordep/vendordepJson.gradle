@@ -18,6 +18,14 @@ import groovy.json.JsonSlurper
 // against locally.
 def baseVendorFile = "yagsl.json"
 
+// Dev builds (dev.yml) set devBuild=true. Their maven repo and vendordep JSONs live in
+// https://cdn.yassrobotics.com/dev/yagsl/, which only ever holds the newest dev build, so they
+// never show up in the release metadata. They keep the release uuid and fileName, so installing one
+// replaces the release and back. A dev build's YAMS requirement points at YAMS's dev build too.
+def devBuild = System.getenv("devBuild") == "true"
+def cdnUrl = devBuild ? "https://cdn.yassrobotics.com/dev/yagsl/" : "https://cdn.yassrobotics.com/"
+def yamsUrl = devBuild ? "https://cdn.yassrobotics.com/dev/yams/" : "https://cdn.yassrobotics.com/"
+
 def vendordepVariants = [
     commands2: [
         taskSuffix        : 'Commands2',
@@ -30,7 +38,7 @@ def vendordepVariants = [
                 uuid           : 'a1051e86-a979-4880-a28b-a0d5362d1d96',
                 errorMessage   : 'YAMS (Commands v2) is required!',
                 offlineFileName: 'yams_commands2.json',
-                onlineUrl      : 'https://cdn.yassrobotics.com/yams_commands2.json',
+                onlineUrl      : "${yamsUrl}yams_commands2.json",
             ],
         ],
         conflictsWith     : 'commands3',
@@ -46,7 +54,7 @@ def vendordepVariants = [
                 uuid           : '9eadd383-6bdc-4107-957a-b50cd3146f17',
                 errorMessage   : 'YAMS (Commands v3) is required!',
                 offlineFileName: 'yams_commands3.json',
-                onlineUrl      : 'https://cdn.yassrobotics.com/yams_commands3.json',
+                onlineUrl      : "${yamsUrl}yams_commands3.json",
             ],
         ],
         conflictsWith     : 'commands2',
@@ -60,6 +68,7 @@ ext.createVendordepJsonTask = { variant ->
         def outFile = file("$releasePath/${variant.fileName}")
         inputs.file(baseVendorFile)
         inputs.property('version', pubVersion)
+        inputs.property('devBuild', devBuild)
         outputs.file(outFile)
 
         // Generate in doLast (not at configuration time) so `clean build` doesn't delete the file
@@ -72,9 +81,10 @@ ext.createVendordepJsonTask = { variant ->
                     .replace('${uuid}', variant.uuid)
             def vendordep = new JsonSlurper().parseText(baseText)
             vendordep.fileName = variant.fileName
-            vendordep.name = variant.name
+            vendordep.name = devBuild ? "${variant.name} - dev build" : variant.name
             vendordep.uuid = variant.uuid
-            vendordep.jsonUrl = "https://cdn.yassrobotics.com/${variant.fileName}"
+            vendordep.mavenUrls = [cdnUrl]
+            vendordep.jsonUrl = "${cdnUrl}${variant.fileName}"
             vendordep.javaDependencies << [
                 groupId   : artifactGroupId,
                 artifactId: "${baseArtifactId}-${variant.javaArtifactSuffix}",
