@@ -196,19 +196,17 @@ jobs:
           done
 
       # Laid out like /srv/maven on the CDN: the maven repo (swervelib/...) and the vendordep JSONs
-      # at the root, and the example projects under yagsl-examples/<version>/ and yagsl-examples/latest/.
-      # publish-maven-cdn uploads it. The config generator's Guided Setup builds a robot project from
-      # yagsl-examples/latest/, which config.yagsl.com serves at /yagsl-examples/.
+      # at the root, and the example projects in yagsl-examples/. publish-maven-cdn uploads it. The CDN
+      # keeps one copy of the examples: each release replaces the last one's. The config generator's
+      # Guided Setup builds a robot project from them, and config.yagsl.com serves them at /yagsl-examples/.
       - name: Stage the CDN upload
         run: |
           mkdir -p cdn
           cp -r ${{ env.workingDirectory }}/build/maven/releases/. cdn/
           cp ${{ env.workingDirectory }}/build/maven/yagsl_commands*.json cdn/
-          for dir in "${{ inputs.releaseVersion }}" latest; do
-            mkdir -p "cdn/yagsl-examples/$dir"
-            cp release-artifacts/example-commands*.zip "cdn/yagsl-examples/$dir/"
-            echo "{\"version\": \"${{ inputs.releaseVersion }}\"}" > "cdn/yagsl-examples/$dir/release.json"
-          done
+          mkdir -p cdn/yagsl-examples
+          cp release-artifacts/example-commands*.zip cdn/yagsl-examples/
+          echo "{\"version\": \"${{ inputs.releaseVersion }}\"}" > cdn/yagsl-examples/release.json
           find cdn/ -type f
 
       - uses: actions/upload-artifact@v7
