@@ -185,7 +185,7 @@ Then tune the azimuth, then the drive. [Practice in simulation](../get-started/p
 * **`modules/azimuth/feedback/p`, `/i`, `/d`** (same as the JSON): Azimuth motor PID (`angle.p`/`i`/`d`).
 * **`modules/azimuth/feedforward/s`, `/v`, `/a`** (same as the JSON): Azimuth motor feedforward (`angle.s`/`v`/`a`).
 * **`autoalign/enabled`** (boolean): Auto-align tuning: drive to `autoalign/setpoint/*` with the drive-to-pose controllers.
-* **`autoalign/setpoint/x`, `/y`, `/rot`** (meters, meters, degrees): Auto-align target pose (field relative, blue origin).
+* **`autoalign/setpoint/x`, `/y`, `/rot`** (meters, meters, degrees): Auto-align target pose (field relative, origin at the center of the field).
 * **`autoalign/translation/p`, `/i`, `/d`** (per meter of error): Translation controller (see [drive to a pose](drive-to-a-pose.md)).
 * **`autoalign/rotation/p`, `/i`, `/d`** (per radian of error): Rotation controller.
 

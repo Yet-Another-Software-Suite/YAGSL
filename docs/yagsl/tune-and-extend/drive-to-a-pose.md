@@ -147,7 +147,7 @@ driverXbox.y().whileTrue(robot.swerve.driveToPose(new Pose2d(3, 3, Rotation2d.fr
 Pass a fixed pose for a known field feature, or a pose computed on the fly (from vision, or the nearest of a set of candidate poses). `driveToPose` doesn't care where the `Pose2d` came from.
 
 {% hint style="info" %}
-The pose is field-relative with the blue-alliance wall as the origin, `0°` facing the red alliance wall, the same convention `SwerveDrive.getPose()`/odometry already use. If you're computing poses per-alliance, flip them yourself for the red alliance; `driveToPose` does not.
+The pose is field-relative, with (0, 0) at the center of the field and `0°` facing the red alliance wall, the same convention `SwerveDrive.getPose()`/odometry already use. If you're computing poses per-alliance, flip them yourself for the red alliance; `driveToPose` does not.
 {% endhint %}
 {% endstep %}
 {% endstepper %}

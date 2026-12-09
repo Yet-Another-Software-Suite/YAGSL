@@ -8,6 +8,10 @@ Code samples default to WPILib Commands v2 (`swervelib.commands2`, `yams.command
 
 * [Tune PIDF gains](tune-pidf-gains.md), including live tuning from a dashboard
 
+## Drive
+
+* [Use heading control](use-heading-control.md): point the right stick where the robot should face
+
 ## Drive autonomously
 
 * [Drive to a pose](drive-to-a-pose.md): a single point-to-point PID move, no path planner needed
