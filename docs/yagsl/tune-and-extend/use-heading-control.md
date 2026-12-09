@@ -41,8 +41,8 @@ private final SwerveInputStream driveHeading =
               () -> -driverXbox.getLeftX(),
               () -> -driverXbox.getRightX())
           .withControllerHeadingAxis(
-              () -> -driverXbox.getRightX() * allianceSign(),
-              () -> -driverXbox.getRightY() * allianceSign())
+              () -> -driverXbox.getRightX(),
+              () -> -driverXbox.getRightY())
           .withHeadingControl(() -> true)
           .withDeadband(0.05)
           .withAllianceRelativeControl();
@@ -56,8 +56,8 @@ In a teleop opmode's constructor:
 XboxController hid = driverXbox.getController();
 driveStream = SwerveInputStream.of(robot.swerve.getDrive(), () -> -hid.getLeftY(), () -> -hid.getLeftX())
     .withControllerHeadingAxis(
-        () -> -hid.getRightX() * allianceSign(),
-        () -> -hid.getRightY() * allianceSign())
+        () -> -hid.getRightX(),
+        () -> -hid.getRightY())
     .withHeadingControl(() -> true)
     .withDeadband(0.05)
     .withAllianceRelativeControl();
@@ -67,23 +67,7 @@ driveStream = SwerveInputStream.of(robot.swerve.getDrive(), () -> -hid.getLeftY(
 
 * Every axis is negated, since Xbox sticks read negative when pushed forward or left.
 * Keep `withDeadband`. With the heading stick centered, the deadband stops the robot from turning. Without one, a centered stick turns the robot to 0°.
-
-**Check it:** the code builds. The next step adds `allianceSign()`.
-{% endstep %}
-
-{% step %}
-### Flip the heading on the red alliance
-
-`withAllianceRelativeControl()` flips the left stick on the red alliance, but not the heading stick. A heading is field relative: 0° always faces the red alliance wall, wherever the field's (0, 0) is. Flip the heading stick yourself, so up still faces away from your driver station:
-
-```java
-private static double allianceSign()
-{
-  return MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.RED ? -1 : 1;
-}
-```
-
-It needs `org.wpilib.driverstation.Alliance` and `org.wpilib.driverstation.MatchState`.
+* `withAllianceRelativeControl()` flips the left stick and the heading stick on the red alliance, so up always faces away from your driver station. A heading is field relative: 0° faces the red alliance wall, wherever the field's (0, 0) is.
 
 **Check it:** the code builds.
 {% endstep %}
@@ -137,7 +121,7 @@ driverXbox.a().onTrue(Commands.runOnce(() -> headingControlEnabled = !headingCon
 ## If it didn't work
 
 * **The robot turns the wrong way, or faces the opposite way:** check `gyroInvert` in [swervedrive.json](../reference/json-schema/swervedrive-json.md), then reset the heading while facing away from your driver station.
-* **Wrong only on the red alliance:** the heading stick isn't flipped. See [Flip the heading on the red alliance](#flip-the-heading-on-the-red-alliance).
+* **Wrong only on the red alliance:** the stream is missing `withAllianceRelativeControl()`.
 * **It overshoots or wobbles around the heading:** lower the rotation controller's kP.
 * **It stops a few degrees short:** raise kP. YAMS stops modules below 0.1 m/s, so a low kP can't close a small gap.
 * **"Attempting to enter HEADING mode without a heading":** the stream has `withHeadingControl` but no `withControllerHeadingAxis` or `withHeading`.

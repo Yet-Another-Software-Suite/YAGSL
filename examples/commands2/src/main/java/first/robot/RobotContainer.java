@@ -16,7 +16,6 @@ import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.command2.button.RobotModeTriggers;
 import org.wpilib.command2.button.Trigger;
 import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchState;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.interpolation.InterpolatingDoubleTreeMap;
@@ -55,14 +54,13 @@ public class RobotContainer
   //  - translation: left stick forward drives away from the driver station, left drives left.
   //  - angular velocity: right stick right spins clockwise (YAMS' positive rotation is counter-clockwise).
   //  - heading: the right stick points the direction to face, so up faces away from the driver station.
-  // Translation is alliance relative (flipped on red) by YAMS; the heading axes are flipped here to match, since a
-  // field relative heading is not.
+  // Translation and the heading stick are alliance relative (flipped on red) by YAMS.
   private final SwerveInputStream driveStream = swerve.getAngularVelocityStream(() -> -driverXbox.getLeftY(),
                                                                                  () -> -driverXbox.getLeftX(),
                                                                                  () -> -driverXbox.getRightX())
                                                        .withControllerHeadingAxis(
-                                                           () -> -driverXbox.getRightX() * allianceSign(),
-                                                           () -> -driverXbox.getRightY() * allianceSign())
+                                                           () -> -driverXbox.getRightX(),
+                                                           () -> -driverXbox.getRightY())
                                                        .withHeadingControl(() -> headingControlEnabled)
                                                        .withDeadband(0.05)
                                                        .withAllianceRelativeControl();
@@ -113,17 +111,6 @@ public class RobotContainer
     driverXbox.x().whileTrue(swerve.driveToPose(new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(180))));
     driverXbox.y().whileTrue(swerve.driveToPoseYAMS(new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(180))));
     driverXbox.menu().and(driverXbox.view()).onTrue(swerve.zeroOdometryHeading());
-  }
-
-  /**
-   * Sign that turns a blue alliance relative input into an alliance relative one: -1 on the red alliance (whose
-   * driver station faces the other way down the field), 1 otherwise.
-   *
-   * @return -1 on the red alliance, 1 otherwise.
-   */
-  private static double allianceSign()
-  {
-    return MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.RED ? -1 : 1;
   }
 
   /**
