@@ -196,12 +196,17 @@ jobs:
           done
 
       # Laid out like /srv/maven on the CDN: the maven repo (swervelib/...) and the vendordep JSONs
-      # at the root. publish-maven-cdn uploads it.
+      # at the root, and the example projects in yagsl-examples/. publish-maven-cdn uploads it. The CDN
+      # keeps one copy of the examples: each release replaces the last one's. The config generator's
+      # Guided Setup builds a robot project from them, and config.yagsl.com serves them at /yagsl-examples/.
       - name: Stage the CDN upload
         run: |
           mkdir -p cdn
           cp -r ${{ env.workingDirectory }}/build/maven/releases/. cdn/
           cp ${{ env.workingDirectory }}/build/maven/yagsl_commands*.json cdn/
+          mkdir -p cdn/yagsl-examples
+          cp release-artifacts/example-commands*.zip cdn/yagsl-examples/
+          echo "{\"version\": \"${{ inputs.releaseVersion }}\"}" > cdn/yagsl-examples/release.json
           find cdn/ -type f
 
       - uses: actions/upload-artifact@v7
@@ -398,8 +403,8 @@ jobs:
           pr_branch: "publish_yagsl_commands3_${{ inputs.releaseVersion }}"
         continue-on-error: true
 
-  # Uploads the release (every maven artifact and both vendordep JSONs) to cdn.yassrobotics.com. The
-  # yams-deploy account only accepts MAVEN_SSH_KEY through `rrsync -wo /srv/maven`: it can write
+  # Uploads the release (every maven artifact, both vendordep JSONs and the example projects) to
+  # cdn.yassrobotics.com. The yams-deploy account only accepts MAVEN_SSH_KEY through `rrsync -wo /srv/maven`: it can write
   # files under /srv/maven, but cannot read them back, run commands or reach anything else. The
   # secrets live in the maven-cloud environment, which only deploys from main.
   # If this job fails, re-run it: the maven-cdn artifact has everything it uploads.
