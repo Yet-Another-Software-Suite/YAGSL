@@ -109,7 +109,6 @@ public class RobotContainer
     // command doesn't fight the tuning command. See the "Live tuning" section of the README.
     RobotModeTriggers.utility().whileTrue(Commands.idle(swerve).withName("Live Tuning"));
     driverXbox.a().onTrue(Commands.runOnce(() -> headingControlEnabled = !headingControlEnabled));
-    driverXbox.b().whileTrue(swerve.sysIdModule("frontleft"));
     driverXbox.x().whileTrue(swerve.driveToPose(new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(180))));
     driverXbox.y().whileTrue(swerve.driveToPoseYAMS(new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(180))));
     driverXbox.menu().and(driverXbox.view()).onTrue(swerve.zeroOdometryHeading());
