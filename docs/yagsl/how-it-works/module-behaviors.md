@@ -4,7 +4,7 @@ description: Module-level control behaviors and why they exist
 
 # Module behaviors
 
-YAMS's `SwerveModule`/`SwerveModuleConfig` provide a handful of behaviors beyond "go to this angle at this speed." This page explains what each one does and why it matters. Where a behavior is configurable, it's noted below. Several of these are currently hardcoded on by `SwerveParser` and are not yet exposed as JSON fields.
+YAMS's `SwerveModule`/`SwerveModuleConfig` provide a handful of behaviors beyond "go to this angle at this speed." This page explains what each one does and why it matters. Where a behavior is configurable, it's noted below. Several of these are hardcoded on by `SwerveParser` and are not yet exposed as JSON fields.
 
 ## Cosine compensation
 
@@ -45,7 +45,7 @@ SwerveInputStream holdingStream = angularVelocityStream.clone()
     .withTranslationOnly(() -> Math.abs(driver.getRightX()) < 0.1);
 ```
 
-Heading control lives in your robot code via `SwerveInputStream` (`yams.commands2.swerve.SwerveInputStream` for Commands v2, `yams.commands3.swerve.SwerveInputStream` for Commands v3), and the PID gains for it are supplied directly in Java through `SwerveDriveConfig.withRotationController(PIDController)`:
+Heading control lives in your robot code through `SwerveInputStream` (`yams.commands2.swerve.SwerveInputStream` for Commands v2, `yams.commands3.swerve.SwerveInputStream` for Commands v3), and the PID gains for it are supplied directly in Java through `SwerveDriveConfig.withRotationController(PIDController)`:
 
 ```java
 var cfg = new SwerveDriveConfig()
@@ -68,13 +68,13 @@ Heading control is composed per `SwerveInputStream`, so you can have several dri
 
 Absolute encoders and the motor controller's internal relative encoder can drift apart over a match (belt slip, CAN dropouts, etc). Auto-synchronization periodically re-zeros the internal encoder against the absolute encoder when the module has been at rest and the two disagree by more than a threshold.
 
-It is configured **per motor controller**, via `SmartMotorControllerConfig.withFeedbackSynchronizationThreshold(Angle)`:
+It is configured **per motor controller**, through `SmartMotorControllerConfig.withFeedbackSynchronizationThreshold(Angle)`:
 
 ```java
 driveConfig.withFeedbackSynchronizationThreshold(Degrees.of(2));
 ```
 
-Note this is currently only supported on REV SPARK-family controllers in YAMS. CTRE TalonFX/TalonFXS wrappers throw if you set this option, since those controllers handle absolute/relative fusion differently.
+This is only supported on REV SPARK-family controllers in YAMS. CTRE TalonFX/TalonFXS wrappers throw if you set this option, since those controllers handle absolute/relative fusion differently.
 
 ## Offset offloading (external or internal feedback sensor)
 

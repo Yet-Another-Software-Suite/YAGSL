@@ -8,7 +8,7 @@ description: How does Swerve Drive work?
 
 ## Tips while building a swerve drive
 
-* Center the gyroscope in the robot, this will help prevent a small drift and ensure more accurate odometry.
+* Center the gyroscope in the robot, this helps prevent a small drift and ensure more accurate odometry.
 * Make sure the magnets (if you're using them) are secured correctly.
 * Set aside time for rework, or keep a spare module during competitions.
 * Programming a Swerve Drive requires you to understand its behavior.
@@ -42,7 +42,7 @@ A swerve drive is composed of
 * [ ] Non-centered gyroscope
 * [ ] Non-square drive train
 
-This is not a complete list and will grow over time.
+This list isn't complete.
 
 ## How a swerve drive works in code
 

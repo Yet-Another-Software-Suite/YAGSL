@@ -4,7 +4,7 @@ description: Your front may not be what you think it is on a robot.
 
 # Verify your module locations
 
-After you have initially configured the robot with YAGSL, test it on blocks to make sure the modules are facing the correct directions while in the air. You may need to [swap the module configurations](the-8-steps.md#how-to-swap-module-configurations) around to ensure they're doing what the robot program thinks they're doing.
+After you have initially configured the robot with YAGSL, test it on blocks to make sure the modules are facing the correct directions while in the air. You may need to [swap the module configurations](the-8-steps.md#how-to-swap-module-configurations) around to ensure they're doing what the robot program tells them to do.
 
 ## Drive straight
 

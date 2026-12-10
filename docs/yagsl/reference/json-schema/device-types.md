@@ -31,7 +31,7 @@ Used in [module json](module-json.md)'s `drive.type` and `angle.type`. Format is
 * **`sparkflex_`** (REVLib): `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion`
 * **`nova_`** (ThriftyLib): `neo`, `neo2`, `neo550`, `vortex`, `pulsar`, `minion`
 
-e.g. `talonfx_krakenx60`, `talonfx_krakenx60foc`, `sparkmax_neo`, `sparkflex_vortex`, `nova_minion`.
+for example, `talonfx_krakenx60`, `talonfx_krakenx60foc`, `sparkmax_neo`, `sparkflex_vortex`, `nova_minion`.
 
 The motor suffix selects the `DCMotor` model used for feedforward and simulation:
 
@@ -56,7 +56,7 @@ A Thrifty Nova also has to be told which motor is plugged into it. YAGSL sets th
 {% endhint %}
 
 {% hint style="warning" %}
-The schema lists the combinations above, but the parser itself splits the string at the `_` and accepts any controller with any motor suffix (e.g. `talonfx_neo` is not rejected). Not every motor is actually usable on every controller family in practice. Stick to combinations [config.yagsl.com](https://config.yagsl.com) offers, or a combination you've confirmed via the controller's own vendor tooling.
+The schema lists the combinations above, but the parser itself splits the string at the `_` and accepts any controller with any motor suffix (for example, `talonfx_neo` is not rejected). Not every motor is actually usable on every controller family in practice. Stick to combinations [config.yagsl.com](https://config.yagsl.com) offers, or a combination you've confirmed through the controller's own vendor tooling.
 {% endhint %}
 
 See [Motor controllers](../hardware/motor-controllers.md) for per-controller notes.

@@ -18,7 +18,7 @@ YAMS stores a maximum module speed, plus an optional maximum chassis speed and t
 
 The maximum speed represents the physical maximum speed of the robot. It is not a "slow mode" throttle (use `SwerveInputStream.withScaleTranslation`/`withScaleRotation`, or scale your controller input directly, for that).
 
-To also cap the chassis as a whole, set it once via `SwerveDriveConfig.withMaximumChassisSpeed(LinearVelocity, AngularVelocity)`:
+To also cap the chassis as a whole, set it once through `SwerveDriveConfig.withMaximumChassisSpeed(LinearVelocity, AngularVelocity)`:
 
 ```java
 var cfg = new SwerveDriveConfig()

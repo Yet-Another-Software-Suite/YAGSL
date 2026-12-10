@@ -6,7 +6,7 @@ description: These usually show up on MAXSwerve robots.
 
 ## NEOs can damage SparkMAX controllers
 
-When a NEO heats up enough from being stalled too long, it will short positive to the sensor cable, sending very high current through the low-current sensor channel and melting the SparkMax PCB. This WILL kill your SparkMAX, and every SparkMAX plugged into your killer NEO.
+When a NEO heats up enough from being stalled too long, it can short positive to the sensor cable, sending very high current through the low-current sensor channel and melting the SparkMax PCB. This WILL kill your SparkMAX, and every SparkMAX plugged into your killer NEO.
 
 This can also kill your laptop if you plug into a powered-on SparkMAX, because the short can extend to the USB port.
 
@@ -22,7 +22,7 @@ The connector between the [SparkMax Absolute Encoder board](https://www.revrobot
 
 The wire should also be tensioned just right. If it's over-tensioned, the wire might not be fully seated in the connector, and the data could be incomplete, corrupted, or unavailable.
 
-## Absolute encoder attached via the SparkMax's duty-cycle port
+## Absolute encoder attached through the SparkMax's duty-cycle port
 
 Is your absolute encoder wired to the SparkMax through its Absolute Encoder board? Then give it an `_attached` type in the module JSON, such as `revthroughbore_attached`. The [absolute encoder reference](../reference/hardware/absolute-encoders.md) lists the type for each device. YAGSL reads it through the angle motor's SparkMax instead of creating a separate device, so `id` and `channel` aren't used.
 
@@ -40,7 +40,7 @@ When the absolute encoder is plugged into the azimuth motor controller (such as 
 * It makes the encoder the SparkMax's closed loop sensor.
 * It applies `absoluteEncoderOffset` as the encoder's zero offset.
 
-You don't need the old "set `factor` to `360`" trick, or any `useExternalFeedbackSensor()` / `useInternalFeedbackSensor()` calls. Just set `absoluteEncoderOffset` in the module JSON, or on [**config.yagsl.com**](https://config.yagsl.com).
+You don't need the old "set `factor` to `360`" trick, or any `useExternalFeedbackSensor()` / `useInternalFeedbackSensor()` calls. Set `absoluteEncoderOffset` in the module JSON, or on [**config.yagsl.com**](https://config.yagsl.com).
 {% endhint %}
 
 {% hint style="info" %}

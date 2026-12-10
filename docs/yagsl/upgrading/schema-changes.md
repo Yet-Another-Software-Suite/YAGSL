@@ -88,7 +88,7 @@ What to change in an existing config:
 * **Redux** (`canandgyro_can`, `canandmag_can`): a ReduxLib bus string such as `"socketcan:can_s1"` still works, but the bus number `"1"` is preferred.
 
 {% hint style="danger" %}
-**The CTRE default bus changed.** In the first 2027 release (`2026.10.08`), a CTRE device with an empty `canbus` was on Phoenix 6's SystemCore default bus, `can_s2`. Since `2026.10.09` it is on `can_s0`, like every other vendor's devices. If your CTRE devices are wired to `can_s2`, set `"canbus": "2"` or they will not be found.
+**The CTRE default bus changed.** In the first 2027 release (`2026.10.08`), a CTRE device with an empty `canbus` was on Phoenix 6's SystemCore default bus, `can_s2`. Since `2026.10.09` it is on `can_s0`, like every other vendor's devices. If your CTRE devices are wired to `can_s2`, set `"canbus": "2"` or they aren't found.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -129,12 +129,12 @@ The JSON files are now read with WPILib's JSON library (avaje-jsonb) instead of 
 
 Between the `2026.4.1` and `2026.8.05` releases, YAGSL was rewritten. It used to be its own swerve library. Now it's a JSON parser that builds a **YAMS** `SwerveDrive`, and the JSON changed to match.
 
-* If your `src/main/deploy/swerve/` folder is older than that, none of its JSON files will read correctly anymore.
+* If your `src/main/deploy/swerve/` folder is older than that, none of its JSON files read correctly.
 * This section lists every field change, to help you port them by hand.
 * For a fresh config, it's easier to regenerate everything at [config.yagsl.com](https://config.yagsl.com).
 
 {% hint style="warning" %}
-This is a breaking change, not an additive one. The parser silently ignores unknown fields, so an old file will "parse" without errors but silently drop every renamed/restructured field, leaving you with defaults you didn't intend. Don't assume an old config "still works" just because it loads without an exception. Diff it against this page.
+This is a breaking change, not an additive one. The parser silently ignores unknown fields, so an old file "parses" without errors but silently drop every renamed/restructured field, leaving you with defaults you didn't intend. Don't assume an old config "still works" just because it loads without an exception. Diff it against this page.
 {% endhint %}
 
 ### `swervedrive.json`
@@ -172,7 +172,7 @@ For example:
 
 The `type` strings changed too. Old bare names became `<device>_<connection>` strings, such as `"pigeon2"` to `"pigeon2_can"`. The original Pigeon (`"pigeon"`) and every NavX or NavX2 type (`"navx"` and its variants) have no new type; see [Hardware support that was dropped](schema-changes.md#hardware-support-that-was-dropped-not-just-renamed). See [Device type strings](../reference/json-schema/device-types.md) for the current, complete list.
 
-### Module JSON (e.g. `frontleft.json`)
+### Module JSON (for example, `frontleft.json`)
 
 * **`encoder: {type, id, canbus}`** → **`absoluteEncoder: {type, id, channel, canbus}`.** Renamed, with a new `channel` field for analog and DIO encoders. The `type` strings changed, such as `"cancoder"` to `"cancoder_can"`. See [Device type strings](../reference/json-schema/device-types.md).
 * **`absoluteEncoderOffset`:** unchanged (degrees).
@@ -336,7 +336,7 @@ If you're on old gyro/motor hardware that's no longer supported, budget time to 
 3. Rename `encoder`→`absoluteEncoder` in every module file, add a `channel` (usually `0` if CAN), add `absoluteEncoderInverted: false`.
 4. Update every `type` string to the new `<device>_<connection>` convention. See [Device type strings](../reference/json-schema/device-types.md).
 5. Replace `conversionFactors`→`gearing` in `physicalproperties.json`, dropping any `factor` override. Replace `currentLimit`→`statorCurrentLimit`.
-6. Delete `controllerproperties.json`; move any heading-lock behavior into robot code via `SwerveInputStream` (see [Heading correction](upgrading-from-2026-to-2027.md#heading-correction)).
+6. Delete `controllerproperties.json`; move any heading-lock behavior into robot code through `SwerveInputStream` (see [Heading correction](upgrading-from-2026-to-2027.md#heading-correction)).
 7. Re-tune PIDF from scratch using the new `p`/`i`/`d`/`s`/`v`/`a` shape; old gains don't transfer.
 8. Delete any `rampRate`/`friction`/`robotMass`/`steerRotationalInertia`/ `wheelGripCoefficientOfFriction`/`optimalVoltage` fields. They're ignored now.
 9. Continue with the [2027 migration checklist](schema-changes.md#id-2027-migration-checklist) above.

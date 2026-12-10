@@ -80,6 +80,6 @@ Encoders with an `_attached`, `_dio` or `_analog` type are not on CAN at all, so
 {% step %}
 ### Verify it
 
-Deploy and check the Driver Station console. A wrong bus doesn't stop the program the way a malformed value does: the device is simply never found, so you get that vendor's usual "device not detected" alerts and a module that doesn't respond. If one module or one vendor's devices are missing, compare its `canbus` against the bus it is physically wired to before looking anywhere else.
+Deploy and check the Driver Station console. A wrong bus doesn't stop the program the way a malformed value does: the device is never found, so you get that vendor's usual "device not detected" alerts and a module that doesn't respond. If one module or one vendor's devices are missing, compare its `canbus` against the bus it is physically wired to before looking anywhere else.
 {% endstep %}
 {% endstepper %}

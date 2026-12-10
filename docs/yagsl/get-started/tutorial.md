@@ -7,7 +7,7 @@ This tutorial takes a team from a bare WPILib project to a driving swerve robot 
 {% endhint %}
 
 {% hint style="warning" %}
-Swerve drives are complicated and will not "just work" on the first try. If you've never brought up a swerve drive before, budget more than one sitting for this because gathering accurate information about your robot and calibrating hardware always takes longer than expected. If you've done this before, expect this tutorial to take about 30 minutes plus PID tuning time.
+Swerve drives are complicated and don't "just work" on the first try. If you've never brought up a swerve drive before, budget more than one sitting for this because gathering accurate information about your robot and calibrating hardware always takes longer than expected. If you've done this before, expect this tutorial to take about 30 minutes plus PID tuning time.
 {% endhint %}
 
 ## Prerequisites

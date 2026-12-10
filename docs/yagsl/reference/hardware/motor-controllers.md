@@ -20,7 +20,7 @@ description: >-
 
 ## Configure a motor
 
-Each module JSON (`frontleft.json`, etc.) has a `drive` and an `angle` motor, both `DeviceJson` objects of the form `"<controller>_<motor>"`:
+Each module JSON (`frontleft.json`, and others) has a `drive` and an `angle` motor, both `DeviceJson` objects of the form `"<controller>_<motor>"`:
 
 ```json
 {
@@ -29,7 +29,7 @@ Each module JSON (`frontleft.json`, etc.) has a `drive` and an `angle` motor, bo
 }
 ```
 
-The `<motor>` suffix tells YAGSL which `DCMotor` model to use for feedforward and simulation characterization (free speed, stall torque, etc.). It must match the physical motor attached to that controller.
+The `<motor>` suffix tells YAGSL which `DCMotor` model to use for feedforward and simulation characterization (free speed, stall torque, and others). It must match the physical motor attached to that controller.
 
 `canbus` is the CAN bus the controller is on: `""` for the SystemCore bus `can_s0`, or the bus number, such as `"1"` for `can_s1`. See [Control system and CAN buses](../json-schema/#control-system-and-can-buses).
 
@@ -59,7 +59,7 @@ TalonFX is the controller for Kraken X44/X60 and (legacy) Falcon 500 motors. Com
 
 * [Kraken product page](https://wcproducts.com/products/kraken)
 * Add `foc` to the motor to drive it with FOC, such as `talonfx_krakenx60foc` or `talonfx_falcon500foc`. FOC needs a [Phoenix Pro](https://v6.docs.ctr-electronics.com/en/latest/docs/licensing/licensing.html) license on the TalonFX. Without `foc`, the TalonFX drives the motor without FOC.
-* Upgradeable/configurable via [Tuner X](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/index.html). Watch the LED status code when debugging. Settings changed in Tuner X are overwritten on startup by YAGSL.
+* Upgradeable/configurable through [Tuner X](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/index.html). Watch the LED status code when debugging. Settings changed in Tuner X are overwritten on startup by YAGSL.
 
 {% hint style="warning" %}
 If running Falcon 500 v2 (effectively discontinued), apply the [Loctite fix](https://content.vexrobotics.com/vexpro/Falcon/217-6515-753-Falcon500-V2-Upgrade.pdf).
@@ -71,7 +71,7 @@ TalonFXS is CTRE's controller for third-party/non-Kraken brushless motors (NEO, 
 
 ## SparkMAX
 
-REV SparkMAX, brushless mode (NEO / NEO 550 / NEO Vortex / Minion / Pulsar via the appropriate `<motor>` suffix).
+REV SparkMAX, brushless mode (NEO / NEO 550 / NEO Vortex / Minion / Pulsar through the appropriate `<motor>` suffix).
 
 * [Product page](https://www.revrobotics.com/rev-11-2158/)
 * Requires the [REV Hardware Client](https://docs.revrobotics.com/rev-hardware-client/gs/install) to test PID, run at a set percentage, and update firmware.

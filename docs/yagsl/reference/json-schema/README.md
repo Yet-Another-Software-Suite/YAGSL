@@ -73,7 +73,7 @@ What each vendor does with a value that is not a bus number or `CANPort` name:
 * **REV (`sparkmax_*`, `sparkflex_*`, `splineencoder_can`):** Rejected. REV devices only accept `""`, a bus number or its `CANPort` name.
 * **ThriftyBot (`nova_*`):** Rejected. Thrifty devices only accept `""`, a bus number or its `CANPort` name.
 
-`canbus` is ignored for devices that aren't on CAN (`systemcore_internal`, `custom`, and `_dio`, `_analog`, and `_attached` absolute encoders). It is currently also ignored by `navx3_can` and `andymarkhexbore_can`, which are always created on their vendor library's default bus.
+`canbus` is ignored for devices that aren't on CAN (`systemcore_internal`, `custom`, and `_dio`, `_analog`, and `_attached` absolute encoders). It is also ignored by `navx3_can` and `andymarkhexbore_can`, which are always created on their vendor library's default bus.
 
 {% hint style="warning" %}
 **Changed in 2027:** a CTRE device with an empty `canbus` is now on `can_s0`, like every other vendor. Before the `canbus` values were unified in `2026.10.09` it ended up on `can_s2`, so a CTRE device wired to `can_s2` now needs `"canbus": "2"`. REV devices no longer accept a port name such as `"can_s1"`; use the bus number `"1"` or the `CANPort` name `"CAN_S1"`.

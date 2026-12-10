@@ -68,7 +68,7 @@ The rotation controller is the same one `SwerveInputStream`'s heading control us
 {% endstep %}
 
 {% step %}
-### Wrap it in a command that knows when to stop
+### Wrap it in a command that ends at the pose
 
 `driveToPose(Pose2d)` never finishes on its own. It keeps correcting toward the target pose until something cancels it, the same way your teleop default command never finishes.
 

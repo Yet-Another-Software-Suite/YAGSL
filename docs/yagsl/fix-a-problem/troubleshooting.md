@@ -57,7 +57,7 @@ Check the config files describe the robot you built: CAN IDs, buses, device type
 
 ## Stage 4: Check the module locations
 
-Check where the code thinks each module is.
+Check where the code places each module.
 
 * Locations and which side is front: [Verify your module locations](verify-module-locations.md)
 
@@ -131,7 +131,7 @@ The [Quick Start Guide](https://config.yagsl.com/guide) takes a robot from a dow
 ### Robot drives slower than it should
 
 * A module running backwards in the spin test: [stage 5](troubleshooting.md#stage-5-check-the-inversions-and-offsets).
-* A gear ratio or wheel diameter that's off, so the robot thinks it's faster than it is: [stage 6](troubleshooting.md#stage-6-check-the-gear-ratios-and-wheel-size).
+* A gear ratio or wheel diameter that's off, so the robot reads faster than it is: [stage 6](troubleshooting.md#stage-6-check-the-gear-ratios-and-wheel-size).
 * Scaling in the drive code, or a maximum speed set too low: [stage 7](troubleshooting.md#stage-7-check-the-code-drives-it-right).
 * Untuned drive gains, or a drive current limit set too low: [stage 8](troubleshooting.md#stage-8-check-the-pid-feedforward-and-current-limits).
 * The wrong drive pinion, a weak battery, or a SystemCore that's nearly out of storage: [stage 1](troubleshooting.md#stage-1-check-its-built-right).

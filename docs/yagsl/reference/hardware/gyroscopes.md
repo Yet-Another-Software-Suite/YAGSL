@@ -202,7 +202,7 @@ In the [config generator](https://config.yagsl.com), pick **USB** as the gyro's 
 
 * [Product page](https://store.ctr-electronics.com/pigeon-2/)
 * [Hardware reference](https://pro.docs.ctr-electronics.com/en/latest/docs/hardware-reference/pigeon2/index.html)
-* Upgradeable via [Tuner X](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/index.html). Pay attention to the LED status code when debugging.
+* Upgradeable through [Tuner X](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/index.html). Pay attention to the LED status code when debugging.
 
 **Checklist**
 

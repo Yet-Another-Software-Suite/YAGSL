@@ -37,7 +37,7 @@ Smart Motor Controllers typically have the following features:
 * [ ] Are connected to a CAN bus. By default that is the SystemCore's `can_s0`, but it could be another SystemCore bus (`can_s1` to `can_s4`), or the name of a [CANivore](https://store.ctr-electronics.com/canivore/) if one is connected and the motor controller supports it.
 * [ ] Rotate the wheel in more than one shaft rotation, proportional to the gears.
 
-All of these need to be set correctly in order to configure a Swerve Module properly. If one of these is not set correctly you might experience behavior that you won't easily be able to identify.
+All of these need to be set correctly to configure a Swerve Module properly. If one of these is not set correctly you might see behavior that's hard to identify.
 
 #### TL;DR
 
@@ -64,7 +64,7 @@ Each module needs an offset so its absolute encoder reads the wheel's direction 
 {% hint style="warning" %}
 The Absolute Encoder offsets determine where the module should point on boot. When modules do not point straight forwards on boot, or after being commanded to go straight, there **IS** an issue with your Absolute Encoder Offsets.
 
-Sometimes if the offset is off just a little bit a module will be dragged, which could **result in penalties**.
+Sometimes if the offset is off just a little bit a module is dragged, which could **result in penalties**.
 {% endhint %}
 
 This offset is the `absoluteEncoderOffset` field in each module's JSON config. See the [JSON Schema reference](../reference/json-schema/module-json.md) for the exact field, and the [inversion how-to](../fix-a-problem/determine-inversion.md) for the practical procedure to find it.
@@ -77,7 +77,7 @@ Depending on your swerve module, your motors and/or absolute encoder may need to
 When the inversion state of your steering/angle/azimuth motor is incorrect, the Swerve Module **WILL** spin out of control when any input is given, and sometimes even at rest.
 {% endhint %}
 
-Inversion is configured per-module via the `inverted.drive` / `inverted.angle` and `absoluteEncoderInverted` fields. See [When to Invert?](../fix-a-problem/determine-inversion.md).
+Inversion is configured per-module through the `inverted.drive` / `inverted.angle` and `absoluteEncoderInverted` fields. See [When to Invert?](../fix-a-problem/determine-inversion.md).
 
 ## Conversion factor and gearing
 
@@ -108,7 +108,7 @@ $$
 All of this is the long way of showing you that math is important, and your gear ratios and wheel diameter are not magic numbers!
 
 {% hint style="warning" %}
-Getting this wrong **COULD** cause the motor to spin out of control, or your odometry will always be slightly off, resulting in more exaggerated motion while driving around.
+Getting this wrong **COULD** cause the motor to spin out of control, or your odometry is always slightly off, resulting in more exaggerated motion while driving around.
 {% endhint %}
 
 Rather than compute a raw conversion factor yourself, the JSON config expresses `gearRatio` and `diameter` directly (per-module override in `modules/<name>.json`, or the shared default in `physicalproperties.json`) and YAMS derives the conversion internally. See the [JSON Schema reference](../reference/json-schema/physicalproperties-json.md) and [Standard conversion factors](../reference/standard-conversion-factors.md) for common COTS module ratios.
