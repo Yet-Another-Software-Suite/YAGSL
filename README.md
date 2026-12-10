@@ -43,6 +43,15 @@ YAGSL is an open-source swerve drive library for FRC, developed by current and f
 
 [Your first swerve robot](https://docs.yagsl.com/get-started/tutorial) walks through each step.
 
+### Nightly dev builds
+
+To try changes that aren't released yet, install a dev URL instead. A new dev build is made every night that `main` has changed.
+
+- Commands v2: `https://cdn.yassrobotics.com/dev/yagsl/yagsl_commands2.json`
+- Commands v3: `https://cdn.yassrobotics.com/dev/yagsl/yagsl_commands3.json`
+
+Only the newest dev build is kept. Use a release at competitions.
+
 ## What it looks like
 
 A Commands v2 subsystem. The [examples](examples/) show both command frameworks.
