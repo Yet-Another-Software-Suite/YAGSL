@@ -74,6 +74,8 @@ Set `gyro.type` to `custom` and YAGSL's parser skips gyro configuration entirely
 
 This is the escape hatch for any gyro the parser doesn't build for you. The example below uses it for a SystemCore that is mounted vertically, since `systemcore_internal` always assumes a SystemCore mounted flat.
 
+For example:
+
 ```json
 {
   "gyro": { "type": "custom", "id": 0, "canbus": "" },
@@ -145,6 +147,8 @@ Because the parser never calls `withGyroInverted()` for a `custom` gyro, a gyro 
 
 `systemcore_internal` uses the IMU built into the SystemCore through WPILib's `org.wpilib.hardware.imu.OnboardIMU`. It needs no vendor library and no wiring, and `id` and `canbus` are ignored.
 
+For example:
+
 ```json
 "gyro": { "type": "systemcore_internal", "id": 0, "canbus": "" }
 ```
@@ -185,6 +189,8 @@ A NavX3 plugged into one of the SystemCore's USB ports instead of the CAN bus. Y
 * [ ] Plug the NavX3 into a SystemCore USB port and note which one.
 
 Set `channel` to that port: `0` for USB0 to `3` for USB3. It defaults to `0`. A port that doesn't exist fails when the drive is created. `id` and `canbus` are ignored.
+
+For example:
 
 ```json
 "gyro": { "type": "navx3_usb", "id": 0, "canbus": "", "channel": 1 }

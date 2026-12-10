@@ -8,6 +8,8 @@ If you're setting up a robot for the first time, use the [Tutorial](../../get-st
 
 ## Directory layout
 
+For example:
+
 ```
 src/main/deploy
 └── swerve
@@ -55,25 +57,21 @@ Moving a 2026 config to YAGSL 2027, or coming from a pre-2026.8.05 `swerve/` dir
 
 YAGSL 2027 runs on the SystemCore, which has several CAN buses of its own (`can_s0` to `can_s4`) and more on an attached Motioncore (`can_d0` to `can_d19`). Every device's `canbus` field is read the same way for every vendor, by `swervelib.core.parser.CANBuses`:
 
-| `canbus` value                                      | CAN bus                                                                |
-| --------------------------------------------------- | ---------------------------------------------------------------------- |
-| `""` (empty or missing)                             | SystemCore `can_s0`                                                    |
-| `"0"` to `"4"`                                      | SystemCore `can_s0` to `can_s4`, so `"1"` is `can_s1`                  |
-| `"5"` to `"24"`                                     | Motioncore `can_d0` to `can_d19`, so `"5"` is `can_d0`                 |
-| `"CAN_S0"` to `"CAN_S4"`, `"CAN_D0"` to `"CAN_D19"` | The same buses by their `CANPort` name, so `"CAN_S1"` is `can_s1`      |
-| any other number                                    | Rejected with `CAN bus <n> does not exist`                             |
-| anything else                                       | Passed to the vendor as is, such as a CANivore's name for CTRE devices |
+* **`""` (empty or missing):** SystemCore `can_s0`
+* **`"0"` to `"4"`:** SystemCore `can_s0` to `can_s4`, so `"1"` is `can_s1`
+* **`"5"` to `"24"`:** Motioncore `can_d0` to `can_d19`, so `"5"` is `can_d0`
+* **`"CAN_S0"` to `"CAN_S4"`, `"CAN_D0"` to `"CAN_D19"`:** The same buses by their `CANPort` name, so `"CAN_S1"` is `can_s1`
+* **any other number:** Rejected with `CAN bus <n> does not exist`
+* **anything else:** Passed to the vendor as is, such as a CANivore's name for CTRE devices
 
 The bus numbers and names follow WPILib's `CANPort` enum, and a name has to be spelled exactly as the enum names it: `"can_s1"` isn't a `CANPort` name, so it counts as anything else. Whitespace around the value is trimmed, and `canbus` is always a JSON **string** (`"1"`, not `1`). For a step by step guide, see [Put devices on a different CAN bus](../../tune-and-extend/choose-a-can-bus.md).
 
 What each vendor does with a value that is not a bus number or `CANPort` name:
 
-| Vendor                                                          | Non-numeric `canbus`                                                             |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| CTRE (`talonfx_*`, `talonfxs_*`, `pigeon2_can`, `cancoder_can`) | Used as the Phoenix 6 `CANBus` name, such as a CANivore's name or serial number. |
-| Redux (`canandgyro_can`, `canandmag_can`)                       | Used as a ReduxLib bus string, such as `"socketcan:can_s1"`.                     |
-| REV (`sparkmax_*`, `sparkflex_*`, `splineencoder_can`)          | Rejected. REV devices only accept `""`, a bus number or its `CANPort` name.      |
-| ThriftyBot (`nova_*`)                                           | Rejected. Thrifty devices only accept `""`, a bus number or its `CANPort` name.  |
+* **CTRE (`talonfx_*`, `talonfxs_*`, `pigeon2_can`, `cancoder_can`):** Used as the Phoenix 6 `CANBus` name, such as a CANivore's name or serial number.
+* **Redux (`canandgyro_can`, `canandmag_can`):** Used as a ReduxLib bus string, such as `"socketcan:can_s1"`.
+* **REV (`sparkmax_*`, `sparkflex_*`, `splineencoder_can`):** Rejected. REV devices only accept `""`, a bus number or its `CANPort` name.
+* **ThriftyBot (`nova_*`):** Rejected. Thrifty devices only accept `""`, a bus number or its `CANPort` name.
 
 `canbus` is ignored for devices that aren't on CAN (`systemcore_internal`, `custom`, and `_dio`, `_analog`, and `_attached` absolute encoders). It is currently also ignored by `navx3_can` and `andymarkhexbore_can`, which are always created on their vendor library's default bus.
 

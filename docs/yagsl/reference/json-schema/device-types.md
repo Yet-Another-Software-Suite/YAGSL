@@ -35,19 +35,17 @@ e.g. `talonfx_krakenx60`, `talonfx_krakenx60foc`, `sparkmax_neo`, `sparkflex_vor
 
 The motor suffix selects the `DCMotor` model used for feedforward and simulation:
 
-| Suffix                | `DCMotor` model                                                           |
-| --------------------- | ------------------------------------------------------------------------- |
-| `neo`, `neo2`         | `DCMotor.getNEO(1)`                                                       |
-| `neo550`              | `DCMotor.getNeo550(1)`                                                    |
-| `vortex`              | `DCMotor.getNeoVortex(1)`                                                 |
-| `minion`              | `DCMotor.getMinion(1)`                                                    |
-| `pulsar`              | ThriftyBot Pulsar (12 V, 3.1 N·m stall, 189 A stall, 7500 RPM free speed) |
-| `krakenx44`           | `DCMotor.getKrakenX44(1)`                                                 |
-| `krakenx60`           | `DCMotor.getKrakenX60(1)`                                                 |
-| `falcon`, `falcon500` | `DCMotor.getFalcon500(1)`                                                 |
-| `krakenx44foc`        | `DCMotor.getKrakenX44Foc(1)`                                              |
-| `krakenx60foc`        | `DCMotor.getKrakenX60Foc(1)`                                              |
-| `falconfoc`, `falcon500foc` | `DCMotor.getFalcon500Foc(1)`                                        |
+* **`neo`, `neo2`:** `DCMotor.getNEO(1)`
+* **`neo550`:** `DCMotor.getNeo550(1)`
+* **`vortex`:** `DCMotor.getNeoVortex(1)`
+* **`minion`:** `DCMotor.getMinion(1)`
+* **`pulsar`:** ThriftyBot Pulsar (12 V, 3.1 N·m stall, 189 A stall, 7500 RPM free speed)
+* **`krakenx44`:** `DCMotor.getKrakenX44(1)`
+* **`krakenx60`:** `DCMotor.getKrakenX60(1)`
+* **`falcon`, `falcon500`:** `DCMotor.getFalcon500(1)`
+* **`krakenx44foc`:** `DCMotor.getKrakenX44Foc(1)`
+* **`krakenx60foc`:** `DCMotor.getKrakenX60Foc(1)`
+* **`falconfoc`, `falcon500foc`:** `DCMotor.getFalcon500Foc(1)`
 
 A TalonFX drives a `foc` motor with FOC (Field Oriented Control), and the others without. FOC gives a Kraken or Falcon more torque and power, and needs a [Phoenix Pro](https://v6.docs.ctr-electronics.com/en/latest/docs/licensing/licensing.html) license on the TalonFX: an unlicensed TalonFX ignores it. In simulation, the FOC motor models the motor as the TalonFX drives it.
 
@@ -72,26 +70,24 @@ Used in [module json](module-json.md)'s `absoluteEncoder.type`. Format is `<enco
 * `_analog`: an analog signal wired to a SystemCore SmartIO port, using `channel`.
 * `_attached`: wired to the data port of the module's **angle** motor controller and read through that controller. Works with SparkMAX, SparkFlex and Thrifty Nova angle motors.
 
-| Type string                | Hardware                                                                                  |
-| -------------------------- | ----------------------------------------------------------------------------------------- |
-| `cancoder_can`             | CTRE CANcoder, over CAN                                                                   |
-| `canandmag_can`            | Redux Canandmag, over CAN                                                                 |
-| `canandmag_dio`            | Redux Canandmag, wired to a SystemCore SmartIO port                                       |
-| `canandmag_attached`       | Redux Canandmag, plugged into the angle motor controller                                  |
-| `revthroughbore_dio`       | REV Through Bore Encoder, wired to a SystemCore SmartIO port                              |
-| `revthroughbore_attached`  | REV Through Bore Encoder, plugged into the angle motor controller                         |
-| `splineencoder_can`        | REV spline encoder, over CAN                                                              |
-| `srxmag_analog`            | CTRE Mag Encoder (SRX Mag), wired to a SystemCore SmartIO port                            |
-| `srxmag_attached`          | CTRE Mag Encoder (SRX Mag), plugged into the angle motor controller                       |
-| `andymarkhexbore_can`      | AndyMark Hex Bore Encoder, over CAN. **Not available in the 2027 builds yet**, see below. |
-| `andymarkhexbore_dio`      | AndyMark Hex Bore Encoder, wired to a SystemCore SmartIO port                             |
-| `andymarkhexbore_analog`   | AndyMark Hex Bore Encoder, wired to a SystemCore SmartIO port as an analog input          |
-| `andymarkhexbore_attached` | AndyMark Hex Bore Encoder, plugged into the angle motor controller                        |
-| `thrifty_analog`           | Thrifty absolute encoder, wired to a SystemCore SmartIO port as an analog input           |
-| `thrifty_attached`         | Thrifty 10 pin absolute encoder, plugged into a Thrifty Nova angle motor controller       |
-| `analog_attached`          | Generic analog encoder (3.3 V on a Spark), plugged into the angle motor controller        |
-| `analog5v_attached`        | Generic 5 V analog encoder, plugged into a SparkMAX/SparkFlex angle motor controller      |
-| `dutycycle_attached`       | Generic duty-cycle encoder, plugged into the angle motor controller                       |
+* **`cancoder_can`:** CTRE CANcoder, over CAN
+* **`canandmag_can`:** Redux Canandmag, over CAN
+* **`canandmag_dio`:** Redux Canandmag, wired to a SystemCore SmartIO port
+* **`canandmag_attached`:** Redux Canandmag, plugged into the angle motor controller
+* **`revthroughbore_dio`:** REV Through Bore Encoder, wired to a SystemCore SmartIO port
+* **`revthroughbore_attached`:** REV Through Bore Encoder, plugged into the angle motor controller
+* **`splineencoder_can`:** REV spline encoder, over CAN
+* **`srxmag_analog`:** CTRE Mag Encoder (SRX Mag), wired to a SystemCore SmartIO port
+* **`srxmag_attached`:** CTRE Mag Encoder (SRX Mag), plugged into the angle motor controller
+* **`andymarkhexbore_can`:** AndyMark Hex Bore Encoder, over CAN. **Not available in the 2027 builds yet**, see below.
+* **`andymarkhexbore_dio`:** AndyMark Hex Bore Encoder, wired to a SystemCore SmartIO port
+* **`andymarkhexbore_analog`:** AndyMark Hex Bore Encoder, wired to a SystemCore SmartIO port as an analog input
+* **`andymarkhexbore_attached`:** AndyMark Hex Bore Encoder, plugged into the angle motor controller
+* **`thrifty_analog`:** Thrifty absolute encoder, wired to a SystemCore SmartIO port as an analog input
+* **`thrifty_attached`:** Thrifty 10 pin absolute encoder, plugged into a Thrifty Nova angle motor controller
+* **`analog_attached`:** Generic analog encoder (3.3 V on a Spark), plugged into the angle motor controller
+* **`analog5v_attached`:** Generic 5 V analog encoder, plugged into a SparkMAX/SparkFlex angle motor controller
+* **`dutycycle_attached`:** Generic duty-cycle encoder, plugged into the angle motor controller
 
 Which `_attached` types work depends on the angle motor controller:
 

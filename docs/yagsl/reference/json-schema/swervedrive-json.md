@@ -2,6 +2,8 @@
 
 Top-level drive configuration. Parsed into `swervelib.core.parser.json.SwerveDriveJson`.
 
+For example:
+
 ```json
 {
   "gyro": {

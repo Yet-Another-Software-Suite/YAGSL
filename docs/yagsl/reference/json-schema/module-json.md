@@ -2,6 +2,8 @@
 
 One file per swerve module (e.g. `frontleft.json`), referenced by name from `swervedrive.json`'s `modules` array. Parsed into `swervelib.core.parser.json.ModuleJson`.
 
+For example:
+
 ```json
 {
   "drive": {

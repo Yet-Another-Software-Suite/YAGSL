@@ -77,6 +77,8 @@ driveStream = SwerveInputStream.of(robot.swerve.getDrive(), () -> -hid.getLeftY(
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 swerve.setDefaultCommand(swerve.driveFieldRelative(driveHeading));
 ```

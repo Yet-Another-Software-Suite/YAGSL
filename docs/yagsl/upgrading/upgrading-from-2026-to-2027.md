@@ -185,6 +185,8 @@ The parser ignores fields it doesn't know. An old file still loads, but every re
 * `invertedIMU` is now `gyroInvert`.
 * New: `gyroAxis`, `"yaw"` (the default), `"pitch"` or `"roll"`, the gyro axis that points up through the robot, for a gyro mounted on its side.
 
+For example:
+
 ```json
 {
   "gyro": { "type": "pigeon2_can", "id": 13, "canbus": "" },
@@ -202,6 +204,8 @@ The parser ignores fields it doesn't know. An old file still loads, but every re
 * New: `absoluteEncoderGearRatio`, default `1`, a reduction between the absolute encoder and the module, for an encoder the module reads itself.
 * `useCosineCompensator` is gone: use `cosineCompensation` in `swervedrive.json`. See [Cosine compensation](#cosine-compensation).
 * `drive`, `angle`, `absoluteEncoderOffset` (degrees), `absoluteEncoderInverted`, `inverted` and `location` (inches) are unchanged, apart from the new type strings.
+
+For example:
 
 ```json
 {
@@ -222,6 +226,8 @@ The parser ignores fields it doesn't know. An old file still loads, but every re
 * `rampRate` and `optimalVoltage` are gone: no ramp or voltage compensation is applied.
 * `friction`, `steerRotationalInertia`, `robotMass` and `wheelGripCoefficientOfFriction` are gone, with the MapleSim simulation they configured.
 
+For example:
+
 ```json
 {
   "gearing": {
@@ -239,6 +245,8 @@ The parser ignores fields it doesn't know. An old file still loads, but every re
 * New: `s`, `v` and `a`, a `SimpleMotorFeedforward` for each motor. When the drive's `v` is `0`, YAGSL works it out from the drive motor's free speed and gearing.
 * New: `pidfproperties_sim.json`, in the same format, replaces this file in simulation.
 
+For example:
+
 ```json
 {
   "drive": { "p": 0, "i": 0, "d": 0, "s": 0, "v": 0, "a": 0 },
@@ -250,14 +258,12 @@ The parser ignores fields it doesn't know. An old file still loads, but every re
 
 In 2026 only CTRE devices read `canbus`. Now every device reads it the same way:
 
-| `canbus` | Bus |
-| --- | --- |
-| `""`, `null` or missing | SystemCore `can_s0` |
-| `"0"` to `"4"` | SystemCore `can_s0` to `can_s4` |
-| `"5"` to `"24"` | Motioncore `can_d0` to `can_d19` |
-| `"CAN_S0"` to `"CAN_S4"`, `"CAN_D0"` to `"CAN_D19"` | The same buses by name |
-| Any other number | An error, for every vendor |
-| Any other string | Passed to the vendor: a CANivore's name for CTRE devices, or a ReduxLib bus string |
+* **`""`, `null` or missing:** SystemCore `can_s0`
+* **`"0"` to `"4"`:** SystemCore `can_s0` to `can_s4`
+* **`"5"` to `"24"`:** Motioncore `can_d0` to `can_d19`
+* **`"CAN_S0"` to `"CAN_S4"`, `"CAN_D0"` to `"CAN_D19"`:** The same buses by name
+* **Any other number:** An error, for every vendor
+* **Any other string:** Passed to the vendor: a CANivore's name for CTRE devices, or a ReduxLib bus string
 
 * CTRE devices with an empty `canbus` are on `can_s0`, not Phoenix 6's SystemCore default `can_s2`. If yours are wired to `can_s2`, set `"canbus": "2"`.
 * REV, ThriftyBot and Studica devices only take a bus number or name.
@@ -278,6 +284,8 @@ See [Put devices on a different CAN bus](../tune-and-extend/choose-a-can-bus.md)
 6. For WPILib, replace `edu.wpi.first.wpilibj2.command` with `org.wpilib.command2`, then `edu.wpi.first.` with `org.wpilib.`.
 
 Everything else in `swervelib` is gone: `SwerveController`, `SwerveDriveTest`, `math`, `imu`, `encoders`, `motors`, `simulation` and `telemetry`.
+
+For example:
 
 ```java
 // Before (2026)
@@ -320,6 +328,8 @@ The others you are likely to meet: `Pose2d.kZero` and `Rotation2d.kZero` become 
 
 The drive is described by a `SwerveDriveConfig`, and the parser fills in the modules, the gyro and the maximum module speed. `createSwerveDrive` is static, and reads the configuration directory itself.
 
+For example:
+
 ```java
 // Before (2026)
 SwerveDriveTelemetry.verbosity = TelemetryVerbosity.HIGH;
@@ -348,6 +358,8 @@ SwerveDrive drive = SwerveParser.createSwerveDrive(directory, cfg);
 
 The 2026 drive updated its odometry on its own thread. Now the pose only updates when you call `updateTelemetry()`, so call it every loop, and `simIterate()` in simulation.
 
+For example:
+
 ```java
 // After (2027), in the drive subsystem
 @Override
@@ -367,6 +379,8 @@ A Commands v3 `Mechanism` has no `periodic()`: call `updateTelemetry()` from `Ro
 
 The driving methods take a `ChassisVelocities`, and open loop driving is gone: both motors always run closed loop.
 
+For example:
+
 ```java
 // Before (2026)
 drive.drive(new Translation2d(x, y), rotation, true, false); // field relative, closed loop
@@ -382,6 +396,8 @@ drive.setRobotRelativeChassisSpeeds(robotRelativeSpeeds);
 ### The gyro
 
 Read the heading from the pose, and set which way the robot faces with the pose instead of a gyro offset. The pose estimator keeps the offset between the gyro and the pose.
+
+For example:
 
 ```java
 // Before (2026)
@@ -400,6 +416,8 @@ drive.zeroOdometryHeading(); // or resetOdometry(pose) to set the whole pose
 ### `SwerveInputStream`
 
 Its configuration methods gained a `with` prefix, and `SwerveDrive.driveFieldOriented(...)` is gone: drive the stream's field relative speeds yourself.
+
+For example:
 
 ```java
 // Before (2026)
@@ -558,6 +576,8 @@ The parser chooses each module's feedback sensor, so these are gone:
 * `isNear(Pose2d, Distance, Angle)` checks the same tolerances.
 * `driveToPoseSetpoint(Pose2d)` returns the speeds toward the pose, for your own command.
 
+For example:
+
 ```java
 driver.a().whileTrue(drive.driveToPose(new Pose2d(2, 4, Rotation2d.ZERO)));
 driver.b().onTrue(drive.driveToPose(new Pose2d(2, 4, Rotation2d.ZERO), Centimeters.of(5), Degrees.of(3)));
@@ -568,6 +588,8 @@ See [Drive to a pose](../tune-and-extend/drive-to-a-pose.md).
 ### The `drive(...)` command
 
 `drive(Supplier<ChassisVelocities>)` is a command that drives with **robot relative** speeds until it's interrupted. `SwerveInputStream.get()` gives **field relative** speeds, so drive a stream with `run(() -> drive.setFieldRelativeChassisSpeeds(stream.get()))`, as the examples do.
+
+For example:
 
 ```java
 autoCommand = drive.drive(() -> new ChassisVelocities(1.0, 0, 0)).withTimeout(2); // forward for 2 s
@@ -596,6 +618,8 @@ drive.setSwerveModuleStates(forward, true);
 
 The drive keeps the vendor objects YAGSL created. `drive.getGyro()` returns the gyro, and each module's `getAbsoluteEncoder()` returns its absolute encoder. Its motor controllers come from `getDriveMotorController().getMotorController()` and `getAzimuthMotorController().getMotorController()`.
 
+For example:
+
 ```java
 SwerveDrive drive = SwerveParser.createSwerveDrive(directory, cfg);
 Pigeon2 pigeon = (Pigeon2) drive.getGyro().orElseThrow();
@@ -607,6 +631,8 @@ See [Access raw hardware devices](../tune-and-extend/access-raw-hardware-devices
 
 `SwerveDriveConfig.withAntiTipping(kP, threshold, maxCorrectionSpeed)` drives the robot back under itself when its pitch or roll, from the gyro, passes the threshold.
 
+For example:
+
 ```java
 cfg.withAntiTipping(MetersPerSecond.of(2), Degrees.of(8), MetersPerSecond.of(1));
 ```
@@ -614,6 +640,8 @@ cfg.withAntiTipping(MetersPerSecond.of(2), Degrees.of(8), MetersPerSecond.of(1))
 ### Heading from a supplier
 
 `SwerveInputStream.withHeading(Supplier<Angle>)` turns the robot to a heading you supply, such as toward a game piece, using the rotation controller. `SwerveInputStream.of(drive, x, y, rotation)` takes the rotation axis in the same call as the translation axes.
+
+For example:
 
 ```java
 SwerveInputStream input = SwerveInputStream.of(drive, () -> -controller.getLeftY(), () -> -controller.getLeftX(), () -> -controller.getRightX())

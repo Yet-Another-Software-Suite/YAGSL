@@ -2,6 +2,8 @@
 
 Default closed-loop PID + feedforward gains shared by every module. Parsed into `swervelib.core.parser.json.PIDFPropertiesJson` (each of `drive`/`angle` is a `swervelib.core.parser.PIDFConfig`).
 
+For example:
+
 ```json
 {
   "drive": {

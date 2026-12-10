@@ -51,6 +51,8 @@ Lock Pose is a special stance where all the wheels point inward into an X format
 
 <figure><img src="../.gitbook/assets/yagsl-lock-pose.png" alt="A robot seen from above with its four wheels turned into an X, each pointing along the line to the center. Arrows push it from the side and from behind. A wheel only rolls along its own direction, so a push from any side runs across at least two wheels and the tires have to slide before the robot moves."><figcaption><p>Lock pose: every wheel points at the center.</p></figcaption></figure>
 
+For example:
+
 ```java
 drive.lockPose();
 ```

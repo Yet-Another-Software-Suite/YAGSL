@@ -14,6 +14,8 @@ YAMS publishes swerve drive and module data to NetworkTables under `Mechanisms/<
 
 <figure><img src="../.gitbook/assets/yagsl-telemetry.png" alt="AdvantageScope with Mechanisms/swerve expanded: .type reads SwerveDrive, then chassis, field, gyro (a Rotation2d) with its value, loopTime, maxModuleVelocity, modules, pose, rotation (a Rotation2d) with its value, and states. gyro/value is graphed on the left axis, rising as the robot turns counterclockwise and wrapping at plus or minus pi radians."><figcaption><p>The Mechanisms/swerve NetworkTables tree as seen in AdvantageScope.</p></figcaption></figure>
 
+For example:
+
 ```
 Mechanisms/swerve/
 ├── .type                   ("SwerveDrive", so a dashboard can recognize the table)
@@ -69,6 +71,8 @@ public enum TelemetryVerbosity {
 | `HIGH`    | `MID`'s, and the gains and setpoints for [live tuning](../tune-and-extend/tune-pidf-gains.md)                                |
 
 `.type` is published at every verbosity. `maxModuleVelocity` is the maximum module speed YAGSL works out from your motors, gearing and wheel size.
+
+For example:
 
 ```java
 var cfg = new SwerveDriveConfig()

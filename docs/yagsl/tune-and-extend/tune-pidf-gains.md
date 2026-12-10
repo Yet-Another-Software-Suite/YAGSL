@@ -67,6 +67,8 @@ Tuning position, like the steering/angle/azimuth motors!
 The schema changed in YAGSL 2026.8.05; `f` and `iz` (integral zone) and the old `output` clamp are gone. Feedforward is now expressed as `s`/`v`/`a` (`kS`/`kV`/`kA`, matching WPILib's `SimpleMotorFeedforward`). See the [schema changes reference](../upgrading/schema-changes.md) if you're migrating an older config by hand.
 {% endhint %}
 
+For example:
+
 ```json
 {
   "drive": {

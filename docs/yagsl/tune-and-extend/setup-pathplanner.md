@@ -50,6 +50,8 @@ This is a **second, separate** description of your robot, apart from YAGSL's `mo
 
 Do this once, in your swerve subsystem's constructor, right after `SwerveParser.createSwerveDrive(...)` returns. After this call, `PathPlannerAuto` commands and GUI-defined paths just work, with no extra wiring per auto.
 
+For example:
+
 ```java
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.config.PIDConstants;

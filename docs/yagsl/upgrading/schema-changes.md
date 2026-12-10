@@ -146,6 +146,8 @@ This is a breaking change, not an additive one. The parser silently ignores unkn
 
 **Old:**
 
+For example:
+
 ```json
 {
   "imu": { "type": "pigeon2", "id": 13, "canbus": "canivore" },
@@ -155,6 +157,8 @@ This is a breaking change, not an additive one. The parser silently ignores unkn
 ```
 
 **New:**
+
+For example:
 
 ```json
 {
@@ -180,6 +184,8 @@ The `type` strings changed too. Old bare names became `<device>_<connection>` st
 
 **Old:**
 
+For example:
+
 ```json
 {
   "drive": { "type": "sparkmax_neo", "id": 4, "canbus": null },
@@ -192,6 +198,8 @@ The `type` strings changed too. Old bare names became `<device>_<connection>` st
 ```
 
 **New:**
+
+For example:
 
 ```json
 {
@@ -215,6 +223,8 @@ The `type` strings changed too. Old bare names became `<device>_<connection>` st
 
 **Old:**
 
+For example:
+
 ```json
 {
   "conversionFactors": {
@@ -229,6 +239,8 @@ The `type` strings changed too. Old bare names became `<device>_<connection>` st
 ```
 
 **New:**
+
+For example:
 
 ```json
 {
@@ -252,6 +264,8 @@ The `type` strings changed too. Old bare names became `<device>_<connection>` st
 
 **Old:**
 
+For example:
+
 ```json
 {
   "drive": { "p": 0.00023, "i": 0.0000002, "d": 1, "f": 0, "iz": 0 },
@@ -260,6 +274,8 @@ The `type` strings changed too. Old bare names became `<device>_<connection>` st
 ```
 
 **New:**
+
+For example:
 
 ```json
 {
@@ -273,6 +289,8 @@ You'll need to re-tune from scratch rather than porting old `p`/`i`/`d` values. 
 ### `controllerproperties.json`: removed entirely
 
 Pre-2026.8.05 YAGSL read a `controllerproperties.json` with an `angleJoystickRadiusDeadband` and a `heading: {p, i, d}` heading-hold PID, used internally by a `swervelib.SwerveController` class to build field-relative driving with heading lock. **Both the file and the class are gone.**
+
+For example:
 
 ```json
 // This file no longer does anything. Delete it.

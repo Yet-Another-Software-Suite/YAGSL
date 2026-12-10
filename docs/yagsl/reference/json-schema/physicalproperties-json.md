@@ -2,6 +2,8 @@
 
 Default gearing and current limits shared by every module, unless a module's own JSON file overrides `gearing`. Parsed into `swervelib.core.parser.json.PhysicalPropertiesJson`.
 
+For example:
+
 ```json
 {
   "gearing": {

@@ -132,6 +132,8 @@ If you'd rather hold at the pose indefinitely (for example while a button is hel
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 driverXbox.y().whileTrue(swerve.driveToPose(new Pose2d(3, 3, Rotation2d.fromDegrees(180))));
 ```

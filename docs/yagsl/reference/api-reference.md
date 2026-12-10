@@ -51,6 +51,8 @@ The `createSwerveDrive` methods are in `swervelib.commands2.SwerveParser` and `s
 
 ### `createSwerveDrive(directory, config)`
 
+For example:
+
 ```java
 SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig config)
 ```
@@ -58,6 +60,8 @@ SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig config)
 Reads the JSON in `directory`, builds the modules and gyro from it, applies them to your `SwerveDriveConfig`, and returns the framework's `SwerveDrive`. Throws `UncheckedIOException` if a file can't be read.
 
 ### `createSwerveDrive(directory, config, motorConfig)`
+
+For example:
 
 ```java
 SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig config,
@@ -67,6 +71,8 @@ SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig config,
 Same as `createSwerveDrive(directory, config)`, but every drive and azimuth motor's config starts from a copy of `motorConfig`, with the JSON's settings applied on top. Use it for settings the JSON doesn't cover, such as `withSimulationPeriod(...)`.
 
 ### `createSwerveDrive(directory, config, driveMotorConfig, azimuthMotorConfig)`
+
+For example:
 
 ```java
 SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig config,
@@ -87,6 +93,8 @@ The `SwerveDrive` keeps the vendor objects YAGSL built. Use them for the rare ve
 See [How to access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
 
 ### `readJson(file, type)`
+
+For example:
 
 ```java
 <T> T readJson(File file, Class<T> type) throws IOException

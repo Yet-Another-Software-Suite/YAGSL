@@ -26,6 +26,8 @@ The wire should also be tensioned just right. If it's over-tensioned, the wire m
 
 Is your absolute encoder wired to the SparkMax through its Absolute Encoder board? Then give it an `_attached` type in the module JSON, such as `revthroughbore_attached`. The [absolute encoder reference](../reference/hardware/absolute-encoders.md) lists the type for each device. YAGSL reads it through the angle motor's SparkMax instead of creating a separate device, so `id` and `channel` aren't used.
 
+For example:
+
 ```json
 {
   "absoluteEncoder": { "type": "revthroughbore_attached", "id": 1, "channel": 0, "canbus": "" }

@@ -31,6 +31,8 @@ Lift the robot or put it on its side, so the wheels spin freely. Look down from 
 * If it **increases**, the absolute encoder is already correct; leave `absoluteEncoderInverted` as `false`.
 * If it **decreases**, set `absoluteEncoderInverted` to `true` for that module. This is rare because most absolute encoders already read CCW+ by default.
 
+For example:
+
 ```json
 {
   "drive": { "type": "sparkmax_neo", "id": 2, "canbus": "" },

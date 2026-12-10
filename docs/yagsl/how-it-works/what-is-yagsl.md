@@ -25,6 +25,8 @@ YAGSL 2027 is built on WPILib 2027 (Java 25) and runs on the SystemCore.
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 // import swervelib.commands2.SwerveParser;
 // import yams.commands2.config.SwerveDriveConfig;

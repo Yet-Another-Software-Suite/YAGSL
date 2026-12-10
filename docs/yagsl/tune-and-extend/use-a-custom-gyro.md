@@ -26,6 +26,8 @@ The examples below construct WPILib's `OnboardIMU` (the SystemCore's built-in IM
 
 In `swervedrive.json`, set the gyro's `type` to `custom`. The `id`/`canbus` fields are unused for a custom gyro (leave them at `0`/`""`), and `gyroAxis` and `gyroInvert` are **also ignored**, which is the part that catches people out. The parser sees `custom` and skips gyro configuration entirely.
 
+For example:
+
 ```json
 {
   "gyro": { "type": "custom", "id": 0, "canbus": "" },
@@ -45,6 +47,8 @@ Because the parser never calls `SwerveDriveConfig.withGyro()` for a `custom` gyr
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 import java.io.File;
 import org.wpilib.command2.SubsystemBase;
@@ -116,6 +120,8 @@ If you forget to call `withGyro()` before `createSwerveDrive()`, YAMS has no att
 ### Handle the heading axis and inversion yourself
 
 Since `gyroAxis` and `gyroInvert` are ignored for a `custom` gyro, set their Java equivalents on the same `SwerveDriveConfig`. Hand YAMS the gyro's attitude untouched and let it do both in one place; don't negate or re-map angles inside your supplier as well, or they get applied twice.
+
+For example:
 
 ```java
 import yams.core.mechanisms.config.enums.GyroAxis;
