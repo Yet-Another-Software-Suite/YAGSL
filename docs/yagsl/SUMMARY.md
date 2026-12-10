@@ -31,6 +31,7 @@
 
 * [All guides](tune-and-extend/how-to.md)
 * [Tune PIDF gains](tune-and-extend/tune-pidf-gains.md)
+* [Use heading control](tune-and-extend/use-heading-control.md)
 * [Drive to a pose](tune-and-extend/drive-to-a-pose.md)
 * [Set up PathPlanner](tune-and-extend/setup-pathplanner.md)
 * [Use a custom gyro](tune-and-extend/use-a-custom-gyro.md)

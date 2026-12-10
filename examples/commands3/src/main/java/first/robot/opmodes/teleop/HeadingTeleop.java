@@ -7,7 +7,6 @@ import org.wpilib.command3.Command;
 import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.command3.button.RobotModeTriggers;
 import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchState;
 import org.wpilib.driverstation.XboxController;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.opmode.OpMode;
@@ -55,10 +54,5 @@ public class HeadingTeleop implements OpMode
 
     RobotModeTriggers.teleop().whileTrue(driveCommand);
     DriverButtons.bind(robot, driverXbox, driveStream);
-  }
-
-  private static boolean isRedAlliance()
-  {
-    return MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.RED;
   }
 }

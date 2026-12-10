@@ -102,7 +102,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
             new PIDConstants(5.0, 0.0, 0.0)   // rotation PID
         ),
         config,
-        // Field origin is always the blue alliance wall, so flip paths when on red.
+        // Field coordinates are the same for both alliances, so flip paths when on red.
         () -> MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.RED,
         this                           // subsystem requirement for the generated commands
     );
