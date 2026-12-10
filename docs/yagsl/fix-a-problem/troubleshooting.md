@@ -18,7 +18,7 @@ Gyroscopes drift. They're sensitive to pressure, and sometimes humidity, and old
 
 ## The stages
 
-Each stage has a section below, with links to the pages that help with it.
+Each stage has its own section on this page, with links to the pages that help with it.
 
 1. [Is it built right?](troubleshooting.md#stage-1-check-its-built-right)
 2. [Do the sensors and motors work?](troubleshooting.md#stage-2-check-the-sensors-and-motors-work)

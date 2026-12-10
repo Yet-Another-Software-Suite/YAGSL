@@ -4,7 +4,7 @@ description: Match what your robot is doing to the page that fixes it.
 
 # Find your problem
 
-Find what your robot is doing below, and start with the page it points to. Several problems can happen at once, so if the first fix doesn't solve it, work down the list.
+Find what your robot is doing on this page, and start with the page it points to. Several problems can happen at once, so if the first fix doesn't solve it, work down the list.
 
 {% hint style="info" %}
 Prefer to work step by step? [Troubleshooting](troubleshooting.md) checks a swerve drive in stages, from the basics up. Most problems come from a step skipped during setup. If you haven't been through [Check and calibrate your hardware](../get-started/04-verify-and-calibrate-hardware.md), do that first: it catches inversions, bad offsets and CAN ID mistakes in a few minutes. For checklists, see [Common build issues](common-build-issues.md) and [Common configuration issues](common-configuration-issues.md).

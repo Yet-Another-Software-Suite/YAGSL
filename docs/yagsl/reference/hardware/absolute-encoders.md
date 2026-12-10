@@ -74,7 +74,7 @@ If a module spins continuously without settling, try inverting its angle motor b
   * Connection: SystemCore SmartIO (analog input)
 * **AndyMark Hex Bore**
   * `type`: `andymarkhexbore_can`
-  * Connection: CAN. _Not available in the 2027 builds yet, see below._
+  * Connection: CAN. _Not available in the 2027 builds yet: see the note after this list._
 * **Spline Encoder**
   * `type`: `splineencoder_can`
   * Connection: CAN (REV); bus number or `CANPort` name only. Requires REVLib.

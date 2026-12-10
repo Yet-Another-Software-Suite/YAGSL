@@ -11,7 +11,7 @@ description: Supported gyroscope/IMU types for swervedrive.json's gyro field
 * the original CTRE **Pigeon** (gen 1)
 * the SPI gyros (**ADXRS450**, **ADIS16448**, **ADIS16470**)
 
-If your gyro isn't in the list below, see [Schema Changes](../../upgrading/schema-changes.md), and use the [`custom` gyro type](gyroscopes.md#custom-gyro) to set it up yourself.
+If your gyro isn't in [Supported gyroscope types](#supported-gyroscope-types), see [Schema Changes](../../upgrading/schema-changes.md), and use the [`custom` gyro type](gyroscopes.md#custom-gyro) to set it up yourself.
 {% endhint %}
 
 ## Gyroscope checklist
@@ -37,7 +37,7 @@ In `swervedrive.json` the gyro is one object plus two drive-wide settings:
 }
 ```
 
-* `gyro.type`: one of the supported types below, formatted `vendor_connection`, or `custom` to configure the gyro yourself (see [Custom gyro](gyroscopes.md#custom-gyro)).
+* `gyro.type`: one of the [supported types](#supported-gyroscope-types), formatted `vendor_connection`, or `custom` to configure the gyro yourself (see [Custom gyro](gyroscopes.md#custom-gyro)).
 * `gyro.id`: CAN ID of the device (ignored where not applicable).
 * `gyro.canbus`: the CAN bus the device is on. Use `""` for the SystemCore bus `can_s0`, or the bus number, such as `"1"` for `can_s1`. A Pigeon 2 also takes a CANivore's name. See [Control system and CAN buses](../json-schema/#control-system-and-can-buses).
 * `gyroAxis`: which axis of the sensor points up through the robot and is read as the heading: `yaw` (default), `pitch`, or `roll`. Only change this if the sensor is mounted on an edge or angle.
@@ -60,7 +60,7 @@ The parser hands YAMS the gyro's full 3D attitude (a `Supplier<Rotation3d>`) unt
 
 The vendor library is loaded by reflection only when your config uses that gyro, so install the one for the gyro you have. See [Vendordep Installation](../vendordep-installation.md).
 
-If you need a gyro not on this list, use the `custom` type below.
+If you need a gyro not on this list, use the [`custom` type](#custom-gyro).
 
 ## Custom gyro
 
@@ -158,7 +158,7 @@ For example:
 * [ ] SystemCore is mounted **flat** (parallel to the ground). The parser always creates the IMU with `MountOrientation.FLAT`.
 * [ ] SystemCore is mounted rigidly and as close to the robot's center as practical.
 
-If your SystemCore is mounted vertically (`MountOrientation.LANDSCAPE` or `PORTRAIT`), create the `OnboardIMU` yourself with a [custom gyro](gyroscopes.md#custom-gyro), as shown above.
+If your SystemCore is mounted vertically (`MountOrientation.LANDSCAPE` or `PORTRAIT`), create the `OnboardIMU` yourself with a [custom gyro](gyroscopes.md#custom-gyro).
 
 ## NavX3-CAN
 

@@ -80,7 +80,7 @@ The rest of the YAMS API also moved (`yams.core.*`, `yams.commands2.*`, `yams.co
 
 What to change in an existing config:
 
-* **CTRE** (`talonfx_*`, `talonfxs_*`, `pigeon2_can`, `cancoder_can`) with `""`, wired to `can_s0`: keep `""`, but see the warning below.
+* **CTRE** (`talonfx_*`, `talonfxs_*`, `pigeon2_can`, `cancoder_can`) with `""`, wired to `can_s0`: keep `""`, but see the following warning.
 * **CTRE** with `""`, wired to `can_s2`: change to `"2"`.
 * **CTRE on a CANivore:** keep the CANivore's name.
 * **REV** (`sparkmax_*`, `sparkflex_*`, `splineencoder_can`): change a port name such as `"can_s1"` to the bus number, `"1"`.
@@ -139,7 +139,7 @@ This is a breaking change, not an additive one. The parser silently ignores unkn
 
 ### `swervedrive.json`
 
-* **`imu: {type, id, canbus}`** → **`gyro: {type, id, canbus}`.** Renamed. The `type` strings changed too, and some gyros were removed. See below.
+* **`imu: {type, id, canbus}`** → **`gyro: {type, id, canbus}`.** Renamed. The `type` strings changed too, and some gyros were removed: see [Gyroscopes](../reference/hardware/gyroscopes.md).
 * **`invertedIMU`** → **`gyroInvert`.** Renamed.
 * **`gyroAxis`** (new, optional): `"yaw"`, `"pitch"` or `"roll"`, default `"yaw"`.
 * **`modules`:** unchanged.
@@ -331,7 +331,7 @@ If you're on old gyro/motor hardware that's no longer supported, budget time to 
 
 ### Pre-2026.8.05 migration checklist
 
-1. Regenerate from [config.yagsl.com](https://config.yagsl.com) if at all possible. It's faster and less error-prone than hand-porting every field above.
+1. Regenerate from [config.yagsl.com](https://config.yagsl.com) if at all possible. It's faster and less error-prone than hand-porting every field on this page.
 2. If hand-porting: rename `imu`→`gyro`, `invertedIMU`→`gyroInvert` in `swervedrive.json`; add `gyroAxis: "yaw"`.
 3. Rename `encoder`→`absoluteEncoder` in every module file, add a `channel` (usually `0` if CAN), add `absoluteEncoderInverted: false`.
 4. Update every `type` string to the new `<device>_<connection>` convention. See [Device type strings](../reference/json-schema/device-types.md).
@@ -339,4 +339,4 @@ If you're on old gyro/motor hardware that's no longer supported, budget time to 
 6. Delete `controllerproperties.json`; move any heading-lock behavior into robot code through `SwerveInputStream` (see [Heading correction](upgrading-from-2026-to-2027.md#heading-correction)).
 7. Re-tune PIDF from scratch using the new `p`/`i`/`d`/`s`/`v`/`a` shape; old gains don't transfer.
 8. Delete any `rampRate`/`friction`/`robotMass`/`steerRotationalInertia`/ `wheelGripCoefficientOfFriction`/`optimalVoltage` fields. They're ignored now.
-9. Continue with the [2027 migration checklist](schema-changes.md#id-2027-migration-checklist) above.
+9. Continue with the [2027 migration checklist](schema-changes.md#id-2027-migration-checklist).

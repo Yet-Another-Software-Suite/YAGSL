@@ -4,7 +4,7 @@ description: Module-level control behaviors and why they exist
 
 # Module behaviors
 
-YAMS's `SwerveModule`/`SwerveModuleConfig` provide a handful of behaviors beyond "go to this angle at this speed." This page explains what each one does and why it matters. Where a behavior is configurable, it's noted below. Several of these are hardcoded on by `SwerveParser` and are not yet exposed as JSON fields.
+YAMS's `SwerveModule`/`SwerveModuleConfig` provide a handful of behaviors beyond "go to this angle at this speed." This page explains what each one does and why it matters. Where a behavior is configurable, its section says how. Several of these are hardcoded on by `SwerveParser` and are not yet exposed as JSON fields.
 
 ## Cosine compensation
 

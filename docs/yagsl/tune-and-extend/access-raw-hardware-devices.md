@@ -10,7 +10,7 @@ description: >-
 Most robot code never needs this page. `SwerveDrive`, `SwerveModule` and YAMS's `SmartMotorController` cover driving, telemetry and almost all motor settings. Reach for the raw objects when you need:
 
 * a vendor-specific method that `SmartMotorController` doesn't have, such as a CTRE `TalonFXConfigurator` option, a REV `SparkMax` signal, or a `CANcoder` setting
-* the real hardware object instead of a wrapper, for something like the gyro's turning rate (see the example below)
+* the real hardware object instead of a wrapper, for something like the gyro's turning rate (see [Example: gyro angular rates for vision](#example-gyro-angular-rates-for-vision))
 {% endhint %}
 
 `SwerveParser.createSwerveDrive(directory, config)` builds every motor controller, absolute encoder and gyro. The `SwerveDrive` it returns keeps them, so you ask the drive for the one you need.

@@ -129,7 +129,7 @@ The full YAMS API reference (all mechanisms, motor controllers, units, and math 
   * `SwerveDriveConfig`: [Commands v2](https://javadocs.yassrobotics.com/yams/yams/commands2/config/SwerveDriveConfig.html), [Commands v3](https://javadocs.yassrobotics.com/yams/yams/commands3/config/SwerveDriveConfig.html), [core](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html)
 
 {% hint style="info" %}
-Only `SwerveParser` and the JSON-file classes under `swervelib.core.parser.json` are YAGSL-specific. If you find yourself calling a method on `SwerveDrive`, `SwerveModule`, `SwerveDriveConfig`, `SwerveModuleConfig`, or `SwerveInputStream`, you're looking at YAMS API. Go to the links above, not the YAGSL source, for the authoritative docs and Javadoc.
+Only `SwerveParser` and the JSON-file classes under `swervelib.core.parser.json` are YAGSL-specific. If you find yourself calling a method on `SwerveDrive`, `SwerveModule`, `SwerveDriveConfig`, `SwerveModuleConfig`, or `SwerveInputStream`, you're looking at YAMS API. Go to the YAMS links on this page, not the YAGSL source, for the authoritative docs and Javadoc.
 {% endhint %}
 
 ## Where to look for what

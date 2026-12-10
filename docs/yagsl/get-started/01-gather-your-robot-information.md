@@ -33,7 +33,7 @@ Measure in CAD if you can, for precision; otherwise, use this technique from Tea
 3. Divide it by two. That is each module's X distance from the robot's center.
 4. Repeat from the left wheel to the right wheel for the Y distance.
 
-For example, 25.5 in from outside to outside with 1.5 in wide wheels is 24 in between the module centers, so each module is 12 in from the center, as in the picture above.
+For example, 25.5 in from outside to outside with 1.5 in wide wheels is 24 in between the module centers, so each module is 12 in from the center, as in the previous picture.
 
 Halving only works when the modules sit evenly around the robot's center, as they do on most robots. If yours don't, measure from the robot's center to each module's center instead.
 

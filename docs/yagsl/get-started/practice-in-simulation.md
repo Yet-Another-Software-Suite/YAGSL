@@ -36,7 +36,7 @@ The motor's position and the absolute encoder should line up exactly, so the abs
 Tune the PID first. Leave `feedforward/v` where it starts: when `drive.v` is `0` in `pidfproperties.json`, YAGSL works out a `v` from the drive motor's free speed and your gearing, so the speed already gets close and P only has to fix what's left.
 
 1. Raise `feedback/p` until the speed gets to the setpoint quickly and holds. Too much P makes the speed shake.
-2. Leave `feedback/i` at `0`. If the speed still stops short, that's `v`'s job, not I's: tune the feedforward below.
+2. Leave `feedback/i` at `0`. If the speed still stops short, that's `v`'s job, not I's: tune the feedforward next.
 
 **For a closer fit, tune the feedforward.** It works out the voltage each speed needs, so the wheels reach their speed sooner and track paths better. Pick one of these ways to do it.
 

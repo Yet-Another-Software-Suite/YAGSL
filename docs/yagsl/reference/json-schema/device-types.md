@@ -56,7 +56,7 @@ A Thrifty Nova also has to be told which motor is plugged into it. YAGSL sets th
 {% endhint %}
 
 {% hint style="warning" %}
-The schema lists the combinations above, but the parser itself splits the string at the `_` and accepts any controller with any motor suffix (for example, `talonfx_neo` is not rejected). Not every motor is actually usable on every controller family in practice. Stick to combinations [config.yagsl.com](https://config.yagsl.com) offers, or a combination you've confirmed through the controller's own vendor tooling.
+The schema lists the combinations in [Motor controllers](#motor-controllers), but the parser itself splits the string at the `_` and accepts any controller with any motor suffix (for example, `talonfx_neo` is not rejected). Not every motor is actually usable on every controller family in practice. Stick to combinations [config.yagsl.com](https://config.yagsl.com) offers, or a combination you've confirmed through the controller's own vendor tooling.
 {% endhint %}
 
 See [Motor controllers](../hardware/motor-controllers.md) for per-controller notes.
@@ -79,7 +79,7 @@ Used in [module json](module-json.md)'s `absoluteEncoder.type`. Format is `<enco
 * **`splineencoder_can`:** REV spline encoder, over CAN
 * **`srxmag_analog`:** CTRE Mag Encoder (SRX Mag), wired to a SystemCore SmartIO port
 * **`srxmag_attached`:** CTRE Mag Encoder (SRX Mag), plugged into the angle motor controller
-* **`andymarkhexbore_can`:** AndyMark Hex Bore Encoder, over CAN. **Not available in the 2027 builds yet**, see below.
+* **`andymarkhexbore_can`:** AndyMark Hex Bore Encoder, over CAN. **Not available in the 2027 builds yet**: see the note after this list.
 * **`andymarkhexbore_dio`:** AndyMark Hex Bore Encoder, wired to a SystemCore SmartIO port
 * **`andymarkhexbore_analog`:** AndyMark Hex Bore Encoder, wired to a SystemCore SmartIO port as an analog input
 * **`andymarkhexbore_attached`:** AndyMark Hex Bore Encoder, plugged into the angle motor controller
