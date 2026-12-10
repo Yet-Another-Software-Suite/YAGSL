@@ -4,7 +4,9 @@ description: How does Swerve Drive work?
 
 # Swerve drive kinematics
 
-<figure><img src="../.gitbook/assets/sim_sample.png" alt=""><figcaption><p>Swerve Drive simulation</p></figcaption></figure>
+How a swerve drive works, and how WPILib describes one in code: the kinematics that turn the robot's speed into each module's speed and angle, and the odometry that tracks where the robot is. It starts with tips for building a swerve drive.
+
+<figure><img src="../.gitbook/assets/sim_sample.png" alt="A simulated swerve robot on a dark field: a square frame with a module at each corner and a green triangle showing which way it faces."><figcaption><p>Swerve Drive simulation</p></figcaption></figure>
 
 ## Tips while building a swerve drive
 

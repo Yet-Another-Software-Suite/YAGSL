@@ -10,7 +10,7 @@ Within each stage, do the fast checks first, such as reading a graph, and the sl
 
 ## Swerve drive diagram
 
-<figure><img src="../.gitbook/assets/devilbots_cropped_swerve_orientation.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/devilbots_cropped_swerve_orientation.png" alt="Top view of a swerve robot with its front at the top, +X forward and +Y to the left. Every wheel points forward, with its bevel gear facing left. Turning the robot counterclockwise increases the gyro's yaw, and turning a module counterclockwise increases its angle motor and absolute encoder readings. In the side view, the drive motor turning counterclockwise, seen from the robot's left side, rolls the wheel forward and increases its drive encoder."><figcaption></figcaption></figure>
 
 {% hint style="danger" %}
 Gyroscopes drift. They're sensitive to pressure, and sometimes humidity, and older ones like the Pigeon 1 and NavX 1 drift the longer they're powered on. If yours drifts, recalibrate it, and zero it at the start of your program.

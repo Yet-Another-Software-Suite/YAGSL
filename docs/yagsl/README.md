@@ -4,7 +4,7 @@ description: Brought to you by Yet Another Generic Swerve Library (YAGSL)
 
 # Welcome to YAGSL
 
-<figure><img src=".gitbook/assets/YAGSL.png" alt=""><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/YAGSL.png" alt="The YAGSL logo"><figcaption></figcaption></figure>
 
 YAGSL is a swerve library developed by current and former BroncBotz mentors for all FRC teams. It reads a JSON description of your swerve drive and builds a [YAMS](https://yams.yamgen.com/) `SwerveDrive` from it: describe your hardware once at [**config.yagsl.com**](https://config.yagsl.com), and drive. See [What is YAGSL?](how-it-works/what-is-yagsl.md) for how the pieces fit together.
 

@@ -4,6 +4,8 @@ description: Telemetry verbosity, simulation, and fusing vision pose estimates
 
 # Telemetry, simulation and vision
 
+The swerve drive YAGSL builds publishes its state for dashboards, simulates itself when the code runs on your computer, and takes vision measurements to correct its pose. This page explains each.
+
 ## Telemetry
 
 YAMS publishes swerve drive and module data to NetworkTables under `Mechanisms/<name>`.

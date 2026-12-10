@@ -4,6 +4,8 @@ description: We make your swerve drive run!
 
 # What is YAGSL?
 
+YAGSL reads JSON files that describe your swerve drive, and builds a YAMS `SwerveDrive` from them. This page explains where it fits in your robot program, what it depends on, and why it exists.
+
 ## Where YAGSL fits in your program
 
 **YAGSL is a thin JSON configuration parser that builds a** [**YAMS**](https://yams.yamgen.com/) **`SwerveDrive`.**

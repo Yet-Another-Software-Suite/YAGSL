@@ -4,6 +4,8 @@ description: These usually show up on MAXSwerve robots.
 
 # Fix common SparkMAX/SparkFlex problems
 
+Problems that only happen with REV SparkMAX and SparkFlex motor controllers, most often on MAXSwerve robots: controllers a NEO damages, absolute encoder wiring and settings, and devices that aren't found on the SystemCore. For problems on any motor controller, see [Find your problem](fix-a-problem.md).
+
 ## NEOs can damage SparkMAX controllers
 
 When a NEO heats up enough from being stalled too long, it can short positive to the sensor cable, sending very high current through the low-current sensor channel and melting the SparkMax PCB. This WILL kill your SparkMAX, and every SparkMAX plugged into your killer NEO.

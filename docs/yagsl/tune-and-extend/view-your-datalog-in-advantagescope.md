@@ -109,15 +109,15 @@ Add a tab to visualize the data:
 
 * **2D Field** tab: drag `Swerve/pose` in to see the robot's recorded path.
 
-<figure><img src="../.gitbook/assets/datalog-1-2d-field.gif" alt=""><figcaption><p>Scrubbing a recorded run's path on the 2D Field tab, fed from Swerve/pose.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/datalog-1-2d-field.gif" alt="AdvantageScope's 2D Field tab showing the robot's recorded path across the field from Swerve/pose, with the timeline being dragged so the robot moves along it."><figcaption><p>Scrubbing a recorded run's path on the 2D Field tab, fed from Swerve/pose.</p></figcaption></figure>
 
 * **Swerve** tab: AdvantageScope's built-in module visualizer. Drag `Swerve/states/current` (and optionally `Swerve/states/desired` and `Swerve/chassis/current`/`desired`) into the **Sources** list to see wheel vectors animate over the timeline.
 
-<figure><img src="../.gitbook/assets/datalog-2-swerve-tab.gif" alt=""><figcaption><p>The Swerve tab replaying recorded module states: translating, then spinning in place.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/datalog-2-swerve-tab.gif" alt="AdvantageScope's Swerve tab replaying the recorded module states: the four wheel arrows point one way while the robot translates, then turn as it spins in place."><figcaption><p>The Swerve tab replaying recorded module states: translating, then spinning in place.</p></figcaption></figure>
 
 * **Line Graph** tab: drag any numeric field to plot it over time. A useful pairing while debugging: each module's `Swerve/modules/<name>/azimuth/rotations/mechanism/position` (the angle motor's own position, in rotations) against `Swerve/modules/<name>/degrees/encoder` (the absolute encoder, in degrees; also in the file as `NT:/Mechanisms/swerve/modules/<name>/encoder`). If the two drift apart over a run, once you account for the units, the angle motor's encoder was seeded from the wrong absolute offset.
 
-<figure><img src="../.gitbook/assets/datalog-3-line-graph.gif" alt=""><figcaption><p>Dragging each module's azimuth position and absolute encoder fields into the Line Graph tab.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/datalog-3-line-graph.gif" alt="Each module's azimuth position and absolute encoder fields being dragged into AdvantageScope's Line Graph tab, where they plot over the run."><figcaption><p>Dragging each module's azimuth position and absolute encoder fields into the Line Graph tab.</p></figcaption></figure>
 
 Scrub the timeline at the top of the window to step through the run, or hit play to watch it back at normal speed.
 

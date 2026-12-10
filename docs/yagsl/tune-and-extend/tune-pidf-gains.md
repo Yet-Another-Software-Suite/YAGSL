@@ -21,7 +21,13 @@ This has been hashed and boiled down to the simplest form like this before:
 
 **Leave `i` at `0`** for both the drive and the angle motor. I keeps pushing after the wheel reaches its target, so it overshoots, and a swerve module doesn't need it: the angle motor needs only P and D, and the drive's feedforward `v` closes the gap I would.
 
-<figure><img src="../.gitbook/assets/pid_explainer.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/pid_explainer.png" alt="A table of how raising each gain changes the response. Raising kP shortens the rise time, adds overshoot, has no clear effect on the settling time and reduces the steady-state error. Raising kI shortens the rise time, adds overshoot, lengthens the settling time and removes the steady-state error. Raising kD has no clear effect on the rise time, reduces overshoot, shortens the settling time and has no clear effect on the steady-state error."><figcaption><p>How raising each gain changes the response.</p></figcaption></figure>
+
+Raising each gain does this:
+
+* **kP:** a faster rise, more overshoot and less steady-state error.
+* **kI:** a faster rise, more overshoot, a longer settling time, and no steady-state error.
+* **kD:** less overshoot and a shorter settling time.
 
 ## Tuning procedure
 
