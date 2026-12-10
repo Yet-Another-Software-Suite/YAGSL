@@ -33,6 +33,8 @@ Every [GitHub release](https://github.com/Yet-Another-Software-Suite/YAGSL/relea
 
 {% tabs %}
 {% tab title="Windows (PowerShell)" %}
+For example:
+
 ```powershell
 Expand-Archive -Path "$HOME\Downloads\2026.10.09-YAGSL-Offline.zip" -DestinationPath "C:\Users\Public\wpilib\2027" -Force
 ```
@@ -81,14 +83,12 @@ The only library YAGSL's vendordep requires is the matching **YAMS** vendordep. 
 
 Hardware vendor libraries are **not** required by the vendordep anymore. YAGSL loads a vendor's device classes by reflection only when your JSON config uses one of that vendor's devices, so you install the libraries for the hardware you actually have:
 
-| Vendor library | Install it if your config uses                                                                           |
-| -------------- | -------------------------------------------------------------------------------------------------------- |
-| REVLib         | `sparkmax_*`, `sparkflex_*`, `splineencoder_can`, or an `_attached` encoder on a Spark                   |
-| CTRE Phoenix 6 | `talonfx_*`, `talonfxs_*`, `pigeon2_can`, `cancoder_can`                                                 |
-| ReduxLib       | `canandgyro_can`, `canandmag_can`                                                                        |
-| ThriftyLib     | `nova_*`, or an `_attached` encoder on a Nova                                                            |
-| StudicaLib     | `navx3_can`, `navx3_usb`                                                                                 |
-| _(none)_       | `systemcore_internal` (WPILib's built in `OnboardIMU`), and `_dio` / `_analog` encoders on SmartIO ports |
+* **REVLib:** `sparkmax_*`, `sparkflex_*`, `splineencoder_can`, or an `_attached` encoder on a Spark
+* **CTRE Phoenix 6:** `talonfx_*`, `talonfxs_*`, `pigeon2_can`, `cancoder_can`
+* **ReduxLib:** `canandgyro_can`, `canandmag_can`
+* **ThriftyLib:** `nova_*`, or an `_attached` encoder on a Nova
+* **StudicaLib:** `navx3_can`, `navx3_usb`
+* **_(none)_:** `systemcore_internal` (WPILib's built in `OnboardIMU`), and `_dio` / `_analog` encoders on SmartIO ports
 
 Phoenix 5 is no longer needed for anything.
 
@@ -97,7 +97,7 @@ If a config uses a device whose vendor library is missing, the project still bui
 {% endhint %}
 
 {% hint style="warning" %}
-**The AndyMark CAN Hex Bore encoder (`andymarkhexbore_can`) is not available in the 2027 builds yet.** AndyMark's library has no 2027 release yet, so YAGSL 2027 is built without its device class. See [Absolute Encoders](hardware/absolute-encoders.md) for what to use instead.
+**The AndyMark CAN Hex Bore encoder (`andymarkhexbore_can`) is not available in the 2027 builds yet.** AndyMark's library has no 2027 release yet, so YAGSL 2027 is built without its device class. See [Absolute encoders](hardware/absolute-encoders.md) for what to use instead.
 {% endhint %}
 
 Use the 2027 release of each vendor library, installed from the vendor's own vendordep URL or the WPILib Vendor Dependencies panel. See the [WPILib guide to installing 3rd-party libraries](https://docs.wpilib.org/en/stable/docs/software/vscode-overview/3rd-party-libraries.html#installing-libraries).

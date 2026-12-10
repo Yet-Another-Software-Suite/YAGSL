@@ -2,7 +2,9 @@
 description: Telemetry verbosity, simulation, and fusing vision pose estimates
 ---
 
-# Telemetry, Simulation & Vision
+# Telemetry, simulation and vision
+
+The swerve drive YAGSL builds publishes its state for dashboards, simulates itself when the code runs on your computer, and takes vision measurements to correct its pose. This page explains each.
 
 ## Telemetry
 
@@ -13,6 +15,8 @@ YAMS publishes swerve drive and module data to NetworkTables under `Mechanisms/<
 * Every field is also saved to a WPILib DataLog. See [How to view your DataLog in AdvantageScope](../tune-and-extend/view-your-datalog-in-advantagescope.md) to look at a run afterwards.
 
 <figure><img src="../.gitbook/assets/yagsl-telemetry.png" alt="AdvantageScope with Mechanisms/swerve expanded: .type reads SwerveDrive, then chassis, field, gyro (a Rotation2d) with its value, loopTime, maxModuleVelocity, modules, pose, rotation (a Rotation2d) with its value, and states. gyro/value is graphed on the left axis, rising as the robot turns counterclockwise and wrapping at plus or minus pi radians."><figcaption><p>The Mechanisms/swerve NetworkTables tree as seen in AdvantageScope.</p></figcaption></figure>
+
+For example:
 
 ```
 Mechanisms/swerve/
@@ -70,6 +74,8 @@ public enum TelemetryVerbosity {
 
 `.type` is published at every verbosity. `maxModuleVelocity` is the maximum module speed YAGSL works out from your motors, gearing and wheel size.
 
+For example:
+
 ```java
 var cfg = new SwerveDriveConfig()
     .withSubsystem(this) // .withMechanism(this) for Commands v3
@@ -86,9 +92,9 @@ Telemetry is only published while your code calls `drive.updateTelemetry()` ever
 Higher telemetry verbosity can induce some lag on the robot and slow down loop cycle times. Be deliberate about what you choose, especially in competition.
 {% endhint %}
 
-### Reading module telemetry while bringing up a robot
+### Read module telemetry while bringing up a robot
 
-The most useful pair of values while bringing up a new robot are `modules/<name>/encoder` (the raw absolute encoder, in degrees) and `modules/<name>/azimuth/mechanism/position` (the angle mechanism's position as the motor controller sees it, in rotations):
+The most useful pair of values while bringing up a new robot are `modules/<name>/encoder` (the raw absolute encoder, in degrees) and `modules/<name>/azimuth/mechanism/position` (the angle mechanism's position as the motor controller reads it, in rotations):
 
 * If the absolute encoder decreases while the module is rotated counter-clockwise (should be CCW+), set `absoluteEncoderInverted` for that module.
 * If the drive or angle motor's telemetry decreases when it should be increasing (or vice versa), invert that motor in `inverted.drive`/`inverted.angle`.
@@ -134,7 +140,7 @@ For more on WPILib's simulation framework generally:
 
 {% embed url="https://docs.wpilib.org/en/stable/docs/software/wpilib-tools/robot-simulation/introduction.html" %}
 
-## Vision Odometry
+## Vision odometry
 
 YAMS's `SwerveDrive` maintains a `SwerveDrivePoseEstimator` internally, and extends its vision-fusion API directly onto `SwerveDrive` so you don't need to construct or manage your own estimator:
 

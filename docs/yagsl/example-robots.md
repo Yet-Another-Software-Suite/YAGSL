@@ -2,7 +2,7 @@
 icon: folder-open
 ---
 
-# Example Robots
+# Example robots
 
 YAGSL's repository has two complete robot projects under [`examples/`](https://github.com/Yet-Another-Software-Suite/YAGSL/tree/main/examples), one for each command framework. Each one runs in simulation, so you can drive a swerve robot and try live tuning without a robot.
 

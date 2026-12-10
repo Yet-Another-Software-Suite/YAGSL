@@ -18,7 +18,7 @@ If your gears are grinding on the ground but not while on blocks, and your wheel
 If you invert incorrectly, your modules or robot may spin "out of control." If nothing here resolves it, see [The 8 steps](the-8-steps.md).
 {% endhint %}
 
-All of the telemetry referenced below lives under `Mechanisms/swerve` in NetworkTables. See [Telemetry, Simulation & Vision](../how-it-works/telemetry-and-vision.md) for the full tree.
+All of the telemetry referenced below lives under `Mechanisms/swerve` in NetworkTables. See [Telemetry, simulation and vision](../how-it-works/telemetry-and-vision.md) for the full tree.
 
 {% stepper %}
 {% step %}
@@ -30,6 +30,8 @@ Lift the robot or put it on its side, so the wheels spin freely. Look down from 
 
 * If it **increases**, the absolute encoder is already correct; leave `absoluteEncoderInverted` as `false`.
 * If it **decreases**, set `absoluteEncoderInverted` to `true` for that module. This is rare because most absolute encoders already read CCW+ by default.
+
+For example:
 
 ```json
 {
@@ -79,7 +81,7 @@ Re-run this check after updating to YAGSL 2027, especially with a Redux Canandgy
 {% step %}
 ### Spin test: catch drive motor inversion and module swaps
 
-Still with the robot lifted off the ground, deploy code and drive with a joystick input that commands pure rotation (e.g. hold the rotation stick fully to one side). Watch the robot against AdvantageScope's Swerve widget (top-down view; see [Set up AdvantageScope](../tune-and-extend/set-up-advantagescope.md)) and compare:
+Still with the robot lifted off the ground, deploy code and drive with a joystick input that commands pure rotation (for example, hold the rotation stick fully to one side). Watch the robot against AdvantageScope's Swerve widget (top-down view; see [Set up AdvantageScope](../tune-and-extend/set-up-advantagescope.md)) and compare:
 
 <figure><img src="../.gitbook/assets/yagsl-spin-test.gif" alt="An animation of three robots seen from above, commanded to spin counterclockwise. The first spins cleanly counterclockwise with every wheel pushing the same way around: correct. The second has one wheel pushing against the others, so it spins slowly and wobbles: invert that module&#x27;s drive motor. The third spins clockwise: check for a diagonal module swap first."><figcaption><p>What the spin test can look like.</p></figcaption></figure>
 

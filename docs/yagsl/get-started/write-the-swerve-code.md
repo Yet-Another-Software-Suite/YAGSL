@@ -6,6 +6,8 @@ Wire YAGSL into your robot code. `SwerveParser` reads your `swerve/base` config 
 
 {% tabs %}
 {% tab title="Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.subsystems.swervedrive;
 
@@ -198,6 +200,8 @@ The drive publishes its telemetry under `Mechanisms/swerve`, which the next step
 
 {% tabs %}
 {% tab title="Commands v2" %}
+The complete file:
+
 ```java
 package first.robot;
 

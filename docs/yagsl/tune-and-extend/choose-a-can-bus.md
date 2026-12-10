@@ -18,14 +18,12 @@ The SystemCore has several CAN buses, not just one. So every CAN device in your 
 
 <figure><img src="../.gitbook/assets/yagsl-can-buses.png" alt="Three groups of buses. SystemCore: can_s0 is an empty canbus or 0, then can_s1 to can_s4 are 1 to 4. Motioncore: can_d0 is 5, can_d1 is 6, up to can_d19 which is 24. CANivore: its name, for example canivore. An empty canbus is can_s0 for every vendor, a number outside 0 to 24 stops the program at startup, and any other text goes to the vendor as is."><figcaption><p>Which canbus value means which bus.</p></figcaption></figure>
 
-| `canbus` value            | Bus                                                                |
-| ------------------------- | ------------------------------------------------------------------ |
-| `""` (or left out)        | SystemCore `can_s0`                                                |
-| `"0"` to `"4"`            | SystemCore `can_s0` to `can_s4`                                    |
-| `"5"` to `"24"`           | Motioncore `can_d0` to `can_d19`                                   |
-| `"CAN_S0"` to `"CAN_S4"`  | SystemCore `can_s0` to `can_s4`, by WPILib's `CANPort` name        |
-| `"CAN_D0"` to `"CAN_D19"` | Motioncore `can_d0` to `can_d19`, by WPILib's `CANPort` name       |
-| Any other text            | Passed to the vendor as is, for example a CANivore's name for CTRE |
+* **`""` (or left out):** SystemCore `can_s0`
+* **`"0"` to `"4"`:** SystemCore `can_s0` to `can_s4`
+* **`"5"` to `"24"`:** Motioncore `can_d0` to `can_d19`
+* **`"CAN_S0"` to `"CAN_S4"`:** SystemCore `can_s0` to `can_s4`, by WPILib's `CANPort` name
+* **`"CAN_D0"` to `"CAN_D19"`:** Motioncore `can_d0` to `can_d19`, by WPILib's `CANPort` name
+* **Any other text:** Passed to the vendor as is, for example a CANivore's name for CTRE
 
 So a device on `can_s1` gets `"canbus": "1"` or `"canbus": "CAN_S1"`, and the first Motioncore bus, `can_d0`, is `"5"` or `"CAN_D0"`. A name has to be spelled exactly as the `CANPort` enum names it, in capitals: `"can_s1"` isn't a `CANPort` name, so it goes to the vendor as is. A number outside 0 to 24 stops the robot program at startup with `CAN bus <n> does not exist`.
 {% endstep %}
@@ -82,6 +80,6 @@ Encoders with an `_attached`, `_dio` or `_analog` type are not on CAN at all, so
 {% step %}
 ### Verify it
 
-Deploy and check the Driver Station console. A wrong bus doesn't stop the program the way a malformed value does: the device is simply never found, so you get that vendor's usual "device not detected" alerts and a module that doesn't respond. If one module or one vendor's devices are missing, compare its `canbus` against the bus it is physically wired to before looking anywhere else.
+Deploy and check the Driver Station console. A wrong bus doesn't stop the program the way a malformed value does: the device is never found, so you get that vendor's usual "device not detected" alerts and a module that doesn't respond. If one module or one vendor's devices are missing, compare its `canbus` against the bus it is physically wired to before looking anywhere else.
 {% endstep %}
 {% endstepper %}

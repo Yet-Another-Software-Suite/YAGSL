@@ -4,13 +4,13 @@ description: >-
   motors
 ---
 
-# Motor Controllers
+# Motor controllers
 
 {% hint style="danger" %}
 **TalonSRX and brushed SparkMAX are no longer supported.** The pre-2026.8.05 `talonsrx` and `sparkmax_brushed` types have been removed. YAGSL now only drives brushless motors through YAMS's `SmartMotorController` abstraction. See [Schema Changes](../../upgrading/schema-changes.md).
 {% endhint %}
 
-## Motor Checklist
+## Motor checklist
 
 * [ ] All motors spin counterclockwise positive (CCW+); document any inversions required to achieve that.
 * [ ] Motor is updated to the latest firmware.
@@ -18,9 +18,9 @@ description: >-
 * [ ] Wheels are aligned forwards with all bevels facing the same way before first enable.
 * [ ] PID is tuned. See [Tune PIDF Gains](../../tune-and-extend/tune-pidf-gains.md).
 
-## Configuring a motor
+## Configure a motor
 
-Each module JSON (`frontleft.json`, etc.) has a `drive` and an `angle` motor, both `DeviceJson` objects of the form `"<controller>_<motor>"`:
+Each module JSON (`frontleft.json`, and others) has a `drive` and an `angle` motor, both `DeviceJson` objects of the form `"<controller>_<motor>"`:
 
 ```json
 {
@@ -29,7 +29,7 @@ Each module JSON (`frontleft.json`, etc.) has a `drive` and an `angle` motor, bo
 }
 ```
 
-The `<motor>` suffix tells YAGSL which `DCMotor` model to use for feedforward and simulation characterization (free speed, stall torque, etc.). It must match the physical motor attached to that controller.
+The `<motor>` suffix tells YAGSL which `DCMotor` model to use for feedforward and simulation characterization (free speed, stall torque, and others). It must match the physical motor attached to that controller.
 
 `canbus` is the CAN bus the controller is on: `""` for the SystemCore bus `can_s0`, or the bus number, such as `"1"` for `can_s1`. See [Control system and CAN buses](../json-schema/#control-system-and-can-buses).
 
@@ -59,7 +59,7 @@ TalonFX is the controller for Kraken X44/X60 and (legacy) Falcon 500 motors. Com
 
 * [Kraken product page](https://wcproducts.com/products/kraken)
 * Add `foc` to the motor to drive it with FOC, such as `talonfx_krakenx60foc` or `talonfx_falcon500foc`. FOC needs a [Phoenix Pro](https://v6.docs.ctr-electronics.com/en/latest/docs/licensing/licensing.html) license on the TalonFX. Without `foc`, the TalonFX drives the motor without FOC.
-* Upgradeable/configurable via [Tuner X](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/index.html). Watch the LED status code when debugging. Settings changed in Tuner X are overwritten on startup by YAGSL.
+* Upgradeable/configurable through [Tuner X](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/index.html). Watch the LED status code when debugging. Settings changed in Tuner X are overwritten on startup by YAGSL.
 
 {% hint style="warning" %}
 If running Falcon 500 v2 (effectively discontinued), apply the [Loctite fix](https://content.vexrobotics.com/vexpro/Falcon/217-6515-753-Falcon500-V2-Upgrade.pdf).
@@ -71,7 +71,7 @@ TalonFXS is CTRE's controller for third-party/non-Kraken brushless motors (NEO, 
 
 ## SparkMAX
 
-REV SparkMAX, brushless mode (NEO / NEO 550 / NEO Vortex / Minion / Pulsar via the appropriate `<motor>` suffix).
+REV SparkMAX, brushless mode (NEO / NEO 550 / NEO Vortex / Minion / Pulsar through the appropriate `<motor>` suffix).
 
 * [Product page](https://www.revrobotics.com/rev-11-2158/)
 * Requires the [REV Hardware Client](https://docs.revrobotics.com/rev-hardware-client/gs/install) to test PID, run at a set percentage, and update firmware.
@@ -96,7 +96,7 @@ REV SparkFlex, brushless mode (same motor suffixes as SparkMAX, primarily used w
 * [Product page](https://www.revrobotics.com/next-generation-spark-neo/)
 * Same [REV Hardware Client](https://docs.revrobotics.com/rev-hardware-client-2) workflow and startup-disconnect caveat as SparkMAX.
 
-Both Spark controllers can read an absolute encoder plugged into their data port (the `_attached` encoder types). See [Absolute Encoders](absolute-encoders.md#attached-encoders). `canbus` must be `""` or a bus number. Port names such as `"can_s1"` aren't accepted anymore.
+Both Spark controllers can read an absolute encoder plugged into their data port (the `_attached` encoder types). See [Absolute encoders](absolute-encoders.md#attached-encoders). `canbus` must be `""` or a bus number. Port names such as `"can_s1"` aren't accepted anymore.
 
 ## Thrifty Nova
 
@@ -104,7 +104,7 @@ ThriftyBot Nova, supported again in 2027 through YAMS's `NovaWrapper`. Requires 
 
 * `type` is `nova_<motor>`. YAGSL configures the Nova's own motor type from the suffix: `MINION` for `nova_minion`, `PULSAR` for `nova_pulsar`, and `NEO` for every other suffix.
 * `canbus` must be `""` (for `can_s0`) or a bus number. Anything else is rejected with an error that lists the bus numbers.
-* A Nova angle motor can read an absolute encoder plugged into its data port, including the Thrifty 10 pin encoder (`thrifty_attached`). It does not support `analog5v_attached`. See [Absolute Encoders](absolute-encoders.md#attached-encoders).
+* A Nova angle motor can read an absolute encoder plugged into its data port, including the Thrifty 10 pin encoder (`thrifty_attached`). It does not support `analog5v_attached`. See [Absolute encoders](absolute-encoders.md#attached-encoders).
 
 **Checklist**
 

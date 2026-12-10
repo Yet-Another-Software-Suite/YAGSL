@@ -17,7 +17,7 @@ Label each motor controller, encoder and the gyroscope with its type, CAN ID (or
 <figure><img src="../.gitbook/assets/yagsl-label-devices.png" alt="A robot from above with four modules, each tagged with its drive, angle and encoder IDs, and the gyro in the middle. Beside it, the front left module&#x27;s three labels: FL drive, sparkflex_vortex, ID 2, canbus 1; FL angle, sparkmax_neo550, ID 1, canbus 1; FL absolute encoder, cancoder_can, ID 10, empty canbus. Every CAN ID must be unique on its bus and not shared with other devices such as the power hub."><figcaption><p>Label every device with its type, ID and bus.</p></figcaption></figure>
 
 {% hint style="danger" %}
-Make sure every CAN ID is unique across your entire robot, and that each device's CAN bus in your config matches the SystemCore bus it is actually wired to (an empty `canbus` means `can_s0`). A known failure mode: if a SparkMAX shares a CAN ID with your REV Power Distribution Hub, the SparkMAX simply won't move, with no obvious error.
+Make sure every CAN ID is unique across your entire robot, and that each device's CAN bus in your config matches the SystemCore bus it is actually wired to (an empty `canbus` means `can_s0`). A known failure mode: if a SparkMAX shares a CAN ID with your REV Power Distribution Hub, the SparkMAX won't move, with no obvious error.
 {% endhint %}
 {% endstep %}
 

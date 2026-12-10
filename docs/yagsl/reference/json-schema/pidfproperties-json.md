@@ -2,6 +2,8 @@
 
 Default closed-loop PID + feedforward gains shared by every module. Parsed into `swervelib.core.parser.json.PIDFPropertiesJson` (each of `drive`/`angle` is a `swervelib.core.parser.PIDFConfig`).
 
+An example `pidfproperties.json`:
+
 ```json
 {
   "drive": {
@@ -30,7 +32,7 @@ Both `drive` and `angle` are required top-level keys.
 
 ## `pidfproperties_sim.json`
 
-Optional. If present, `SwerveParser` uses it instead of `pidfproperties.json` whenever `RobotBase.isSimulation()` is `true`. It has the same shape as above. Use it to tune simulation gains separately from your real robot's gains, without needing to swap files by hand.
+Optional. If present, `SwerveParser` uses it instead of `pidfproperties.json` whenever `RobotBase.isSimulation()` is `true`. It has the same shape as `pidfproperties.json`. Use it to tune simulation gains separately from your real robot's gains, without needing to swap files by hand.
 
 {% hint style="warning" %}
 There is no more `f` (feedforward) or `iz` (integral zone) field, and no more `output` min/max clamp object. Gains are now expressed as plain PID plus a `SimpleMotorFeedforward`-style `s`/`v`/`a`. See [Schema Changes](../../upgrading/schema-changes.md).

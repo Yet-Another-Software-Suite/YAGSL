@@ -11,16 +11,16 @@ description: Supported gyroscope/IMU types for swervedrive.json's gyro field
 * the original CTRE **Pigeon** (gen 1)
 * the SPI gyros (**ADXRS450**, **ADIS16448**, **ADIS16470**)
 
-If your gyro isn't in the list below, see [Schema Changes](../../upgrading/schema-changes.md), and use the [`custom` gyro type](gyroscopes.md#custom-gyro) to set it up yourself.
+If your gyro isn't in [Supported gyroscope types](#supported-gyroscope-types), see [Schema Changes](../../upgrading/schema-changes.md), and use the [`custom` gyro type](gyroscopes.md#custom-gyro) to set it up yourself.
 {% endhint %}
 
-## Gyroscope Checklist
+## Gyroscope checklist
 
 * [ ] Gyroscope readings increase when rotated counter-clockwise (CCW+).
 * [ ] Yaw reading is the robot heading.
 * [ ] Gyroscope `0°` is the desired robot "front".
 
-## Configuring the gyro
+## Configure the gyro
 
 In `swervedrive.json` the gyro is one object plus two drive-wide settings:
 
@@ -37,7 +37,7 @@ In `swervedrive.json` the gyro is one object plus two drive-wide settings:
 }
 ```
 
-* `gyro.type`: one of the supported types below, formatted `vendor_connection`, or `custom` to configure the gyro yourself (see [Custom Gyro](gyroscopes.md#custom-gyro)).
+* `gyro.type`: one of the [supported types](#supported-gyroscope-types), formatted `vendor_connection`, or `custom` to configure the gyro yourself (see [Custom gyro](gyroscopes.md#custom-gyro)).
 * `gyro.id`: CAN ID of the device (ignored where not applicable).
 * `gyro.canbus`: the CAN bus the device is on. Use `""` for the SystemCore bus `can_s0`, or the bus number, such as `"1"` for `can_s1`. A Pigeon 2 also takes a CANivore's name. See [Control system and CAN buses](../json-schema/#control-system-and-can-buses).
 * `gyroAxis`: which axis of the sensor points up through the robot and is read as the heading: `yaw` (default), `pitch`, or `roll`. Only change this if the sensor is mounted on an edge or angle.
@@ -60,9 +60,9 @@ The parser hands YAMS the gyro's full 3D attitude (a `Supplier<Rotation3d>`) unt
 
 The vendor library is loaded by reflection only when your config uses that gyro, so install the one for the gyro you have. See [Vendordep Installation](../vendordep-installation.md).
 
-If you need a gyro not on this list, use the `custom` type below.
+If you need a gyro not on this list, use the [`custom` type](#custom-gyro).
 
-## Custom Gyro
+## Custom gyro
 
 {% hint style="info" %}
 This is the reference summary. For a full walkthrough see [How to use a custom gyro](../../tune-and-extend/use-a-custom-gyro.md).
@@ -73,6 +73,8 @@ Set `gyro.type` to `custom` and YAGSL's parser skips gyro configuration entirely
 `withGyro()` takes a `Supplier<Rotation3d>`: the gyro's full attitude, not just a heading angle. Most vendor gyros and WPILib's `OnboardIMU` have a `getRotation3d()` you can pass directly. `withRotation(...)` is the same method under another name.
 
 This is the escape hatch for any gyro the parser doesn't build for you. The example below uses it for a SystemCore that is mounted vertically, since `systemcore_internal` always assumes a SystemCore mounted flat.
+
+For example:
 
 ```json
 {
@@ -145,6 +147,8 @@ Because the parser never calls `withGyroInverted()` for a `custom` gyro, a gyro 
 
 `systemcore_internal` uses the IMU built into the SystemCore through WPILib's `org.wpilib.hardware.imu.OnboardIMU`. It needs no vendor library and no wiring, and `id` and `canbus` are ignored.
 
+For example:
+
 ```json
 "gyro": { "type": "systemcore_internal", "id": 0, "canbus": "" }
 ```
@@ -154,7 +158,7 @@ Because the parser never calls `withGyroInverted()` for a `custom` gyro, a gyro 
 * [ ] SystemCore is mounted **flat** (parallel to the ground). The parser always creates the IMU with `MountOrientation.FLAT`.
 * [ ] SystemCore is mounted rigidly and as close to the robot's center as practical.
 
-If your SystemCore is mounted vertically (`MountOrientation.LANDSCAPE` or `PORTRAIT`), create the `OnboardIMU` yourself with a [custom gyro](gyroscopes.md#custom-gyro), as shown above.
+If your SystemCore is mounted vertically (`MountOrientation.LANDSCAPE` or `PORTRAIT`), create the `OnboardIMU` yourself with a [custom gyro](gyroscopes.md#custom-gyro).
 
 ## NavX3-CAN
 
@@ -186,6 +190,8 @@ A NavX3 plugged into one of the SystemCore's USB ports instead of the CAN bus. Y
 
 Set `channel` to that port: `0` for USB0 to `3` for USB3. It defaults to `0`. A port that doesn't exist fails when the drive is created. `id` and `canbus` are ignored.
 
+For example:
+
 ```json
 "gyro": { "type": "navx3_usb", "id": 0, "canbus": "", "channel": 1 }
 ```
@@ -196,7 +202,7 @@ In the [config generator](https://config.yagsl.com), pick **USB** as the gyro's 
 
 * [Product page](https://store.ctr-electronics.com/pigeon-2/)
 * [Hardware reference](https://pro.docs.ctr-electronics.com/en/latest/docs/hardware-reference/pigeon2/index.html)
-* Upgradeable via [Tuner X](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/index.html). Pay attention to the LED status code when debugging.
+* Upgradeable through [Tuner X](https://v6.docs.ctr-electronics.com/en/latest/docs/tuner/index.html). Pay attention to the LED status code when debugging.
 
 **Checklist**
 

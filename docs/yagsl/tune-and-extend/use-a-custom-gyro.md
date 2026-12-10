@@ -24,7 +24,9 @@ The examples below construct WPILib's `OnboardIMU` (the SystemCore's built-in IM
 {% step %}
 ### Set `gyro.type` to `custom`
 
-In `swervedrive.json`, set the gyro's `type` to `custom`. The `id`/`canbus` fields are unused for a custom gyro (leave them at `0`/`""`), and `gyroAxis` and `gyroInvert` are **also ignored**, which is the part that catches people out. The parser sees `custom` and skips gyro configuration entirely.
+In `swervedrive.json`, set the gyro's `type` to `custom`. The `id`/`canbus` fields are unused for a custom gyro (leave them at `0`/`""`), and `gyroAxis` and `gyroInvert` are **also ignored**, which is the part that catches people out. The parser reads `custom` and skips gyro configuration entirely.
+
+For example:
 
 ```json
 {
@@ -45,6 +47,8 @@ Because the parser never calls `SwerveDriveConfig.withGyro()` for a `custom` gyr
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 import java.io.File;
 import org.wpilib.command2.SubsystemBase;
@@ -117,6 +121,8 @@ If you forget to call `withGyro()` before `createSwerveDrive()`, YAMS has no att
 
 Since `gyroAxis` and `gyroInvert` are ignored for a `custom` gyro, set their Java equivalents on the same `SwerveDriveConfig`. Hand YAMS the gyro's attitude untouched and let it do both in one place; don't negate or re-map angles inside your supplier as well, or they get applied twice.
 
+For example:
+
 ```java
 import yams.core.mechanisms.config.enums.GyroAxis;
 
@@ -136,7 +142,7 @@ import yams.core.mechanisms.config.enums.GyroAxis;
 {% step %}
 ### Verify it
 
-Follow the normal [gyro CCW+ check](../fix-a-problem/determine-inversion.md#confirm-the-gyro-reads-ccw). `Mechanisms/swerve/gyro` in NetworkTables still populates and behaves exactly like a parser-built gyro, since YAMS only ever sees a `Supplier<Rotation3d>` regardless of where it came from. If it increases while the robot rotates counter-clockwise, you're done; if not, flip `withGyroInverted(...)` from step 3 rather than `gyroInvert` in the JSON (which, again, is ignored).
+Follow the normal [gyro CCW+ check](../fix-a-problem/determine-inversion.md#confirm-the-gyro-reads-ccw). `Mechanisms/swerve/gyro` in NetworkTables still populates and behaves exactly like a parser-built gyro, since YAMS only ever gets a `Supplier<Rotation3d>` regardless of where it came from. If it increases while the robot rotates counter-clockwise, you're done; if not, flip `withGyroInverted(...)` from step 3 rather than `gyroInvert` in the JSON (which, again, is ignored).
 
 In your own code, read the robot's attitude back with `drive.getGyroRotation3d()`, which has the axis, inversion and offset applied. For just the heading, use `drive.getGyroRotation3d().toRotation2d()`. (`SwerveDrive.getGyroAngle()` no longer exists.)
 

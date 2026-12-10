@@ -64,11 +64,11 @@ If a `driveToPose` command runs without both controllers set, YAMS throws a `Swe
 YAMS stops any module asked to go slower than 0.1 m/s (its default module velocity deadband). So if the rotation gain is too low, the robot stops a few degrees short of the heading you asked for and can't close the gap. At `kP = 3`, that gap is under 4.5 degrees.
 {% endhint %}
 
-The rotation controller is the same one `SwerveInputStream`'s heading control uses (see [Heading Correction](../how-it-works/module-behaviors.md#heading-correction-heading-snap-control)). If you've already tuned heading control, you have a reasonable starting point for `driveToPose` too. Both controllers can be tuned live from a dashboard, see [live tuning](tune-pidf-gains.md#live-tuning).
+The rotation controller is the same one `SwerveInputStream`'s heading control uses (see [Heading Correction](../how-it-works/module-behaviors.md#heading-correction-and-heading-snap-control)). If you've already tuned heading control, you have a reasonable starting point for `driveToPose` too. Both controllers can be tuned live from a dashboard, see [live tuning](tune-pidf-gains.md#live-tuning).
 {% endstep %}
 
 {% step %}
-### Wrap it in a command that knows when to stop
+### Wrap it in a command that ends at the pose
 
 `driveToPose(Pose2d)` never finishes on its own. It keeps correcting toward the target pose until something cancels it, the same way your teleop default command never finishes.
 
@@ -132,6 +132,8 @@ If you'd rather hold at the pose indefinitely (for example while a button is hel
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 driverXbox.y().whileTrue(swerve.driveToPose(new Pose2d(3, 3, Rotation2d.fromDegrees(180))));
 ```

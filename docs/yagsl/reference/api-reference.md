@@ -1,4 +1,4 @@
-# API Reference
+# API reference
 
 YAGSL's own Java surface is intentionally small: `SwerveParser` reads your [JSON config](json-schema/) and hands you back a fully-built **YAMS** `SwerveDrive`. From that point on, you're driving and configuring a YAMS object, not a YAGSL-specific one, so the authoritative API reference lives in the YAMS docs, not here.
 
@@ -51,6 +51,8 @@ The `createSwerveDrive` methods are in `swervelib.commands2.SwerveParser` and `s
 
 ### `createSwerveDrive(directory, config)`
 
+For example:
+
 ```java
 SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig config)
 ```
@@ -58,6 +60,8 @@ SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig config)
 Reads the JSON in `directory`, builds the modules and gyro from it, applies them to your `SwerveDriveConfig`, and returns the framework's `SwerveDrive`. Throws `UncheckedIOException` if a file can't be read.
 
 ### `createSwerveDrive(directory, config, motorConfig)`
+
+For example:
 
 ```java
 SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig config,
@@ -67,6 +71,8 @@ SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig config,
 Same as `createSwerveDrive(directory, config)`, but every drive and azimuth motor's config starts from a copy of `motorConfig`, with the JSON's settings applied on top. Use it for settings the JSON doesn't cover, such as `withSimulationPeriod(...)`.
 
 ### `createSwerveDrive(directory, config, driveMotorConfig, azimuthMotorConfig)`
+
+For example:
 
 ```java
 SwerveDrive createSwerveDrive(File directory, SwerveDriveConfig config,
@@ -87,6 +93,8 @@ The `SwerveDrive` keeps the vendor objects YAGSL built. Use them for the rare ve
 See [How to access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
 
 ### `readJson(file, type)`
+
+For example:
 
 ```java
 <T> T readJson(File file, Class<T> type) throws IOException
@@ -121,7 +129,7 @@ The full YAMS API reference (all mechanisms, motor controllers, units, and math 
   * `SwerveDriveConfig`: [Commands v2](https://javadocs.yassrobotics.com/yams/yams/commands2/config/SwerveDriveConfig.html), [Commands v3](https://javadocs.yassrobotics.com/yams/yams/commands3/config/SwerveDriveConfig.html), [core](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html)
 
 {% hint style="info" %}
-Only `SwerveParser` and the JSON-file classes under `swervelib.core.parser.json` are YAGSL-specific. If you find yourself calling a method on `SwerveDrive`, `SwerveModule`, `SwerveDriveConfig`, `SwerveModuleConfig`, or `SwerveInputStream`, you're looking at YAMS API. Go to the links above, not the YAGSL source, for the authoritative docs and Javadoc.
+Only `SwerveParser` and the JSON-file classes under `swervelib.core.parser.json` are YAGSL-specific. If you find yourself calling a method on `SwerveDrive`, `SwerveModule`, `SwerveDriveConfig`, `SwerveModuleConfig`, or `SwerveInputStream`, you're looking at YAMS API. Go to the YAMS links on this page, not the YAGSL source, for the authoritative docs and Javadoc.
 {% endhint %}
 
 ## Where to look for what

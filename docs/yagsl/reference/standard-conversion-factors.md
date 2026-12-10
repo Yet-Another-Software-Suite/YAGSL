@@ -4,7 +4,7 @@ description: >-
   swerve modules
 ---
 
-# Standard Conversion Factors
+# Standard conversion factors
 
 These are known-good `gearRatio`/`diameter` values for common COTS swerve modules. Set them either as the drivetrain-wide default in `modules/physicalproperties.json`, or as a per-module override in a module's own `gearing` field (module-level `gearing` wins if both are present):
 
@@ -23,7 +23,7 @@ The config generator at [config.yagsl.com](https://config.yagsl.com) has the SDS
 
 * Ratios are given to four decimal places.
 * Where a module's gear train is published, the ratio comes from its tooth counts. So it can differ a little from the vendor's rounded number: the MK4 L2 is 6.746, sold as 6.75.
-* Wheel diameters are nominal. Measure your own (see [Deriving your own](standard-conversion-factors.md#deriving-your-own)).
+* Wheel diameters are nominal. Measure your own (see [Derive your own](standard-conversion-factors.md#derive-your-own)).
 
 ## Swerve Drive Specialties (SDS)
 
@@ -203,7 +203,7 @@ In a module's JSON file, "Angle motor" is `inverted.angle`, "Drive motor" is `in
 
 They're a starting point, not a guarantee: check every module with [Determine inversion](../fix-a-problem/determine-inversion.md) before you drive.
 
-## Deriving your own
+## Derive your own
 
 If your module isn't listed, work it out from the module's datasheet:
 

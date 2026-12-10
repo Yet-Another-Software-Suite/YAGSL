@@ -4,7 +4,7 @@ description: One wrong number in a JSON file can make a swerve drive do almost a
 
 # Common configuration issues
 
-A wrong configuration value usually doesn't cause an error; the robot just drives wrong. This is a lookup of common configuration issues. For what each field means, see the [JSON Configuration Schema](../reference/json-schema/).
+A wrong configuration value usually doesn't cause an error; the robot just drives wrong. This is a lookup of common configuration issues. For what each field means, see the [JSON configuration schema](../reference/json-schema/).
 
 It's important to keep in mind that SEVERAL of these issues could be present on your robot at once.
 
@@ -41,7 +41,7 @@ It's important to keep in mind that SEVERAL of these issues could be present on 
 
 ## Gearing
 
-* [ ] The gear ratio/wheel diameter is not correct. See [Standard Conversion Factors](../reference/standard-conversion-factors.md).
+* [ ] The gear ratio/wheel diameter is not correct. See [Standard conversion factors](../reference/standard-conversion-factors.md).
 * [ ] Gear ratio doesn't match the installed pinion.
 * [ ] A module's `gearing` override in its module JSON disagrees with the default in `physicalproperties.json`.
   * A per-module `gearing` override is completely **OPTIONAL** and shouldn't be defined unless you have a specific reason.

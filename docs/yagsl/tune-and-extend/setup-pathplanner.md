@@ -50,6 +50,8 @@ This is a **second, separate** description of your robot, apart from YAGSL's `mo
 
 Do this once, in your swerve subsystem's constructor, right after `SwerveParser.createSwerveDrive(...)` returns. After this call, `PathPlannerAuto` commands and GUI-defined paths just work, with no extra wiring per auto.
 
+For example:
+
 ```java
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.config.PIDConstants;
@@ -173,6 +175,6 @@ public Command driveToPose(Pose2d pose) {
 
 Compare with YAMS' own [driveToPose](drive-to-a-pose.md), which drives straight at the pose with no path planning and runs until canceled.
 
-## Troubleshooting
+## If it didn't work
 
 If a PathPlanner auto drives the wrong distance, curves when it should be straight, or ends up in the wrong spot, see the [PathPlanner checklist in Swerve Drive Drift](../fix-a-problem/swerve-drift-causes.md#pathplanner) before re-tuning anything. Most of these trace back to the config mismatch in [Export your robot config from the PathPlanner GUI](#export-your-robot-config-from-the-pathplanner-gui), or PID gains that were never tuned past their defaults.

@@ -1,6 +1,6 @@
 # 3. Install YAGSL
 
-YAGSL 2027 is built on WPILib 2027 and Java 25, and runs on the SystemCore. Install the latest WPILib 2027 release first, then create or open your robot project. YAGSL will move to the full 2027 release when it comes out.
+YAGSL 2027 is built on WPILib 2027 and Java 25, and runs on the SystemCore. Install the latest WPILib 2027 release first, then create or open your robot project.
 
 ## Add the YAGSL vendordep
 
@@ -37,7 +37,7 @@ The Vendor Dependencies panel installs the version WPILib has listed, which can 
 2. Click **Check for updates (online)**.
 3. Check YAGSL and YAMS, and click **OK**.
 
-<figure><img src="../.gitbook/assets/yagsl-vendordep-update-online.gif" alt="WPILib: Manage Vendor Libraries is open, and the user clicks Check for updates (online). A list appears: YAGSL (Commands v2) 2026.11.06, old version 2026.10.08, and Yet Another Mechanism System (Commands v2) 2026.11.14, old version 2026.11.03. The user checks both and clicks OK."><figcaption><p>Updating YAGSL and YAMS with Check for updates (online).</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/yagsl-vendordep-update-online.gif" alt="WPILib: Manage Vendor Libraries is open, and the user clicks Check for updates (online). A list appears: YAGSL (Commands v2) 2026.11.06, old version 2026.10.08, and Yet Another Mechanism System (Commands v2) 2026.11.14, old version 2026.11.03. Both are checked, and OK is clicked."><figcaption><p>Updating YAGSL and YAMS with Check for updates (online).</p></figcaption></figure>
 
 ## Add vendordeps for your hardware (optional)
 
@@ -68,7 +68,7 @@ Install these from the Vendor Dependencies panel too. If a vendor isn't listed t
 Your vendor's hardware client (REV Hardware Client, Phoenix Tuner X) is a separate tool from the vendordep. Install it too, it's needed for firmware updates and low-level device configuration.
 {% endhint %}
 
-## No internet at the robot?
+## Install without internet
 
 If your network blocks the download, install YAGSL and YAMS from their offline zips instead. See [Offline install](../reference/vendordep-installation.md#offline).
 

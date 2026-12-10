@@ -4,12 +4,12 @@ description: Brought to you by Yet Another Generic Swerve Library (YAGSL)
 
 # Welcome to YAGSL
 
-<figure><img src=".gitbook/assets/YAGSL.png" alt=""><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/YAGSL.png" alt="The YAGSL logo"><figcaption></figcaption></figure>
 
 YAGSL is a swerve library developed by current and former BroncBotz mentors for all FRC teams. It reads a JSON description of your swerve drive and builds a [YAMS](https://yams.yamgen.com/) `SwerveDrive` from it: describe your hardware once at [**config.yagsl.com**](https://config.yagsl.com), and drive. See [What is YAGSL?](how-it-works/what-is-yagsl.md) for how the pieces fit together.
 
 {% hint style="success" %}
-YAGSL 2027 is built on WPILib 2027 (Java 25) and runs on the SystemCore. It works with the WPILib 2027 releases, and will move to the full 2027 release when it comes out. It supports both WPILib Commands v2 and Commands v3, each with its own vendordep. See the [Changelog](upgrading/changelog.md) for what changed in the 2027 port.
+YAGSL 2027 is built on WPILib 2027 (Java 25) and runs on the SystemCore. It works with the WPILib 2027 releases. It supports both WPILib Commands v2 and Commands v3, each with its own vendordep. See the [Changelog](upgrading/changelog.md) for what changed in the 2027 port.
 {% endhint %}
 
 ## Where to start
