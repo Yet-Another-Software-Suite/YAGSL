@@ -28,7 +28,7 @@ For example:
 * **`statorCurrentLimit.drive`** (whole number, in amps, optional, default `40`): Drive motor stator current limit.
 * **`statorCurrentLimit.angle`** (whole number, in amps, optional, default `20`): Angle motor stator current limit.
 
-See [Standard Conversion Factors](../standard-conversion-factors.md) for gear ratios/wheel diameters of common COTS swerve modules.
+See [Standard conversion factors](../standard-conversion-factors.md) for gear ratios/wheel diameters of common COTS swerve modules.
 
 {% hint style="warning" %}
 Several fields that existed before 2026.8.05 are gone: `friction`, `steerRotationalInertia`, `robotMass`, `rampRate`, `wheelGripCoefficientOfFriction`, `optimalVoltage`. See [Schema Changes](../../upgrading/schema-changes.md) for why.

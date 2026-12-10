@@ -14,7 +14,7 @@ description: >-
 **DataLog is on by default.** YAGSL records a DataLog every time your robot code runs, on the robot and in simulation, with the swerve drive under `Swerve/`. You don't need to set anything up: drive a match or a practice, then skip ahead to pulling the file. The first two steps are optional.
 {% endhint %}
 
-YAGSL's swerve telemetry is written to a WPILib `DataLog` as well as published to NetworkTables. See [Telemetry, Simulation & Vision](../how-it-works/telemetry-and-vision.md) for the live NetworkTables tree; this page is the practical walkthrough for looking at a _recorded_ run afterward.
+YAGSL's swerve telemetry is written to a WPILib `DataLog` as well as published to NetworkTables. See [Telemetry, simulation and vision](../how-it-works/telemetry-and-vision.md) for the live NetworkTables tree; this page is the practical walkthrough for looking at a _recorded_ run afterward.
 
 {% stepper %}
 {% step %}
@@ -77,7 +77,7 @@ The shorter `withTelemetry("swerve", TelemetryVerbosity.HIGH)`, as the examples 
 {% endhint %}
 
 {% hint style="warning" %}
-Note the DataLog tree uses a top-level `Swerve` (the name you chose, no `Mechanisms` prefix), a _different_ root than the live NetworkTables tree covered in [Telemetry, Simulation & Vision](../how-it-works/telemetry-and-vision.md) (`Mechanisms/swerve`, from the telemetry name). Both describe the same data; AdvantageScope shows them as two separate branches in the field tree (`Swerve` for the DataLog-only entries, `NT` for the mirrored NetworkTables ones). See the sidebar in the screenshots below.
+Note the DataLog tree uses a top-level `Swerve` (the name you chose, no `Mechanisms` prefix), a _different_ root than the live NetworkTables tree covered in [Telemetry, simulation and vision](../how-it-works/telemetry-and-vision.md) (`Mechanisms/swerve`, from the telemetry name). Both describe the same data; AdvantageScope shows them as two separate branches in the field tree (`Swerve` for the DataLog-only entries, `NT` for the mirrored NetworkTables ones). See the sidebar in the screenshots below.
 {% endhint %}
 
 Which fields exist depends on the `TelemetryVerbosity`:
@@ -129,6 +129,6 @@ It's just a file, so you can open the same `.wpilog` in as many tabs or windows 
 
 ## Related pages
 
-* [Telemetry, Simulation & Vision](../how-it-works/telemetry-and-vision.md)
+* [Telemetry, simulation and vision](../how-it-works/telemetry-and-vision.md)
 * [How to set up AdvantageScope](set-up-advantagescope.md)
 * [Schema Changes](../upgrading/schema-changes.md)

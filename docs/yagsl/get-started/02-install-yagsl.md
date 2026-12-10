@@ -68,7 +68,7 @@ Install these from the Vendor Dependencies panel too. If a vendor isn't listed t
 Your vendor's hardware client (REV Hardware Client, Phoenix Tuner X) is a separate tool from the vendordep. Install it too, it's needed for firmware updates and low-level device configuration.
 {% endhint %}
 
-## No internet at the robot?
+## Install without internet
 
 If your network blocks the download, install YAGSL and YAMS from their offline zips instead. See [Offline install](../reference/vendordep-installation.md#offline).
 

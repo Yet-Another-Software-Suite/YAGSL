@@ -1,4 +1,4 @@
-# JSON Configuration Schema
+# JSON configuration schema
 
 YAGSL builds a YAMS `SwerveDrive` from a directory of JSON files. `SwerveParser` (`swervelib.commands2.SwerveParser` or `swervelib.commands3.SwerveParser`, both built on `swervelib.core.parser.SwerveParser`) reads this directory and constructs the equivalent YAMS `SwerveDriveConfig` / `SwerveModuleConfig` / `SmartMotorControllerConfig` objects for you. You rarely need to hand-edit these files, since [config.yagsl.com](https://config.yagsl.com) generates them for you, but knowing the schema is useful for debugging, scripting, or hand-tweaking a single value.
 

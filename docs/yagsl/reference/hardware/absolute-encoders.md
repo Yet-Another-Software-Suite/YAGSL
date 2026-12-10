@@ -2,20 +2,20 @@
 description: Supported absolute encoder types for a module's absoluteEncoder field
 ---
 
-# Absolute Encoders
+# Absolute encoders
 
 YAGSL supports most common FRC absolute encoders. An absolute encoder is required for every module. It's what lets the angle motor know its true position on power-up, without needing to "home" against a hard stop.
 
-The live reading shows up on the dashboard under `Mechanisms/swerve/modules/<name>/encoder` (degrees). Use it to find the value for `absoluteEncoderOffset` in each module's JSON. See [Telemetry, Simulation & Vision](../../how-it-works/telemetry-and-vision.md) for the full NT tree.
+The live reading shows up on the dashboard under `Mechanisms/swerve/modules/<name>/encoder` (degrees). Use it to find the value for `absoluteEncoderOffset` in each module's JSON. See [Telemetry, simulation and vision](../../how-it-works/telemetry-and-vision.md) for the full NT tree.
 
-## Absolute Encoder Checklist
+## Absolute encoder checklist
 
 * [ ] All absolute encoders read counterclockwise positive (CCW+).
 * [ ] Magnetic absolute encoders get a good read on the magnet both at rest and while the robot is moving (check for wiggle/wire strain).
 * [ ] Each encoder has a unique CAN ID or SmartIO channel.
 * [ ] Encoder reads the full `0°`–`360°` range.
 
-## Configuring an absolute encoder
+## Configure an absolute encoder
 
 `absoluteEncoder` is a `DeviceJson`-shaped object, `"<encoder>_<connection>"`:
 

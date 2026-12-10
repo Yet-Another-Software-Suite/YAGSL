@@ -131,4 +131,4 @@ driverXbox.a().onTrue(Commands.runOnce(() -> headingControlEnabled = !headingCon
 ## Read more
 
 * [SwerveInputStream reference](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream), including `withHeading(...)` to face a heading from code and `withAim(...)` to face a point on the field.
-* [Heading correction](../how-it-works/module-behaviors.md#heading-correction-heading-snap-control), how heading control works.
+* [Heading correction](../how-it-works/module-behaviors.md#heading-correction-and-heading-snap-control), how heading control works.

@@ -2,7 +2,7 @@
 description: What is a Swerve Module?
 ---
 
-# Swerve Modules
+# Swerve modules
 
 You may see a bunch of different classes in other teams' code which represent a `SwerveModule` and wonder why there isn't a standard class. There is a very good reason for that: every motor, absolute encoder, gear ratio, and installation can be different. YAGSL's JSON configuration exists to describe those differences declaratively instead of in code, and YAMS's `SwerveModule` handles them uniformly underneath.
 
@@ -10,7 +10,7 @@ You may see a bunch of different classes in other teams' code which represent a 
 If you are using a magnetic encoder ensure that the magnet is glued correctly so it does not slip.
 {% endhint %}
 
-## What is in a swerve module?
+## What's in a swerve module
 
 * [ ] Drive Gears (ratio must be known)
 * [ ] Steering Gears (ratio must be known)
@@ -57,7 +57,7 @@ All of these need to be set correctly in order to configure a Swerve Module prop
 Wheels should be aligned with the bevels facing the same way to get the absolute encoder offset.
 {% endhint %}
 
-## Absolute Encoder Offsets
+## Absolute encoder offsets
 
 Each module needs an offset so its absolute encoder reads the wheel's direction correctly. The only way to skip it is to mount every magnet perfectly centered with the wheel already pointing straight, which almost never happens.
 
@@ -111,9 +111,9 @@ All of this is the long way of showing you that math is important, and your gear
 Getting this wrong **COULD** cause the motor to spin out of control, or your odometry will always be slightly off, resulting in more exaggerated motion while driving around.
 {% endhint %}
 
-Rather than compute a raw conversion factor yourself, the JSON config expresses `gearRatio` and `diameter` directly (per-module override in `modules/<name>.json`, or the shared default in `physicalproperties.json`) and YAMS derives the conversion internally. See the [JSON Schema reference](../reference/json-schema/physicalproperties-json.md) and [Standard Conversion Factors](../reference/standard-conversion-factors.md) for common COTS module ratios.
+Rather than compute a raw conversion factor yourself, the JSON config expresses `gearRatio` and `diameter` directly (per-module override in `modules/<name>.json`, or the shared default in `physicalproperties.json`) and YAMS derives the conversion internally. See the [JSON Schema reference](../reference/json-schema/physicalproperties-json.md) and [Standard conversion factors](../reference/standard-conversion-factors.md) for common COTS module ratios.
 
-## PID Control
+## PID control
 
 PID stands for Proportional-Integral-Derivative. Swerve Drives should try to use the most up-to-date feedback available, typically the motor controller's on-board PID/closed-loop control.
 
@@ -146,7 +146,7 @@ WPILib has documentation on a turret position controller, which is the exact sam
 
 See [How to Tune PIDF Gains](../tune-and-extend/tune-pidf-gains.md) for concrete starting points.
 
-## Current Limiting
+## Current limits
 
 You must limit the current of your motors to avoid pulling too much power and browning out, typically 20A for steering motors, and 40A for drive motors (the `statorCurrentLimit` field in [physicalproperties.json](../reference/json-schema/physicalproperties-json.md)).
 

@@ -4,7 +4,7 @@ description: We make your swerve drive run!
 
 # What is YAGSL?
 
-## Where does YAGSL fit into my program?
+## Where YAGSL fits in your program
 
 **YAGSL is a thin JSON configuration parser that builds a** [**YAMS**](https://yams.yamgen.com/) **`SwerveDrive`.**
 
@@ -71,11 +71,11 @@ The only library a YAGSL vendordep requires is the matching YAMS vendordep.
 If you already know YAMS, or you outgrow what the JSON schema can express, you can always construct `SwerveDriveConfig`/`SwerveModuleConfig` yourself and skip `SwerveParser` entirely. It is a convenience layer, not a requirement.
 {% endhint %}
 
-## Our Philosophy
+## Our philosophy
 
 Your program does not revolve around your swerve drive. Your constants file doesn't have to take 10 minutes to find the right option. Different robots should be able to work with the same code: swap the `swerve/` config directory and the same subsystem code drives a different robot.
 
-## Why do we exist?
+## Why YAGSL exists
 
 Most swerve drive code out there is a template that teams are expected to modify and fit to their robot: not generic, and requiring a lot of time and effort to get working. Even after all that effort, bugs can hide in code you copied and never fully understood. There is a better way.
 
@@ -83,7 +83,7 @@ Do you have multiple robots and don't want to change any code to get them to wor
 
 ## Goals of this documentation
 
-* Teach the fundamentals of a `SwerveDrive` and `SwerveModule` so you can debug and reason about your robot, even though YAMS builds the actual objects for you. See [Swerve Drive Kinematics](swerve-drive-kinematics.md) and [Swerve Modules](swerve-modules.md).
+* Teach the fundamentals of a `SwerveDrive` and `SwerveModule` so you can debug and reason about your robot, even though YAMS builds the actual objects for you. See [Swerve drive kinematics](swerve-drive-kinematics.md) and [Swerve modules](swerve-modules.md).
 * Walk you through generating a configuration and bringing up your first YAGSL-driven robot. See the [Tutorial](../get-started/tutorial.md).
 * Help you fix the problems every swerve team eventually runs into. See [Find your problem](../fix-a-problem/fix-a-problem.md).
 * Give you recipes for tuning and extending a driving robot. See [Tune and extend](../tune-and-extend/how-to.md).

@@ -1,4 +1,4 @@
-# Device Type Strings
+# Device type strings
 
 Every device `type` string YAGSL's parser recognizes, grouped by device kind. These are the exact enum values enforced by the JSON Schema files in the YAGSL repository (`vendordep/src/test/resources/schemas/`) and resolved in code by `swervelib.core.parser.json.DeviceJson`, `swervelib.core.parser.deserializer.ReflectionsManager` and the per-vendor classes under `swervelib.core.parser.deserializer.reflections`.
 
@@ -21,7 +21,7 @@ Used in [swervedrive.json](swervedrive-json.md)'s `gyro.type`.
 
 See [Gyroscopes](../hardware/gyroscopes.md) for wiring/calibration notes per device.
 
-## Motor Controllers
+## Motor controllers
 
 Used in [module json](module-json.md)'s `drive.type` and `angle.type`. Format is `<controller>_<motor>`.
 
@@ -49,7 +49,7 @@ The motor suffix selects the `DCMotor` model used for feedforward and simulation
 
 A TalonFX drives a `foc` motor with FOC (Field Oriented Control), and the others without. FOC gives a Kraken or Falcon more torque and power, and needs a [Phoenix Pro](https://v6.docs.ctr-electronics.com/en/latest/docs/licensing/licensing.html) license on the TalonFX: an unlicensed TalonFX ignores it. In simulation, the FOC motor models the motor as the TalonFX drives it.
 
-Every motor suffix above is a **brushless** motor. SparkMAX itself is still fully supported, but only in brushless mode. There is no `type` value for a brushed motor on any controller family (the old `sparkmax_brushed` and `talonsrx` types are gone). See [Motor Controllers](../hardware/motor-controllers.md) and [Schema Changes](../../upgrading/schema-changes.md).
+Every motor suffix above is a **brushless** motor. SparkMAX itself is still fully supported, but only in brushless mode. There is no `type` value for a brushed motor on any controller family (the old `sparkmax_brushed` and `talonsrx` types are gone). See [Motor controllers](../hardware/motor-controllers.md) and [Schema Changes](../../upgrading/schema-changes.md).
 
 {% hint style="info" %}
 A Thrifty Nova also has to be told which motor is plugged into it. YAGSL sets the Nova's motor type to `MINION` for `nova_minion`, `PULSAR` for `nova_pulsar`, and `NEO` for every other suffix.
@@ -59,9 +59,9 @@ A Thrifty Nova also has to be told which motor is plugged into it. YAGSL sets th
 The schema lists the combinations above, but the parser itself splits the string at the `_` and accepts any controller with any motor suffix (e.g. `talonfx_neo` is not rejected). Not every motor is actually usable on every controller family in practice. Stick to combinations [config.yagsl.com](https://config.yagsl.com) offers, or a combination you've confirmed via the controller's own vendor tooling.
 {% endhint %}
 
-See [Motor Controllers](../hardware/motor-controllers.md) for per-controller notes.
+See [Motor controllers](../hardware/motor-controllers.md) for per-controller notes.
 
-## Absolute Encoders
+## Absolute encoders
 
 Used in [module json](module-json.md)'s `absoluteEncoder.type`. Format is `<encoder>_<connection>`, where the connection is one of:
 
@@ -102,4 +102,4 @@ Which `_attached` types work depends on the angle motor controller:
 `andymarkhexbore_can` is still a valid type string, but AndyMark's library has no 2027 release yet, so the YAGSL 2027 artifacts are built without its device class and selecting it fails when the drive is created. Wire the encoder to a SmartIO port (`andymarkhexbore_dio` / `andymarkhexbore_analog`) or to the angle motor controller (`andymarkhexbore_attached`) instead.
 {% endhint %}
 
-See [Absolute Encoders](../hardware/absolute-encoders.md) for per-device notes and calibration tips.
+See [Absolute encoders](../hardware/absolute-encoders.md) for per-device notes and calibration tips.

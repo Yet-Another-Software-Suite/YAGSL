@@ -61,7 +61,7 @@ To see the robot's pose on a 2D/3D field, add a **2D Field** or **3D Field** tab
 {% endstep %}
 {% endstepper %}
 
-## Reading the display
+## Read the display
 
 Each source is drawn in the color shown beside it in **Sources**. Added in the order above, the **blue** arrows are each module's measured velocity and the **red** arrows are the velocity it was commanded to. The **green** and **orange** arrows are the robot's measured and commanded velocity, and the robot outline turns with `rotation`, the heading from odometry.
 

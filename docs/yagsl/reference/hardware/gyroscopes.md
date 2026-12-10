@@ -14,13 +14,13 @@ description: Supported gyroscope/IMU types for swervedrive.json's gyro field
 If your gyro isn't in the list below, see [Schema Changes](../../upgrading/schema-changes.md), and use the [`custom` gyro type](gyroscopes.md#custom-gyro) to set it up yourself.
 {% endhint %}
 
-## Gyroscope Checklist
+## Gyroscope checklist
 
 * [ ] Gyroscope readings increase when rotated counter-clockwise (CCW+).
 * [ ] Yaw reading is the robot heading.
 * [ ] Gyroscope `0°` is the desired robot "front".
 
-## Configuring the gyro
+## Configure the gyro
 
 In `swervedrive.json` the gyro is one object plus two drive-wide settings:
 
@@ -37,7 +37,7 @@ In `swervedrive.json` the gyro is one object plus two drive-wide settings:
 }
 ```
 
-* `gyro.type`: one of the supported types below, formatted `vendor_connection`, or `custom` to configure the gyro yourself (see [Custom Gyro](gyroscopes.md#custom-gyro)).
+* `gyro.type`: one of the supported types below, formatted `vendor_connection`, or `custom` to configure the gyro yourself (see [Custom gyro](gyroscopes.md#custom-gyro)).
 * `gyro.id`: CAN ID of the device (ignored where not applicable).
 * `gyro.canbus`: the CAN bus the device is on. Use `""` for the SystemCore bus `can_s0`, or the bus number, such as `"1"` for `can_s1`. A Pigeon 2 also takes a CANivore's name. See [Control system and CAN buses](../json-schema/#control-system-and-can-buses).
 * `gyroAxis`: which axis of the sensor points up through the robot and is read as the heading: `yaw` (default), `pitch`, or `roll`. Only change this if the sensor is mounted on an edge or angle.
@@ -62,7 +62,7 @@ The vendor library is loaded by reflection only when your config uses that gyro,
 
 If you need a gyro not on this list, use the `custom` type below.
 
-## Custom Gyro
+## Custom gyro
 
 {% hint style="info" %}
 This is the reference summary. For a full walkthrough see [How to use a custom gyro](../../tune-and-extend/use-a-custom-gyro.md).

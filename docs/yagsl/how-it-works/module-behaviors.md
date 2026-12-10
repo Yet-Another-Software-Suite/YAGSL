@@ -2,11 +2,11 @@
 description: Module-level control behaviors and why they exist
 ---
 
-# Module Behaviors
+# Module behaviors
 
 YAMS's `SwerveModule`/`SwerveModuleConfig` provide a handful of behaviors beyond "go to this angle at this speed." This page explains what each one does and why it matters. Where a behavior is configurable, it's noted below. Several of these are currently hardcoded on by `SwerveParser` and are not yet exposed as JSON fields.
 
-## Cosine Compensation
+## Cosine compensation
 
 Cosine compensation scales the speed of your wheel by the cosine of the angle delta between the module's current angle and its commanded angle. While a module is still rotating to its target angle, driving it at full commanded speed wastes power and skids the wheel. Scaling speed down by how far off-angle the module still is keeps the wheel's actual velocity vector closer to what was commanded.
 
@@ -34,7 +34,7 @@ for (SwerveModule module : drive.getModules()) {
 }
 ```
 
-## Heading Correction / Heading-Snap Control
+## Heading correction and heading-snap control
 
 Heading correction keeps the robot facing a fixed heading while translating with no rotation input, or snaps to a heading chosen by a second controller axis. The drive doesn't do either on its own anymore (2026's `setHeadingCorrection(...)` is gone).
 
@@ -64,7 +64,7 @@ YAMS stops any module asked for less than its velocity deadband (0.1 m/s by defa
 
 Heading control is composed per `SwerveInputStream`, so you can have several drive modes with different heading behavior.
 
-## Module Auto-synchronization
+## Module auto-synchronization
 
 Absolute encoders and the motor controller's internal relative encoder can drift apart over a match (belt slip, CAN dropouts, etc). Auto-synchronization periodically re-zeros the internal encoder against the absolute encoder when the module has been at rest and the two disagree by more than a threshold.
 
@@ -76,7 +76,7 @@ driveConfig.withFeedbackSynchronizationThreshold(Degrees.of(2));
 
 Note this is currently only supported on REV SPARK-family controllers in YAMS. CTRE TalonFX/TalonFXS wrappers throw if you set this option, since those controllers handle absolute/relative fusion differently.
 
-## Offset Offloading (External vs. Internal Feedback Sensor)
+## Offset offloading (external or internal feedback sensor)
 
 Offset offloading means the motor controller uses the absolute encoder directly as its feedback sensor. The other way is for the SystemCore to read the absolute encoder and reset a separate relative encoder in software. Offloading usually gives a faster, more direct control loop. The cost is a little less resilience if that sensor's connection drops during a match.
 
@@ -88,7 +88,7 @@ YAGSL always uses offset offloading when the absolute encoder and the azimuth mo
 
 There's no JSON field or builder setting to turn this off yet.
 
-## Angular Velocity Compensation
+## Angular velocity compensation
 
 When a swerve drive drives and turns at the same time, its real path bows away from the one you commanded. Jack-in-the-bot pioneered the fix.
 

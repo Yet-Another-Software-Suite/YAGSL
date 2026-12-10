@@ -2,7 +2,7 @@
 description: How does Swerve Drive work?
 ---
 
-# Swerve Drive Kinematics
+# Swerve drive kinematics
 
 <figure><img src="../.gitbook/assets/sim_sample.png" alt=""><figcaption><p>Swerve Drive simulation</p></figcaption></figure>
 
@@ -18,7 +18,7 @@ description: How does Swerve Drive work?
 
 Swerve Drives move around by moving each wheel to a specific angle/azimuth and rotating the wheel to go in that direction. Swerve Drives are unique because they can rotate independently of their translational movement, meaning you can move in any direction while facing any direction. As a result you can "turn in-place" and rotate while moving around an area. The rotation of your robot is referred to as the **heading.**
 
-## What is a swerve drive?
+## What a swerve drive is
 
 A swerve drive usually has four swerve modules and a gyroscope, best placed at the robot's center. Each module is a drive motor, an angle (azimuth) motor and an absolute encoder.
 
@@ -36,7 +36,7 @@ A swerve drive is composed of
   * [ ] Drive Motor
   * [ ] Absolute Encoder
 
-#### TL;DR Things that cause issues
+#### TL;DR: things that cause issues
 
 * [ ] Bad Center of Gravity
 * [ ] Non-centered gyroscope
@@ -44,7 +44,7 @@ A swerve drive is composed of
 
 This is not a complete list and will grow over time.
 
-## How does a Swerve Drive work in code?
+## How a swerve drive works in code
 
 A swerve drive turns each module to an angle based on the direction you want to go and the way you want to face.
 
@@ -113,7 +113,7 @@ public void drive()
 </code></pre>
 
 {% hint style="danger" %}
-Swerve Drive code does not work without [`SwerveDriveOdometry`](https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/kinematics/SwerveDriveOdometry.html) or [`SwerveDrivePoseEstimator`](https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/estimator/SwerveDrivePoseEstimator.html) to keep track of module positions and angles. YAMS's `SwerveDrive` maintains a `SwerveDrivePoseEstimator` for you. See [Telemetry, Simulation & Vision](telemetry-and-vision.md).
+Swerve Drive code does not work without [`SwerveDriveOdometry`](https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/kinematics/SwerveDriveOdometry.html) or [`SwerveDrivePoseEstimator`](https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/estimator/SwerveDrivePoseEstimator.html) to keep track of module positions and angles. YAMS's `SwerveDrive` maintains a `SwerveDrivePoseEstimator` for you. See [Telemetry, simulation and vision](telemetry-and-vision.md).
 {% endhint %}
 
 ### `SwerveDriveOdometry`
@@ -123,7 +123,7 @@ Life isn't that easy. You have to keep continuous track of the robot's current p
 Odometry must be updated every single loop, just like a subsystem's `periodic()`. YAMS's `SwerveDrive` does this for you inside `drive.updateTelemetry()`, which is why your subsystem (Commands v2) or robot class (Commands v3) must call it every loop. You don't need to call a separate odometry update method yourself, but understanding _why_ it must happen every loop is essential for debugging drift and lag.
 
 {% hint style="info" %}
-`SwerveDriveOdometry` can be replaced by `SwerveDrivePoseEstimator`, which additionally fuses vision measurements; this is what YAMS uses. See [Telemetry, Simulation & Vision](telemetry-and-vision.md).
+`SwerveDriveOdometry` can be replaced by `SwerveDrivePoseEstimator`, which additionally fuses vision measurements; this is what YAMS uses. See [Telemetry, simulation and vision](telemetry-and-vision.md).
 {% endhint %}
 
 ## Conclusion

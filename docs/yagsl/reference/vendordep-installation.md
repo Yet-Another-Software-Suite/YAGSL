@@ -97,7 +97,7 @@ If a config uses a device whose vendor library is missing, the project still bui
 {% endhint %}
 
 {% hint style="warning" %}
-**The AndyMark CAN Hex Bore encoder (`andymarkhexbore_can`) is not available in the 2027 builds yet.** AndyMark's library has no 2027 release yet, so YAGSL 2027 is built without its device class. See [Absolute Encoders](hardware/absolute-encoders.md) for what to use instead.
+**The AndyMark CAN Hex Bore encoder (`andymarkhexbore_can`) is not available in the 2027 builds yet.** AndyMark's library has no 2027 release yet, so YAGSL 2027 is built without its device class. See [Absolute encoders](hardware/absolute-encoders.md) for what to use instead.
 {% endhint %}
 
 Use the 2027 release of each vendor library, installed from the vendor's own vendordep URL or the WPILib Vendor Dependencies panel. See the [WPILib guide to installing 3rd-party libraries](https://docs.wpilib.org/en/stable/docs/software/vscode-overview/3rd-party-libraries.html#installing-libraries).

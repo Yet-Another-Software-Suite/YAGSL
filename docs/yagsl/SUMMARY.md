@@ -1,7 +1,7 @@
 # Table of contents
 
 * [Welcome to YAGSL](README.md)
-* [Example Robots](example-robots.md)
+* [Example robots](example-robots.md)
 * [Upgrading from 2026 to 2027](upgrading/upgrading-from-2026-to-2027.md)
 
 ## Get started
@@ -43,19 +43,19 @@
 ## Reference
 
 * [All reference pages](reference/reference.md)
-* [JSON Configuration Schema](reference/json-schema/README.md)
+* [JSON configuration schema](reference/json-schema/README.md)
   * [swervedrive.json](reference/json-schema/swervedrive-json.md)
   * [Module JSON](reference/json-schema/module-json.md)
   * [physicalproperties.json](reference/json-schema/physicalproperties-json.md)
   * [pidfproperties.json](reference/json-schema/pidfproperties-json.md)
-  * [Device Type Strings](reference/json-schema/device-types.md)
-* [Supported Hardware](reference/hardware/README.md)
+  * [Device type strings](reference/json-schema/device-types.md)
+* [Supported hardware](reference/hardware/README.md)
   * [Gyroscopes](reference/hardware/gyroscopes.md)
-  * [Motor Controllers](reference/hardware/motor-controllers.md)
-  * [Absolute Encoders](reference/hardware/absolute-encoders.md)
-* [Standard Conversion Factors](reference/standard-conversion-factors.md)
+  * [Motor controllers](reference/hardware/motor-controllers.md)
+  * [Absolute encoders](reference/hardware/absolute-encoders.md)
+* [Standard conversion factors](reference/standard-conversion-factors.md)
 * [Vendordeps and offline install](reference/vendordep-installation.md)
-* [API Reference](reference/api-reference.md)
+* [API reference](reference/api-reference.md)
 
 ## Upgrading
 
@@ -66,11 +66,11 @@
 
 * [All explanations](how-it-works/explanation.md)
 * [What is YAGSL?](how-it-works/what-is-yagsl.md)
-* [Swerve Drive Kinematics](how-it-works/swerve-drive-kinematics.md)
-* [Swerve Modules](how-it-works/swerve-modules.md)
-* [Module Behaviors](how-it-works/module-behaviors.md)
-* [Chassis Control](how-it-works/chassis-control.md)
-* [Telemetry, Simulation & Vision](how-it-works/telemetry-and-vision.md)
+* [Swerve drive kinematics](how-it-works/swerve-drive-kinematics.md)
+* [Swerve modules](how-it-works/swerve-modules.md)
+* [Module behaviors](how-it-works/module-behaviors.md)
+* [Chassis control](how-it-works/chassis-control.md)
+* [Telemetry, simulation and vision](how-it-works/telemetry-and-vision.md)
 
 ## Links and community
 

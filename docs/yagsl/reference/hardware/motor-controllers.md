@@ -4,13 +4,13 @@ description: >-
   motors
 ---
 
-# Motor Controllers
+# Motor controllers
 
 {% hint style="danger" %}
 **TalonSRX and brushed SparkMAX are no longer supported.** The pre-2026.8.05 `talonsrx` and `sparkmax_brushed` types have been removed. YAGSL now only drives brushless motors through YAMS's `SmartMotorController` abstraction. See [Schema Changes](../../upgrading/schema-changes.md).
 {% endhint %}
 
-## Motor Checklist
+## Motor checklist
 
 * [ ] All motors spin counterclockwise positive (CCW+); document any inversions required to achieve that.
 * [ ] Motor is updated to the latest firmware.
@@ -18,7 +18,7 @@ description: >-
 * [ ] Wheels are aligned forwards with all bevels facing the same way before first enable.
 * [ ] PID is tuned. See [Tune PIDF Gains](../../tune-and-extend/tune-pidf-gains.md).
 
-## Configuring a motor
+## Configure a motor
 
 Each module JSON (`frontleft.json`, etc.) has a `drive` and an `angle` motor, both `DeviceJson` objects of the form `"<controller>_<motor>"`:
 
@@ -96,7 +96,7 @@ REV SparkFlex, brushless mode (same motor suffixes as SparkMAX, primarily used w
 * [Product page](https://www.revrobotics.com/next-generation-spark-neo/)
 * Same [REV Hardware Client](https://docs.revrobotics.com/rev-hardware-client-2) workflow and startup-disconnect caveat as SparkMAX.
 
-Both Spark controllers can read an absolute encoder plugged into their data port (the `_attached` encoder types). See [Absolute Encoders](absolute-encoders.md#attached-encoders). `canbus` must be `""` or a bus number. Port names such as `"can_s1"` aren't accepted anymore.
+Both Spark controllers can read an absolute encoder plugged into their data port (the `_attached` encoder types). See [Absolute encoders](absolute-encoders.md#attached-encoders). `canbus` must be `""` or a bus number. Port names such as `"can_s1"` aren't accepted anymore.
 
 ## Thrifty Nova
 
@@ -104,7 +104,7 @@ ThriftyBot Nova, supported again in 2027 through YAMS's `NovaWrapper`. Requires 
 
 * `type` is `nova_<motor>`. YAGSL configures the Nova's own motor type from the suffix: `MINION` for `nova_minion`, `PULSAR` for `nova_pulsar`, and `NEO` for every other suffix.
 * `canbus` must be `""` (for `can_s0`) or a bus number. Anything else is rejected with an error that lists the bus numbers.
-* A Nova angle motor can read an absolute encoder plugged into its data port, including the Thrifty 10 pin encoder (`thrifty_attached`). It does not support `analog5v_attached`. See [Absolute Encoders](absolute-encoders.md#attached-encoders).
+* A Nova angle motor can read an absolute encoder plugged into its data port, including the Thrifty 10 pin encoder (`thrifty_attached`). It does not support `analog5v_attached`. See [Absolute encoders](absolute-encoders.md#attached-encoders).
 
 **Checklist**
 

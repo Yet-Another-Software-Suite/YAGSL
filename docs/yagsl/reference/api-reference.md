@@ -1,4 +1,4 @@
-# API Reference
+# API reference
 
 YAGSL's own Java surface is intentionally small: `SwerveParser` reads your [JSON config](json-schema/) and hands you back a fully-built **YAMS** `SwerveDrive`. From that point on, you're driving and configuring a YAMS object, not a YAGSL-specific one, so the authoritative API reference lives in the YAMS docs, not here.
 

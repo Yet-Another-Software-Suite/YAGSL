@@ -2,7 +2,7 @@
 description: Chassis-level speed limiting, discretization, and lock pose
 ---
 
-# Chassis Control
+# Chassis control
 
 Beyond each module, `SwerveDrive` and `SwerveDriveConfig` control a few things for the whole robot:
 
@@ -10,7 +10,7 @@ Beyond each module, `SwerveDrive` and `SwerveDriveConfig` control a few things f
 * a small correction to commanded velocities, so the robot drives the path you asked for
 * how to make the robot as hard to push as possible
 
-## Max Speed
+## Max speed
 
 YAMS stores a maximum module speed, plus an optional maximum chassis speed and turning speed. It uses them with `SwerveDriveKinematics.desaturateWheelVelocities`: if any module would have to go faster than it can, every module's speed is scaled down by the same amount.
 
@@ -29,7 +29,7 @@ var cfg = new SwerveDriveConfig()
 This is a setting on `SwerveDriveConfig`, not a JSON field. Set it in the code that builds your `SwerveDriveConfig` before passing it to `SwerveParser.createSwerveDrive(...)`.
 {% endhint %}
 
-## Chassis Speed Discretization
+## Chassis speed discretization
 
 When you command a `ChassisVelocities` (WPILib 2027's name for `ChassisSpeeds`) with both translation and rotation, WPILib's `SwerveDriveKinematics` computes module states assuming that velocity is held constant for the whole next timestep. In reality your loop runs at a discrete rate (typically 20ms), and the true path curves slightly within that window. This shows up as unwanted skew/drift, especially at higher rotation rates.
 
@@ -45,7 +45,7 @@ var cfg = new SwerveDriveConfig()
 
 You don't need to write this when you use YAGSL. `SwerveParser.createSwerveDrive(...)` sets both the real and the simulation discretization time to 20 ms, the default robot loop period, on the `SwerveDriveConfig` you give it. It replaces any value you set before. The builder calls above only matter if you build a `SwerveDriveConfig` without `SwerveParser`: then no correction is applied unless you set a time.
 
-## Lock Pose
+## Lock pose
 
 Lock Pose is a special stance where all the wheels point inward into an X formation, making the robot extremely difficult to push. It's most useful for holding position during defense, or at the end of a match.
 

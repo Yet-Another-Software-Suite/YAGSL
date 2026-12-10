@@ -6,12 +6,12 @@ Upgrading a robot project from the 2026 season? Follow [Upgrading from 2026 to 2
 
 This page covers the two breaking changes to YAGSL's configuration and entry point:
 
-* [Migrating a 2026 project to YAGSL 2027](schema-changes.md#migrating-to-yagsl-2027): WPILib 2027, the SystemCore, new packages, two vendordeps and new `canbus` values. The JSON **shape** did not change.
+* [Migrating a 2026 project to YAGSL 2027](schema-changes.md#migrate-to-yagsl-2027): WPILib 2027, the SystemCore, new packages, two vendordeps and new `canbus` values. The JSON **shape** did not change.
 * [Migrating from pre-2026.8.05](schema-changes.md#migrating-from-pre-2026.8.05): the rewrite on top of YAMS, which changed nearly every JSON field.
 
 If you are coming from a pre-2026.8.05 config, do both, starting with the older one.
 
-## Migrating to YAGSL 2027
+## Migrate to YAGSL 2027
 
 YAGSL `2026.10.08` and newer target WPILib 2027 (Java 25) and run on the SystemCore. Your `swerve/` directory keeps the same files and fields, so most of the work is in the build setup and your Java imports.
 
@@ -65,7 +65,7 @@ SwerveDrive drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeploy
 {% endtab %}
 {% endtabs %}
 
-The rest of the YAMS API also moved (`yams.core.*`, `yams.commands2.*`, `yams.commands3.*`) and WPILib renamed some classes (for example `ChassisSpeeds` to `ChassisVelocities` and `SwerveModuleState` to `SwerveModuleVelocity`). See the [API Reference](../reference/api-reference.md) for where the swerve classes live now.
+The rest of the YAMS API also moved (`yams.core.*`, `yams.commands2.*`, `yams.commands3.*`) and WPILib renamed some classes (for example `ChassisSpeeds` to `ChassisVelocities` and `SwerveModuleState` to `SwerveModuleVelocity`). See the [API reference](../reference/api-reference.md) for where the swerve classes live now.
 
 ### `canbus` values
 
@@ -99,7 +99,7 @@ See [Control system and CAN buses](../reference/json-schema/#control-system-and-
 
 ### Devices
 
-* **Thrifty Nova** (`nova_*`) is supported again, through YAMS's `NovaWrapper`, including absolute encoders plugged into the Nova (`thrifty_attached` and the other `_attached` types). New type strings: `thrifty_attached` and `thrifty_analog`. See [Motor Controllers](../reference/hardware/motor-controllers.md#thrifty-nova).
+* **Thrifty Nova** (`nova_*`) is supported again, through YAMS's `NovaWrapper`, including absolute encoders plugged into the Nova (`thrifty_attached` and the other `_attached` types). New type strings: `thrifty_attached` and `thrifty_analog`. See [Motor controllers](../reference/hardware/motor-controllers.md#thrifty-nova).
 * **`systemcore_internal`** now works: it is the IMU built into the SystemCore. See [Gyroscopes](../reference/hardware/gyroscopes.md#systemcore-imu).
 * **`navx3_usb`** is new: a NavX3 plugged into a SystemCore USB port. See [Gyroscopes](../reference/hardware/gyroscopes.md#navx3-over-usb).
 * **`andymarkhexbore_can` is not available yet**, because AndyMark's library has no 2027 release yet. Use a different encoder connection until it does.
@@ -125,7 +125,7 @@ The JSON files are now read with WPILib's JSON library (avaje-jsonb) instead of 
 6. Replace `getGyroAngle()` with `getGyroRotation3d()`, and re-check the gyro direction.
 7. Deploy and confirm every device shows up before enabling.
 
-## Migrating from pre-2026.8.05
+## Migrate from pre-2026.8.05
 
 Between the `2026.4.1` and `2026.8.05` releases, YAGSL was rewritten. It used to be its own swerve library. Now it's a JSON parser that builds a **YAMS** `SwerveDrive`, and the JSON changed to match.
 
@@ -170,14 +170,14 @@ For example:
 }
 ```
 
-The `type` strings changed too. Old bare names became `<device>_<connection>` strings, such as `"pigeon2"` to `"pigeon2_can"`. The original Pigeon (`"pigeon"`) and every NavX or NavX2 type (`"navx"` and its variants) have no new type; see [Hardware support that was dropped](schema-changes.md#hardware-support-that-was-dropped-not-just-renamed). See [Device Type Strings](../reference/json-schema/device-types.md) for the current, complete list.
+The `type` strings changed too. Old bare names became `<device>_<connection>` strings, such as `"pigeon2"` to `"pigeon2_can"`. The original Pigeon (`"pigeon"`) and every NavX or NavX2 type (`"navx"` and its variants) have no new type; see [Hardware support that was dropped](schema-changes.md#hardware-support-that-was-dropped-not-just-renamed). See [Device type strings](../reference/json-schema/device-types.md) for the current, complete list.
 
 ### Module JSON (e.g. `frontleft.json`)
 
-* **`encoder: {type, id, canbus}`** → **`absoluteEncoder: {type, id, channel, canbus}`.** Renamed, with a new `channel` field for analog and DIO encoders. The `type` strings changed, such as `"cancoder"` to `"cancoder_can"`. See [Device Type Strings](../reference/json-schema/device-types.md).
+* **`encoder: {type, id, canbus}`** → **`absoluteEncoder: {type, id, channel, canbus}`.** Renamed, with a new `channel` field for analog and DIO encoders. The `type` strings changed, such as `"cancoder"` to `"cancoder_can"`. See [Device type strings](../reference/json-schema/device-types.md).
 * **`absoluteEncoderOffset`:** unchanged (degrees).
 * **`absoluteEncoderInverted`:** unchanged, defaults to `false`.
-* **`drive` / `angle`: `{type, id, canbus}`:** same shape, but `type` is now `<controller>_<motor>`, with the motor as part of the string. `"sparkmax_neo"` is unchanged, but `"talonfx"` alone became `"talonfx_krakenx60"`, and so on. See [Device Type Strings](../reference/json-schema/device-types.md).
+* **`drive` / `angle`: `{type, id, canbus}`:** same shape, but `type` is now `<controller>_<motor>`, with the motor as part of the string. `"sparkmax_neo"` is unchanged, but `"talonfx"` alone became `"talonfx_krakenx60"`, and so on. See [Device type strings](../reference/json-schema/device-types.md).
 * **`conversionFactors: {drive: {gearRatio, diameter, factor}, angle: {gearRatio, factor}}`** → **`gearing: {drive: {gearRatio, diameter}, angle: {gearRatio}}`**, both an optional per-module override. Renamed, and `factor` is gone. A module's `gearing.drive` replaces the shared drive gearing when its `gearRatio` isn't `0`. A module that sets only `gearRatio` keeps the shared wheel diameter, as before.
 * **`inverted: {drive, angle}`:** unchanged.
 * **`location: {front, left}`:** unchanged (inches).
@@ -312,7 +312,7 @@ This isn't just a field-rename. Some previously-supported gyro and motor-control
   * the SPI and analog gyros (`adxrs450`, `adis16448`, `adis16470`, `analog`)
 
   The gyro types now are `pigeon2_can`, `canandgyro_can`, `navx3_can`, `systemcore_internal` (2027) and `custom`. See [Gyroscopes](../reference/hardware/gyroscopes.md) for which are available in the current release.
-* **Motor controllers:** `talonsrx` and brushed `sparkmax_brushed` are gone. Only the five brushless controller families (`talonfx`, `talonfxs`, `sparkmax`, `sparkflex`, `nova`) are supported now, each paired with a brushless motor. See [Device Type Strings](../reference/json-schema/device-types.md).
+* **Motor controllers:** `talonsrx` and brushed `sparkmax_brushed` are gone. Only the five brushless controller families (`talonfx`, `talonfxs`, `sparkmax`, `sparkflex`, `nova`) are supported now, each paired with a brushless motor. See [Device type strings](../reference/json-schema/device-types.md).
 
 If you're on old gyro/motor hardware that's no longer supported, budget time to swap hardware, not just JSON. This is a real capability change, not a documentation gap. For a gyro, the [`custom` gyro type](../reference/hardware/gyroscopes.md#custom-gyro) lets you keep supplying it yourself.
 
@@ -324,9 +324,9 @@ If you're on old gyro/motor hardware that's no longer supported, budget time to 
 * **Maximum speed.** The old `maximumSpeed` argument is gone. YAGSL works out the maximum module speed from the drive motor's free speed and gearing, but doesn't set a maximum chassis speed. Without `SwerveDriveConfig.withMaximumChassisSpeed(...)`, `SwerveInputStream` scales the joysticks to 4 m/s and 1 rotation per second.
 * **Heading correction** was a JSON-configured PID run inside `SwerveDrive.drive()`. It's removed, and the drive no longer holds its heading on its own. To hold it while the rotation stick is at rest, use `SwerveInputStream.withTranslationOnly(...)`, with gains from `SwerveDriveConfig.withRotationController(PIDController)`. See [Heading correction](upgrading-from-2026-to-2027.md#heading-correction).
 * **Module encoder auto-synchronization**, `SwerveDrive.setModuleEncoderAutoSynchronize(boolean, double)`, is now set per motor controller with `SmartMotorControllerConfig.withFeedbackSynchronizationThreshold(Angle)`.
-* **`SwerveDrive.pushOffsetsToEncoders()` and `SwerveDrive.restoreInternalOffset()`** are removed. The parser picks external or internal feedback for you. See [Module Behaviors](../how-it-works/module-behaviors.md#offset-offloading-external-vs.-internal-feedback-sensor).
+* **`SwerveDrive.pushOffsetsToEncoders()` and `SwerveDrive.restoreInternalOffset()`** are removed. The parser picks external or internal feedback for you. See [Module behaviors](../how-it-works/module-behaviors.md#offset-offloading-external-vs.-internal-feedback-sensor).
 * **Auto-centering modules** (`SwerveDrive.setAutoCenteringModules`, `SwerveModule.setAntiJitter`), which snapped idle modules back to `0°`, was not carried over. Open an issue if you need it back.
-* **Angular velocity compensation**, `SwerveDrive.setAngularVelocityCompensation(boolean, boolean, double)`, is now `SwerveDriveConfig.withGyroAngularVelocityScaleFactor(double)`. See [Module Behaviors](../how-it-works/module-behaviors.md#angular-velocity-compensation).
+* **Angular velocity compensation**, `SwerveDrive.setAngularVelocityCompensation(boolean, boolean, double)`, is now `SwerveDriveConfig.withGyroAngularVelocityScaleFactor(double)`. See [Module behaviors](../how-it-works/module-behaviors.md#angular-velocity-compensation).
 * **Telemetry verbosity** levels `NONE`/`LOW`/`INFO`/`POSE`/`HIGH`/`MACHINE` are now `LOW`, `MID` and `HIGH`. Pick the nearest one.
 
 ### Pre-2026.8.05 migration checklist
@@ -334,7 +334,7 @@ If you're on old gyro/motor hardware that's no longer supported, budget time to 
 1. Regenerate from [config.yagsl.com](https://config.yagsl.com) if at all possible. It's faster and less error-prone than hand-porting every field above.
 2. If hand-porting: rename `imu`→`gyro`, `invertedIMU`→`gyroInvert` in `swervedrive.json`; add `gyroAxis: "yaw"`.
 3. Rename `encoder`→`absoluteEncoder` in every module file, add a `channel` (usually `0` if CAN), add `absoluteEncoderInverted: false`.
-4. Update every `type` string to the new `<device>_<connection>` convention. See [Device Type Strings](../reference/json-schema/device-types.md).
+4. Update every `type` string to the new `<device>_<connection>` convention. See [Device type strings](../reference/json-schema/device-types.md).
 5. Replace `conversionFactors`→`gearing` in `physicalproperties.json`, dropping any `factor` override. Replace `currentLimit`→`statorCurrentLimit`.
 6. Delete `controllerproperties.json`; move any heading-lock behavior into robot code via `SwerveInputStream` (see [Heading correction](upgrading-from-2026-to-2027.md#heading-correction)).
 7. Re-tune PIDF from scratch using the new `p`/`i`/`d`/`s`/`v`/`a` shape; old gains don't transfer.

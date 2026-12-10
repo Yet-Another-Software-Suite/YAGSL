@@ -76,7 +76,7 @@ To port the files by hand instead, see [The `swerve/` directory](#the-swerve-dir
 ### Update the code
 
 1. Fix the imports with the [import rules](#import-rules), and rename the [WPILib types](#wpilib-types-renamed).
-2. Create the drive from a `SwerveDriveConfig`, as in [Creating the drive](#creating-the-drive), and set the maximum speed with `withMaximumChassisSpeed`.
+2. Create the drive from a `SwerveDriveConfig`, as in [Create the drive](#create-the-drive), and set the maximum speed with `withMaximumChassisSpeed`.
 3. Call `drive.updateTelemetry()` every loop, as in [Update the drive every loop](#update-the-drive-every-loop).
 4. Change the driving, gyro and `SwerveInputStream` calls, as in the sections after it, and any other method from [Renamed methods](#renamed-methods) and [Removed methods](#removed-methods).
 
@@ -324,7 +324,7 @@ SwerveModuleVelocity state = module.getState();
 
 The others you are likely to meet: `Pose2d.kZero` and `Rotation2d.kZero` become `Pose2d.ZERO` and `Rotation2d.ZERO`, `SwerveModulePosition.distanceMeters` becomes `distance`, `ChassisSpeeds.fromFieldRelativeSpeeds(...)` becomes `chassisVelocities.toRobotRelative(rotation)`, `Translation2d.getAngle()` returns an `Optional<Rotation2d>`, and `DriverStation.getAlliance()` and `Alliance.Red` become `MatchState.getAlliance()` and `Alliance.RED`.
 
-### Creating the drive
+### Create the drive
 
 The drive is described by a `SwerveDriveConfig`, and the parser fills in the modules, the gyro and the maximum module speed. `createSwerveDrive` is static, and reads the configuration directory itself.
 
@@ -352,7 +352,7 @@ SwerveDrive drive = SwerveParser.createSwerveDrive(directory, cfg);
 * Set the maximum chassis speed yourself. YAGSL works out the maximum module speed, but without `withMaximumChassisSpeed`, `SwerveInputStream` scales the joysticks to 4 m/s and 1 rotation per second.
 * Don't set the modules, the gyro or the discretization time: the parser does.
 * Telemetry is set on the config. `SwerveDriveTelemetry.verbosity` still compiles, but does nothing. The levels are `LOW`, `MID` and `HIGH`, replacing `NONE`, `LOW`, `INFO`, `POSE`, `HIGH` and `MACHINE`, and the drive publishes under `Mechanisms/<telemetry name>`.
-* PathPlanner works with Commands v2 only. On Commands v3, use [`driveToPose(...)`](#driving-to-a-pose).
+* PathPlanner works with Commands v2 only. On Commands v3, use [`driveToPose(...)`](#drive-to-a-pose).
 
 ### Update the drive every loop
 
@@ -554,7 +554,7 @@ The parser chooses each module's feedback sensor, so these are gone:
 
 **`SwerveInputStream`**
 
-* `driveToPose(...)`, `driveToPoseEnabled(...)`, `atTargetPose(...)` → [`driveToPose(...)`](#driving-to-a-pose) on the drive
+* `driveToPose(...)`, `driveToPoseEnabled(...)`, `atTargetPose(...)` → [`driveToPose(...)`](#drive-to-a-pose) on the drive
 * `translationOnlyHeading(...)`: the heading is captured when translation-only mode starts
 * `aimLock(...)`
 
@@ -569,7 +569,7 @@ The parser chooses each module's feedback sensor, so these are gone:
 
 ## New methods
 
-### Driving to a pose
+### Drive to a pose
 
 * `driveToPose(Pose2d)` is a command that drives to a pose with the translation and rotation controllers, until it's interrupted.
 * `driveToPose(Pose2d, Distance, Angle)` ends once the robot is within the tolerances, so you can use it in a sequence.

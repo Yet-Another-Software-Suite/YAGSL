@@ -32,7 +32,7 @@ Most robot code never needs this page. `SwerveDrive`, `SwerveModule` and YAMS's 
 {% step %}
 ### Cast it to the vendor's class
 
-Cast each object to the class you know it is from your JSON `type` strings (see [Device Type Strings](../reference/json-schema/device-types.md)):
+Cast each object to the class you know it is from your JSON `type` strings (see [Device type strings](../reference/json-schema/device-types.md)):
 
 ```java
 import com.ctre.phoenix6.hardware.CANcoder;
@@ -113,6 +113,6 @@ If `swervedrive.json`'s `gyro.type` is `"custom"`, YAGSL never builds a gyro (se
 {% endstep %}
 {% endstepper %}
 
-## Why `Object`?
+## Why it returns `Object`
 
-YAGSL lets you mix CTRE, REV, ThriftyBot, AndyMark and Redux hardware across modules (see [Supported Hardware](../reference/hardware/)). It loads each vendor's library only when your JSON uses it. So there's no shared type to return instead of `Object`, and the cast is the price of that flexibility.
+YAGSL lets you mix CTRE, REV, ThriftyBot, AndyMark and Redux hardware across modules (see [Supported hardware](../reference/hardware/)). It loads each vendor's library only when your JSON uses it. So there's no shared type to return instead of `Object`, and the cast is the price of that flexibility.

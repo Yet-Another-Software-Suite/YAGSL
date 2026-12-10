@@ -2,7 +2,7 @@
 description: Telemetry verbosity, simulation, and fusing vision pose estimates
 ---
 
-# Telemetry, Simulation & Vision
+# Telemetry, simulation and vision
 
 ## Telemetry
 
@@ -90,7 +90,7 @@ Telemetry is only published while your code calls `drive.updateTelemetry()` ever
 Higher telemetry verbosity can induce some lag on the robot and slow down loop cycle times. Be deliberate about what you choose, especially in competition.
 {% endhint %}
 
-### Reading module telemetry while bringing up a robot
+### Read module telemetry while bringing up a robot
 
 The most useful pair of values while bringing up a new robot are `modules/<name>/encoder` (the raw absolute encoder, in degrees) and `modules/<name>/azimuth/mechanism/position` (the angle mechanism's position as the motor controller sees it, in rotations):
 
@@ -138,7 +138,7 @@ For more on WPILib's simulation framework generally:
 
 {% embed url="https://docs.wpilib.org/en/stable/docs/software/wpilib-tools/robot-simulation/introduction.html" %}
 
-## Vision Odometry
+## Vision odometry
 
 YAMS's `SwerveDrive` maintains a `SwerveDrivePoseEstimator` internally, and extends its vision-fusion API directly onto `SwerveDrive` so you don't need to construct or manage your own estimator:
 

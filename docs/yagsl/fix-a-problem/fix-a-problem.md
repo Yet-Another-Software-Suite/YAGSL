@@ -45,6 +45,6 @@ Prefer to work step by step? [Troubleshooting](troubleshooting.md) checks a swer
 * **Autonomous ends short or long by about the same amount every time:** The gear ratio or wheel diameter is off, or the wheel tread has worn down. See the [Autonomous is consistently off](troubleshooting.md#autonomous-is-consistently-off) checks.
 * **PathPlanner paths overshoot or end in the wrong place:** [Fix swerve drive drift](swerve-drift-causes.md), then [Set up PathPlanner](../tune-and-extend/setup-pathplanner.md)
 
-## Still stuck?
+## If you're still stuck
 
 Your robot records a DataLog every time it runs, since YAGSL turns it on by default. Open the one from when the problem happened with [View your DataLog in AdvantageScope](../tune-and-extend/view-your-datalog-in-advantagescope.md). Then ask on the [YAGSL Discord](https://discord.gg/yass) with your `swerve/` config directory and the log attached.

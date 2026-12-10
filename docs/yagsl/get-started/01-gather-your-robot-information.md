@@ -4,7 +4,7 @@ YAGSL is configured entirely from information about _your_ robot. Every swerve d
 
 Use the [config generator](https://config.yagsl.com) to collect it. It asks for everything YAGSL needs, one tab at a time, and lists the options for each value.
 
-## Prefer paper?
+## Print it instead
 
 Click the generator's **Print** button and take the printout to the robot. Every tab prints with its options listed and a blank line for each value, so you can fill it in as you go and type it into the generator later.
 
@@ -22,7 +22,7 @@ Every device's CAN bus is entered the same way, whoever made it:
 
 See [Put devices on a different CAN bus](../tune-and-extend/choose-a-can-bus.md).
 
-## Measuring module locations
+## Measure module locations
 
 <figure><img src="../.gitbook/assets/yagsl-module-locations.png" alt="A robot seen from above with the front up. From the center, X points to the front and Y points to the left. The front left module is at plus 12, plus 12 inches, front right at plus 12, minus 12, back left at minus 12, plus 12 and back right at minus 12, minus 12. Dimension lines show x equals 12 inches and y equals minus 12 inches to the front right module."><figcaption><p>Module locations are from the robot's center to each module's center.</p></figcaption></figure>
 

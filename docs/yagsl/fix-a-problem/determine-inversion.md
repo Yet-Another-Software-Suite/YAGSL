@@ -18,7 +18,7 @@ If your gears are grinding on the ground but not while on blocks, and your wheel
 If you invert incorrectly, your modules or robot may spin "out of control." If nothing here resolves it, see [The 8 steps](the-8-steps.md).
 {% endhint %}
 
-All of the telemetry referenced below lives under `Mechanisms/swerve` in NetworkTables. See [Telemetry, Simulation & Vision](../how-it-works/telemetry-and-vision.md) for the full tree.
+All of the telemetry referenced below lives under `Mechanisms/swerve` in NetworkTables. See [Telemetry, simulation and vision](../how-it-works/telemetry-and-vision.md) for the full tree.
 
 {% stepper %}
 {% step %}
