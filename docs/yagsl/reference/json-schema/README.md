@@ -8,7 +8,7 @@ If you're setting up a robot for the first time, use the [Tutorial](../../get-st
 
 ## Directory layout
 
-For example:
+The folder layout YAGSL reads:
 
 ```
 src/main/deploy
