@@ -2,33 +2,31 @@
 
 Default closed-loop PID + feedforward gains shared by every module. Parsed into `swervelib.core.parser.json.PIDFPropertiesJson` (each of `drive`/`angle` is a `swervelib.core.parser.PIDFConfig`).
 
-An example `pidfproperties.json`:
+An example `pidfproperties.json`, with the starting gains for SparkMAX NEO modules. Hover over or tap a field name for what it does:
 
-```json
-{
-  "drive": {
-    "p": 1,
-    "i": 0,
-    "d": 0
+<pre class="language-json"><code class="lang-json">{
+  <a data-footnote-ref href="#user-content-fn-1">"drive"</a>: {
+    <a data-footnote-ref href="#user-content-fn-3">"p"</a>: 1,
+    <a data-footnote-ref href="#user-content-fn-4">"i"</a>: 0,
+    <a data-footnote-ref href="#user-content-fn-5">"d"</a>: 0
   },
-  "angle": {
-    "p": 40,
-    "i": 0,
-    "d": 0.3
+  <a data-footnote-ref href="#user-content-fn-2">"angle"</a>: {
+    <a data-footnote-ref href="#user-content-fn-3">"p"</a>: 40,
+    <a data-footnote-ref href="#user-content-fn-4">"i"</a>: 0,
+    <a data-footnote-ref href="#user-content-fn-5">"d"</a>: 0.3
   }
 }
-```
+</code></pre>
 
-These are the starting gains for SparkMAX NEO modules. See [Tune PIDF gains](../../tune-and-extend/tune-pidf-gains.md#starting-points) for every motor's.
+See [Tune PIDF gains](../../tune-and-extend/tune-pidf-gains.md#starting-points) for every motor's starting gains, and for how to tune them.
 
-* **`p`** (number, required): Proportional gain. Volts per wheel rotation per second of error for `drive`, volts per rotation of error for `angle`.
-* **`i`** (number, required): Integral gain. Leave it at `0`: see [Tune PIDF gains](../../tune-and-extend/tune-pidf-gains.md#the-basic-idea).
-* **`d`** (number, required): Derivative gain.
-* **`s`** (number, optional): `kS`: static friction feedforward (`SimpleMotorFeedforward`).
-* **`v`** (number, optional): `kV`: velocity feedforward. If left as `0` for the **drive** motor, the parser auto-derives it from the motor's free speed.
-* **`a`** (number, optional): `kA`: acceleration feedforward.
+## Optional fields
 
-Both `drive` and `angle` are required top-level keys.
+These aren't in the example. Each goes in `drive`, `angle` or both:
+
+* **`s`** (number): `kS`, the static friction feedforward (`SimpleMotorFeedforward`).
+* **`v`** (number): `kV`, the velocity feedforward. If it's `0` for the **drive** motor, the parser works it out from the motor's free speed.
+* **`a`** (number): `kA`, the acceleration feedforward.
 
 ## `pidfproperties_sim.json`
 
@@ -38,4 +36,12 @@ Optional. If present, `SwerveParser` uses it instead of `pidfproperties.json` wh
 There is no more `f` (feedforward) or `iz` (integral zone) field, and no more `output` min/max clamp object. Gains are now expressed as plain PID plus a `SimpleMotorFeedforward`-style `s`/`v`/`a`. See [Schema Changes](../../upgrading/schema-changes.md).
 {% endhint %}
 
-See [How to Tune PIDF Gains](../../tune-and-extend/tune-pidf-gains.md) for a tuning procedure and starting-point values.
+[^1]: **Required.** The drive motor's gains.
+
+[^2]: **Required.** The angle (steering) motor's gains.
+
+[^3]: **Required.** Proportional gain. For `drive`, volts per wheel rotation per second of error. For `angle`, volts per rotation of error.
+
+[^4]: **Required.** Integral gain. Leave it at `0`: see [Tune PIDF gains](../../tune-and-extend/tune-pidf-gains.md#the-basic-idea).
+
+[^5]: **Required.** Derivative gain.
