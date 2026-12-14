@@ -4,10 +4,9 @@ One file per swerve module (for example, `frontleft.json`), referenced by name f
 
 An example `frontleft.json`:
 
-```json
-{
+<pre class="language-json"><code class="lang-json">{
   "drive": {
-    "type": "sparkmax_neo",
+    "type": <a data-footnote-ref href="#user-content-fn-1" title="note">"sparkmax_neo"</a>,
     "id": 1,
     "canbus": ""
   },
@@ -17,7 +16,7 @@ An example `frontleft.json`:
     "canbus": ""
   },
   "absoluteEncoder": {
-    "type": "revthroughbore_attached",
+    "type": <a data-footnote-ref href="#user-content-fn-2">"revthroughbore_attached"</a>,
     "id": 0,
     "channel": 0,
     "canbus": ""
@@ -33,7 +32,7 @@ An example `frontleft.json`:
     "left": 12.0
   }
 }
-```
+</code></pre>
 
 * **`drive`** ([Device](device-types.md#motor-controllers), required): Drive motor controller. See [Device type strings](device-types.md#motor-controllers).
 * **`angle`** ([Device](device-types.md#motor-controllers), required): Angle/steering/azimuth motor controller.
@@ -67,3 +66,7 @@ An `_attached` encoder has no `id`, `channel` or `canbus` of its own: it is read
 {% hint style="info" %}
 There is no per-module `useCosineCompensator` toggle anymore. Cosine compensation is on for every module unless [`swervedrive.json`](swervedrive-json.md) sets `cosineCompensation` to `false`. See [Module behaviors](../../how-it-works/module-behaviors.md#cosine-compensation) for what it does.
 {% endhint %}
+
+[^1]: Smart motor controller type, usually in the format of `motorcontroller_motor`
+
+[^2]: Absolute encoder type, usually in the format of `type_comms`
