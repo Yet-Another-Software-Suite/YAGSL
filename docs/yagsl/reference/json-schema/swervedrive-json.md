@@ -27,18 +27,18 @@ This one isn't in the example:
 When `gyro.type` is `custom`, `gyroAxis` and `gyroInvert` are also ignored. The parser never calls `SwerveDriveConfig.withGyro()`/`withGyroHeadingAxis()`/`withGyroInverted()`, so you must call them yourself.
 {% endhint %}
 
-[^1]: **Required.** The robot's gyroscope.
+[^1]: An object: the robot's gyroscope, with its `type`, `id` and `canbus`.
 
-[^2]: The gyro type, such as `pigeon2_can`. See [Device type strings](device-types.md#gyro). Set it to `custom` to set up the gyro yourself; see [Custom gyro](../hardware/gyroscopes.md#custom-gyro).
+[^2]: A string: the gyro. Typical: `pigeon2_can`, `navx3_usb`, `systemcore_internal`, `canandgyro_can`. Set it to `custom` to set up the gyro yourself; see [Custom gyro](../hardware/gyroscopes.md#custom-gyro). See [Device type strings](device-types.md#gyro).
 
-[^3]: The CAN ID. Set it to `0` if the gyro doesn't need one (`systemcore_internal`, `navx3_usb`, `custom`).
+[^3]: A whole number: the gyro's CAN ID, usually 0 to 62. `0` for a gyro that isn't on CAN (`systemcore_internal`, `navx3_usb`, `custom`).
 
-[^4]: The CAN bus: `""` for the SystemCore bus `can_s0`, or the bus number as a string, such as `"1"` for `can_s1`. A Pigeon 2 also takes a CANivore's name. See [CAN buses](./#control-system-and-can-buses). Ignored by `systemcore_internal`, `navx3_usb` and `custom`.
+[^4]: A string. `""` is the SystemCore bus `can_s0`; a bus number such as `"1"` is `can_s1`. Typical: `""`. A Pigeon 2 also takes a CANivore's name. See [CAN buses](./#control-system-and-can-buses). Ignored for gyros that aren't on CAN.
 
-[^5]: **Optional,** default `"yaw"`. Which gyro axis points up through the robot and is read as the heading: `yaw`, `pitch` or `roll`. Passed to YAMS as `SwerveDriveConfig.withGyroHeadingAxis(GyroAxis)`.
+[^5]: Optional, default `"yaw"`. A string: the gyro axis that points up through the robot, `"yaw"`, `"pitch"` or `"roll"`. Typical: `"yaw"`, unless the gyro is mounted on its side.
 
-[^6]: **Required.** `true` inverts the gyro's heading. Passed to YAMS as `SwerveDriveConfig.withGyroInverted(boolean)`.
+[^6]: `true` or `false`: inverts the gyro's heading. Set it to `true` if the heading goes up when the robot turns clockwise. Typical: `false`.
 
-[^7]: **Optional,** default `true`. Slows each wheel while its module is still turning, so it doesn't push the robot the wrong way. Set it to `false` to turn it off on every module. See [Cosine compensation](../../how-it-works/module-behaviors.md#cosine-compensation).
+[^7]: Optional, default `true`. `true` or `false`: slows each wheel while its module is still turning, so it doesn't push the robot the wrong way. Typical: `true`. See [Cosine compensation](../../how-it-works/module-behaviors.md#cosine-compensation).
 
-[^8]: **Required.** The file name of each module's JSON file, in the `modules/` folder. At least 3, listed clockwise from front left by convention.
+[^8]: A list of strings: the file name of each module's JSON file, in the `modules/` folder. At least 3; typically 4, listed clockwise from front left.

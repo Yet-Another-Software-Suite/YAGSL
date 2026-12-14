@@ -36,12 +36,12 @@ Optional. If present, `SwerveParser` uses it instead of `pidfproperties.json` wh
 There is no more `f` (feedforward) or `iz` (integral zone) field, and no more `output` min/max clamp object. Gains are now expressed as plain PID plus a `SimpleMotorFeedforward`-style `s`/`v`/`a`. See [Schema Changes](../../upgrading/schema-changes.md).
 {% endhint %}
 
-[^1]: **Required.** The drive motor's gains.
+[^1]: An object: the drive motor's gains, which control wheel speed.
 
-[^2]: **Required.** The angle (steering) motor's gains.
+[^2]: An object: the angle (steering) motor's gains, which control the module's angle.
 
-[^3]: **Required.** Proportional gain. For `drive`, volts per wheel rotation per second of error. For `angle`, volts per rotation of error.
+[^3]: A number: the proportional gain. For `drive`, volts per wheel rotation per second of error; typical `1` to `4`. For `angle`, volts per rotation of error; typical `8` to `40`. See [starting points](../../tune-and-extend/tune-pidf-gains.md#starting-points).
 
-[^4]: **Required.** Integral gain. Leave it at `0`: see [Tune PIDF gains](../../tune-and-extend/tune-pidf-gains.md#the-basic-idea).
+[^4]: A number: the integral gain. Leave it at `0`; see [Tune PIDF gains](../../tune-and-extend/tune-pidf-gains.md#the-basic-idea).
 
-[^5]: **Required.** Derivative gain.
+[^5]: A number: the derivative gain, in volts per unit of error per second. Typical: `0` for `drive`, `0.3` to `0.6` for `angle`.
