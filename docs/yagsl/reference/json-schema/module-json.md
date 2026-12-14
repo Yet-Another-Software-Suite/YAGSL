@@ -45,38 +45,120 @@ These aren't in the example:
 There is no per-module `useCosineCompensator` toggle anymore. Cosine compensation is on for every module unless [`swervedrive.json`](swervedrive-json.md) sets `cosineCompensation` to `false`. See [Module behaviors](../../how-it-works/module-behaviors.md#cosine-compensation) for what it does.
 {% endhint %}
 
-[^1]: An object: the drive motor's controller, with its `type`, `id` and `canbus`. See [Device type strings](device-types.md#motor-controllers).
+[^1]: The drive motor's controller.
 
-[^2]: An object: the angle (steering) motor's controller, with its `type`, `id` and `canbus`. See [Device type strings](device-types.md#motor-controllers).
+    **Type:** object, with `type`, `id` and `canbus`
 
-[^3]: A string: the motor controller and motor, as `controller_motor`. Typical: `sparkmax_neo`, `sparkflex_vortex`, `talonfx_krakenx60`. See [Device type strings](device-types.md#motor-controllers).
+    See [Device type strings](device-types.md#motor-controllers).
 
-[^4]: A whole number: the motor controller's CAN ID, usually 1 to 62. Every device on a bus needs its own ID.
+[^2]: The angle (steering) motor's controller.
 
-[^5]: A string. `""` is the SystemCore bus `can_s0`; a bus number such as `"1"` is `can_s1`. Typical: `""`. CTRE controllers also take a CANivore's name. See [CAN buses](./#control-system-and-can-buses).
+    **Type:** object, with `type`, `id` and `canbus`
 
-[^6]: An object: the module's absolute encoder. All four of its fields must be there, so set the ones your encoder doesn't use to `0` or `""`.
+    See [Device type strings](device-types.md#motor-controllers).
 
-[^7]: A string: the encoder and how it's connected, as `encoder_connection`. Typical: `cancoder_can`, `revthroughbore_attached`, `canandmag_can`. An `_attached` encoder plugs into a SparkMAX, SparkFlex or Thrifty Nova angle motor controller. See [Device type strings](device-types.md#absolute-encoders).
+[^3]: The motor controller and motor, as `controller_motor`.
 
-[^8]: A whole number: the encoder's CAN ID, for `_can` encoders, usually 1 to 62. `0` for any other encoder.
+    **Type:** string
 
-[^9]: A whole number: the SystemCore SmartIO port, for `_dio` (duty cycle) and `_analog` encoders. `0` for any other encoder.
+    **Typical:** `sparkmax_neo`, `sparkflex_vortex`, `talonfx_krakenx60`
 
-[^10]: A string: the CAN bus, for `_can` encoders. `""` is `can_s0`; a bus number such as `"1"` is `can_s1`. A CANcoder also takes a CANivore's name. `""` for any other encoder.
+    See [Device type strings](device-types.md#motor-controllers) for every value.
 
-[^11]: An object: which of the module's motors to invert, as `true` or `false`.
+[^4]: The motor controller's CAN ID. Every device on a bus needs its own.
 
-[^12]: `true` or `false`: inverts the drive motor. Typical: `true` for most SDS, Thrifty and WCP modules, `false` for a REV MAXSwerve. See [Standard conversion factors](../standard-conversion-factors.md#inversions).
+    **Type:** whole number
 
-[^13]: `true` or `false`: inverts the angle motor. Typical: `false`, but `true` for an SDS MK4i or MK4n and a WCP X2i or X2c. See [Standard conversion factors](../standard-conversion-factors.md#inversions).
+    **Typical:** 1 to 62
 
-[^14]: A number, in degrees: the absolute encoder's reading when the wheel points forward with the bevel gear to the left. Measure it in [Verify and calibrate hardware](../../get-started/04-verify-and-calibrate-hardware.md).
+[^5]: The CAN bus the controller is on. `""` is the SystemCore bus `can_s0`, and a bus number such as `"1"` is `can_s1`.
 
-[^15]: Optional, default `false`. `true` or `false`: inverts the absolute encoder's reading. Typical: `false`, but `true` for a REV MAXSwerve. See [Standard conversion factors](../standard-conversion-factors.md#inversions).
+    **Type:** string
 
-[^16]: An object: where the module's center is, measured from the robot's center.
+    **Typical:** `""`
 
-[^17]: A number, in inches: how far toward the front of the robot. Negative for a back module. Typical: a little less than half the frame's length.
+    CTRE controllers also take a CANivore's name. See [CAN buses](./#control-system-and-can-buses).
 
-[^18]: A number, in inches: how far toward the left of the robot. Negative for a right module. Typical: a little less than half the frame's width.
+[^6]: The module's absolute encoder.
+
+    **Type:** object, with `type`, `id`, `channel` and `canbus`
+
+    All four fields must be there. Set the ones your encoder doesn't use to `0` or `""`.
+
+[^7]: The encoder and how it's connected, as `encoder_connection`.
+
+    **Type:** string
+
+    **Typical:** `cancoder_can`, `revthroughbore_attached`, `canandmag_can`
+
+    An `_attached` encoder plugs into a SparkMAX, SparkFlex or Thrifty Nova angle motor controller. See [Device type strings](device-types.md#absolute-encoders).
+
+[^8]: The encoder's CAN ID, for `_can` encoders.
+
+    **Type:** whole number
+
+    **Typical:** 1 to 62, or `0` for an encoder that isn't on CAN
+
+[^9]: The SystemCore SmartIO port, for `_dio` (duty cycle) and `_analog` encoders.
+
+    **Type:** whole number
+
+    **Typical:** `0` for an encoder that isn't `_dio` or `_analog`
+
+[^10]: The CAN bus, for `_can` encoders. `""` is `can_s0`, and a bus number such as `"1"` is `can_s1`.
+
+    **Type:** string
+
+    **Typical:** `""`
+
+    A CANcoder also takes a CANivore's name. See [CAN buses](./#control-system-and-can-buses).
+
+[^11]: Which of the module's motors to invert.
+
+    **Type:** object, with `drive` and `angle`
+
+[^12]: Inverts the drive motor.
+
+    **Type:** `true` or `false`
+
+    **Typical:** `true` for most SDS, Thrifty and WCP modules, `false` for a REV MAXSwerve
+
+    See [Standard conversion factors](../standard-conversion-factors.md#inversions).
+
+[^13]: Inverts the angle motor.
+
+    **Type:** `true` or `false`
+
+    **Typical:** `false`, but `true` for an SDS MK4i or MK4n and a WCP X2i or X2c
+
+    See [Standard conversion factors](../standard-conversion-factors.md#inversions).
+
+[^14]: The absolute encoder's reading when the wheel points forward, with the bevel gear to the left.
+
+    **Type:** number, in degrees
+
+    Measure it in [Verify and calibrate hardware](../../get-started/04-verify-and-calibrate-hardware.md).
+
+[^15]: Optional, default `false`. Inverts the absolute encoder's reading.
+
+    **Type:** `true` or `false`
+
+    **Typical:** `false`, but `true` for a REV MAXSwerve
+
+    See [Standard conversion factors](../standard-conversion-factors.md#inversions).
+
+[^16]: Where the module's center is, measured from the robot's center.
+
+    **Type:** object, with `front` and `left`
+
+[^17]: How far the module is toward the front of the robot. Negative for a back module.
+
+    **Type:** number, in inches
+
+    **Typical:** a little less than half the frame's length
+
+[^18]: How far the module is toward the left of the robot. Negative for a right module.
+
+    **Type:** number, in inches
+
+    **Typical:** a little less than half the frame's width

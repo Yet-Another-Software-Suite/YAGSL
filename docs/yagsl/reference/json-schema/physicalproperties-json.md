@@ -27,20 +27,54 @@ See [Standard conversion factors](../standard-conversion-factors.md) for the gea
 Several fields that existed before 2026.8.05 are gone: `friction`, `steerRotationalInertia`, `robotMass`, `rampRate`, `wheelGripCoefficientOfFriction`, `optimalVoltage`. See [Schema Changes](../../upgrading/schema-changes.md) for why.
 {% endhint %}
 
-[^1]: An object: the gearing every module shares. A module's own JSON file can override it with a `gearing` object of the same shape.
+[^1]: The gearing every module shares.
 
-[^2]: An object: the drive motor's gear ratio and the wheel diameter.
+    **Type:** object, with `drive` and `angle`
 
-[^3]: A number: the drive reduction, as the `X` in `X:1`, so motor turns per wheel turn. Typical: `4.4` to `8.1`, such as `6.75` for an SDS MK4i L2. See [Standard conversion factors](../standard-conversion-factors.md).
+    A module's own JSON file can override it with a `gearing` object of the same shape.
 
-[^4]: A number, in inches: the wheel diameter. Typical: `4`, or `3` for a REV MAXSwerve. Measure your own wheels for the best odometry.
+[^2]: The drive motor's gear ratio and the wheel diameter.
 
-[^5]: An object: the angle (steering) motor's gear ratio.
+    **Type:** object, with `gearRatio` and `diameter`
 
-[^6]: A number: the steering reduction, as the `X` in `X:1`, so motor turns per module turn. Typical: `11.3` to `26.1`, such as `12.8` for an SDS MK4 and `21.43` for an MK4i, or `46.42` for a REV MAXSwerve. See [Standard conversion factors](../standard-conversion-factors.md).
+[^3]: The drive reduction: motor turns per wheel turn, as the `X` in `X:1`.
 
-[^7]: Optional. An object: the motors' stator current limits.
+    **Type:** number
 
-[^8]: Optional, default `40`. A whole number, in amps: the drive motor's stator current limit. Typical: `40` to `80`.
+    **Typical:** `4.4` to `8.1`, such as `6.75` for an SDS MK4i L2
 
-[^9]: Optional, default `20`. A whole number, in amps: the angle motor's stator current limit. Typical: `20` to `40`.
+    See [Standard conversion factors](../standard-conversion-factors.md).
+
+[^4]: The wheel diameter. Measure your own wheels for the best odometry.
+
+    **Type:** number, in inches
+
+    **Typical:** `4`, or `3` for a REV MAXSwerve
+
+[^5]: The angle (steering) motor's gear ratio.
+
+    **Type:** object, with `gearRatio`
+
+[^6]: The steering reduction: motor turns per module turn, as the `X` in `X:1`.
+
+    **Type:** number
+
+    **Typical:** `11.3` to `26.1`, such as `12.8` for an SDS MK4 and `21.43` for an MK4i, or `46.42` for a REV MAXSwerve
+
+    See [Standard conversion factors](../standard-conversion-factors.md).
+
+[^7]: Optional. The motors' stator current limits.
+
+    **Type:** object, with `drive` and `angle`
+
+[^8]: Optional, default `40`. The drive motor's stator current limit.
+
+    **Type:** whole number, in amps
+
+    **Typical:** `40` to `80`
+
+[^9]: Optional, default `20`. The angle motor's stator current limit.
+
+    **Type:** whole number, in amps
+
+    **Typical:** `20` to `40`
