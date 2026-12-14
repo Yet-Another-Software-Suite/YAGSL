@@ -2,18 +2,18 @@
 
 Top-level drive configuration. Parsed into `swervelib.core.parser.json.SwerveDriveJson`.
 
-An example `swervedrive.json`. Hover over or tap a field name for what it does:
+An example `swervedrive.json`. Click a field or a value for what it means:
 
 <pre class="language-json"><code class="lang-json">{
-  <a data-footnote-ref href="#user-content-fn-1">"gyro"</a>: {
-    <a data-footnote-ref href="#user-content-fn-2">"type"</a>: "pigeon2_can",
-    <a data-footnote-ref href="#user-content-fn-3">"id"</a>: 0,
-    <a data-footnote-ref href="#user-content-fn-4">"canbus"</a>: ""
+  <a data-footnote-ref href="#user-content-fn-1" title="note">"gyro"</a>: {
+    <a data-footnote-ref href="#user-content-fn-2" title="note">"type"</a>: <a data-footnote-ref href="#user-content-fn-3" title="note">"pigeon2_can"</a>,
+    <a data-footnote-ref href="#user-content-fn-4" title="note">"id"</a>: <a data-footnote-ref href="#user-content-fn-5" title="note">0</a>,
+    <a data-footnote-ref href="#user-content-fn-6" title="note">"canbus"</a>: <a data-footnote-ref href="#user-content-fn-7" title="note">""</a>
   },
-  <a data-footnote-ref href="#user-content-fn-5">"gyroAxis"</a>: "yaw",
-  <a data-footnote-ref href="#user-content-fn-6">"gyroInvert"</a>: false,
-  <a data-footnote-ref href="#user-content-fn-7">"cosineCompensation"</a>: true,
-  <a data-footnote-ref href="#user-content-fn-8">"modules"</a>: ["frontleft.json", "frontright.json", "backleft.json", "backright.json"]
+  <a data-footnote-ref href="#user-content-fn-8" title="note">"gyroAxis"</a>: <a data-footnote-ref href="#user-content-fn-9" title="note">"yaw"</a>,
+  <a data-footnote-ref href="#user-content-fn-10" title="note">"gyroInvert"</a>: false,
+  <a data-footnote-ref href="#user-content-fn-11" title="note">"cosineCompensation"</a>: true,
+  <a data-footnote-ref href="#user-content-fn-12" title="note">"modules"</a>: <a data-footnote-ref href="#user-content-fn-13" title="note">["frontleft.json", "frontright.json", "backleft.json", "backright.json"]</a>
 }
 </code></pre>
 
@@ -35,46 +35,42 @@ When `gyro.type` is `custom`, `gyroAxis` and `gyroInvert` are also ignored. The 
 
     **Type:** string
 
-    **Typical:** `pigeon2_can`, `navx3_usb`, `systemcore_internal`, `canandgyro_can`
-
     Set it to `custom` to set up the gyro yourself; see [Custom gyro](../hardware/gyroscopes.md#custom-gyro). See [Device type strings](device-types.md#gyro) for every value.
 
-[^3]: The gyro's CAN ID.
+[^3]: `pigeon2_can` is a CTRE Pigeon 2 on CAN.
+
+    Other common values are `navx3_usb`, `systemcore_internal` and `canandgyro_can`.
+
+[^4]: The gyro's CAN ID.
 
     **Type:** whole number
 
-    **Typical:** 0 to 62, or `0` for a gyro that isn't on CAN (`systemcore_internal`, `navx3_usb`, `custom`)
+[^5]: 0 to 62 for a gyro on CAN. `0` for a gyro that isn't (`systemcore_internal`, `navx3_usb`, `custom`).
 
-[^4]: The CAN bus the gyro is on. `""` is the SystemCore bus `can_s0`, and a bus number such as `"1"` is `can_s1`.
+[^6]: The CAN bus the gyro is on. Ignored for gyros that aren't on CAN.
 
     **Type:** string
 
-    **Typical:** `""`
+    A Pigeon 2 also takes a CANivore's name. See [CAN buses](./#control-system-and-can-buses).
 
-    A Pigeon 2 also takes a CANivore's name. Ignored for gyros that aren't on CAN. See [CAN buses](./#control-system-and-can-buses).
+[^7]: `""` is the SystemCore bus `can_s0`, where most devices go.
 
-[^5]: Optional, default `"yaw"`. The gyro axis that points up through the robot.
+    A bus number such as `"1"` is `can_s1`.
+
+[^8]: Optional, default `"yaw"`. The gyro axis that points up through the robot.
 
     **Type:** string: `"yaw"`, `"pitch"` or `"roll"`
 
-    **Typical:** `"yaw"`, unless the gyro is mounted on its side
+[^9]: `"yaw"`, unless the gyro is mounted on its side.
 
-[^6]: Inverts the gyro's heading. Set it to `true` if the heading goes up when the robot turns clockwise.
+[^10]: Inverts the gyro's heading. Set it to `true` if the heading goes up when the robot turns clockwise.
 
-    **Type:** `true` or `false`
-
-    **Typical:** `false`
-
-[^7]: Optional, default `true`. Slows each wheel while its module is still turning, so it doesn't push the robot the wrong way.
-
-    **Type:** `true` or `false`
-
-    **Typical:** `true`
+[^11]: Optional, default `true`. Slows each wheel while its module is still turning, so it doesn't push the robot the wrong way.
 
     See [Cosine compensation](../../how-it-works/module-behaviors.md#cosine-compensation).
 
-[^8]: The file name of each module's JSON file, in the `modules/` folder, listed clockwise from front left.
+[^12]: The file name of each module's JSON file, in the `modules/` folder, listed clockwise from front left.
 
     **Type:** list of strings, at least 3
 
-    **Typical:** 4 files
+[^13]: Four modules on most robots.

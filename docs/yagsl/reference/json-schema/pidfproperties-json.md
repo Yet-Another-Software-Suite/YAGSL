@@ -2,18 +2,18 @@
 
 Default closed-loop PID + feedforward gains shared by every module. Parsed into `swervelib.core.parser.json.PIDFPropertiesJson` (each of `drive`/`angle` is a `swervelib.core.parser.PIDFConfig`).
 
-An example `pidfproperties.json`, with the starting gains for SparkMAX NEO modules. Hover over or tap a field name for what it does:
+An example `pidfproperties.json`, with the starting gains for SparkMAX NEO modules. Click a field or a value for what it means:
 
 <pre class="language-json"><code class="lang-json">{
-  <a data-footnote-ref href="#user-content-fn-1">"drive"</a>: {
-    <a data-footnote-ref href="#user-content-fn-3">"p"</a>: 1,
-    <a data-footnote-ref href="#user-content-fn-4">"i"</a>: 0,
-    <a data-footnote-ref href="#user-content-fn-5">"d"</a>: 0
+  <a data-footnote-ref href="#user-content-fn-1" title="note">"drive"</a>: {
+    <a data-footnote-ref href="#user-content-fn-2" title="note">"p"</a>: <a data-footnote-ref href="#user-content-fn-3" title="note">1</a>,
+    <a data-footnote-ref href="#user-content-fn-4" title="note">"i"</a>: <a data-footnote-ref href="#user-content-fn-5" title="note">0</a>,
+    <a data-footnote-ref href="#user-content-fn-6" title="note">"d"</a>: <a data-footnote-ref href="#user-content-fn-7" title="note">0</a>
   },
-  <a data-footnote-ref href="#user-content-fn-2">"angle"</a>: {
-    <a data-footnote-ref href="#user-content-fn-3">"p"</a>: 40,
-    <a data-footnote-ref href="#user-content-fn-4">"i"</a>: 0,
-    <a data-footnote-ref href="#user-content-fn-5">"d"</a>: 0.3
+  <a data-footnote-ref href="#user-content-fn-8" title="note">"angle"</a>: {
+    <a data-footnote-ref href="#user-content-fn-2" title="note">"p"</a>: <a data-footnote-ref href="#user-content-fn-9" title="note">40</a>,
+    <a data-footnote-ref href="#user-content-fn-4" title="note">"i"</a>: <a data-footnote-ref href="#user-content-fn-5" title="note">0</a>,
+    <a data-footnote-ref href="#user-content-fn-6" title="note">"d"</a>: <a data-footnote-ref href="#user-content-fn-10" title="note">0.3</a>
   }
 }
 </code></pre>
@@ -40,15 +40,11 @@ There is no more `f` (feedforward) or `iz` (integral zone) field, and no more `o
 
     **Type:** object, with `p`, `i` and `d`
 
-[^2]: The angle (steering) motor's gains, which control the module's angle.
-
-    **Type:** object, with `p`, `i` and `d`
-
-[^3]: The proportional gain.
+[^2]: The proportional gain.
 
     **Type:** number. For `drive`, volts per wheel rotation per second of error. For `angle`, volts per rotation of error
 
-    **Typical:** `1` to `4` for `drive`, `8` to `40` for `angle`
+[^3]: `1` to `4` for most drive motors.
 
     See [Starting points](../../tune-and-extend/tune-pidf-gains.md#starting-points) for each motor's.
 
@@ -56,12 +52,22 @@ There is no more `f` (feedforward) or `iz` (integral zone) field, and no more `o
 
     **Type:** number
 
-    **Typical:** `0`. Leave it there
-
     See [Tune PIDF gains](../../tune-and-extend/tune-pidf-gains.md#the-basic-idea).
 
-[^5]: The derivative gain.
+[^5]: Leave it at `0`.
+
+[^6]: The derivative gain.
 
     **Type:** number, in volts per unit of error per second
 
-    **Typical:** `0` for `drive`, `0.3` to `0.6` for `angle`
+[^7]: `0` for most drive motors.
+
+[^8]: The angle (steering) motor's gains, which control the module's angle.
+
+    **Type:** object, with `p`, `i` and `d`
+
+[^9]: `40` is the starting point for a SparkMAX with a NEO. Most angle motors use `8` to `40`.
+
+    See [Starting points](../../tune-and-extend/tune-pidf-gains.md#starting-points) for each motor's.
+
+[^10]: `0.3` to `0.6` for most angle motors.

@@ -2,21 +2,21 @@
 
 Default gearing and current limits shared by every module, unless a module's own JSON file overrides `gearing`. Parsed into `swervelib.core.parser.json.PhysicalPropertiesJson`.
 
-An example `physicalproperties.json`. Hover over or tap a field name for what it does:
+An example `physicalproperties.json`. Click a field or a value for what it means:
 
 <pre class="language-json"><code class="lang-json">{
-  <a data-footnote-ref href="#user-content-fn-1">"gearing"</a>: {
-    <a data-footnote-ref href="#user-content-fn-2">"drive"</a>: {
-      <a data-footnote-ref href="#user-content-fn-3">"gearRatio"</a>: 6.75,
-      <a data-footnote-ref href="#user-content-fn-4">"diameter"</a>: 4.0
+  <a data-footnote-ref href="#user-content-fn-1" title="note">"gearing"</a>: {
+    <a data-footnote-ref href="#user-content-fn-2" title="note">"drive"</a>: {
+      <a data-footnote-ref href="#user-content-fn-3" title="note">"gearRatio"</a>: <a data-footnote-ref href="#user-content-fn-4" title="note">6.75</a>,
+      <a data-footnote-ref href="#user-content-fn-5" title="note">"diameter"</a>: <a data-footnote-ref href="#user-content-fn-6" title="note">4.0</a>
     },
-    <a data-footnote-ref href="#user-content-fn-5">"angle"</a>: {
-      <a data-footnote-ref href="#user-content-fn-6">"gearRatio"</a>: 12.8
+    <a data-footnote-ref href="#user-content-fn-7" title="note">"angle"</a>: {
+      <a data-footnote-ref href="#user-content-fn-8" title="note">"gearRatio"</a>: <a data-footnote-ref href="#user-content-fn-9" title="note">12.8</a>
     }
   },
-  <a data-footnote-ref href="#user-content-fn-7">"statorCurrentLimit"</a>: {
-    <a data-footnote-ref href="#user-content-fn-8">"drive"</a>: 40,
-    <a data-footnote-ref href="#user-content-fn-9">"angle"</a>: 20
+  <a data-footnote-ref href="#user-content-fn-10" title="note">"statorCurrentLimit"</a>: {
+    <a data-footnote-ref href="#user-content-fn-11" title="note">"drive"</a>: <a data-footnote-ref href="#user-content-fn-12" title="note">40</a>,
+    <a data-footnote-ref href="#user-content-fn-13" title="note">"angle"</a>: <a data-footnote-ref href="#user-content-fn-14" title="note">20</a>
   }
 }
 </code></pre>
@@ -41,40 +41,40 @@ Several fields that existed before 2026.8.05 are gone: `friction`, `steerRotatio
 
     **Type:** number
 
-    **Typical:** `4.4` to `8.1`, such as `6.75` for an SDS MK4i L2
+[^4]: `6.75` is an SDS MK4i L2. Most modules are between `4.4` and `8.1`.
 
     See [Standard conversion factors](../standard-conversion-factors.md).
 
-[^4]: The wheel diameter. Measure your own wheels for the best odometry.
+[^5]: The wheel diameter.
 
     **Type:** number, in inches
 
-    **Typical:** `4`, or `3` for a REV MAXSwerve
+[^6]: `4` for most modules, `3` for a REV MAXSwerve. Measure your own wheels for the best odometry.
 
-[^5]: The angle (steering) motor's gear ratio.
+[^7]: The angle (steering) motor's gear ratio.
 
     **Type:** object, with `gearRatio`
 
-[^6]: The steering reduction: motor turns per module turn, as the `X` in `X:1`.
+[^8]: The steering reduction: motor turns per module turn, as the `X` in `X:1`.
 
     **Type:** number
 
-    **Typical:** `11.3` to `26.1`, such as `12.8` for an SDS MK4 and `21.43` for an MK4i, or `46.42` for a REV MAXSwerve
+[^9]: `12.8` is an SDS MK4. Most modules are between `11.3` and `26.1`, such as `21.43` for an MK4i. A REV MAXSwerve is `46.42`.
 
     See [Standard conversion factors](../standard-conversion-factors.md).
 
-[^7]: Optional. The motors' stator current limits.
+[^10]: Optional. The motors' stator current limits.
 
     **Type:** object, with `drive` and `angle`
 
-[^8]: Optional, default `40`. The drive motor's stator current limit.
+[^11]: Optional, default `40`. The drive motor's stator current limit.
 
     **Type:** whole number, in amps
 
-    **Typical:** `40` to `80`
+[^12]: Usually `40` to `80`.
 
-[^9]: Optional, default `20`. The angle motor's stator current limit.
+[^13]: Optional, default `20`. The angle motor's stator current limit.
 
     **Type:** whole number, in amps
 
-    **Typical:** `20` to `40`
+[^14]: Usually `20` to `40`.
