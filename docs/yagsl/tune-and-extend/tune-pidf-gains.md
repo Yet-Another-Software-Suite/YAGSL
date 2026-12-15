@@ -77,17 +77,17 @@ For example, with the generator's starting gains for SparkMAX NEO modules. Click
 
 <pre class="language-json"><code class="lang-json">{
   "drive": {
-    <a data-footnote-ref href="#user-content-fn-1" title="note">"p"</a>: 1,
+    <a data-footnote-ref href="#user-content-fn-1">"p"</a>: 1,
     "i": 0,
     "d": 0,
     "s": 0,
-    <a data-footnote-ref href="#user-content-fn-2" title="note">"v"</a>: 0,
+    <a data-footnote-ref href="#user-content-fn-2">"v"</a>: 0,
     "a": 0
   },
   "angle": {
-    <a data-footnote-ref href="#user-content-fn-3" title="note">"p"</a>: 40,
+    <a data-footnote-ref href="#user-content-fn-3">"p"</a>: 40,
     "i": 0,
-    <a data-footnote-ref href="#user-content-fn-4" title="note">"d"</a>: 0.3,
+    <a data-footnote-ref href="#user-content-fn-4">"d"</a>: 0.3,
     "s": 0,
     "v": 0,
     "a": 0
@@ -212,22 +212,10 @@ Then tune the azimuth, then the drive. [Practice in simulation](../get-started/p
 The example README lists one known issue for this release: dashboard auto-align only drives correctly while the robot faces 0° (toward the blue alliance). Zero the heading facing 0° before enabling `autoalign/enabled`. The `driveToPose` commands themselves are not affected.
 {% endhint %}
 
-[^1]: The drive's proportional gain.
+[^1]: The drive's kP, in volts per wheel rotation per second of error.
 
-    **Units:** volts per wheel rotation per second of speed error
+[^2]: The drive's kV. At `0`, YAGSL works it out from the motor and gearing.
 
-[^2]: The drive's kV.
+[^3]: The angle's kP, in volts per rotation of error.
 
-    **Units:** volts per wheel rotation per second
-
-    Left at `0`, YAGSL works it out from the drive motor's free speed and your gearing, so the drive has a feedforward before you tune anything.
-
-[^3]: The angle's proportional gain.
-
-    **Units:** volts per rotation of angle error
-
-[^4]: The angle's derivative gain.
-
-    **Units:** volts per rotation per second of angle error
-
-    Damps the overshoot a large `p` causes.
+[^4]: The angle's kD. Damps overshoot.
