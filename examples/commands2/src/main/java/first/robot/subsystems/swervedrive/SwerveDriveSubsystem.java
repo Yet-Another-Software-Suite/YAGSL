@@ -108,7 +108,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
    * (from {@code deploy/pathplanner/navgrid.json}) and follows it with the {@link PPHolonomicDriveController}
    * configured in {@link #configurePathPlanner()}. The robot comes to a stop at the pose.
    *
-   * @param pose {@link Pose2d} to drive to. Field relative, blue-origin where 0deg is facing towards RED alliance.
+   * @param pose {@link Pose2d} to drive to. Field relative, origin at the field's center, 0deg facing the blue alliance (+X).
    * @return {@link Command} that pathfinds to the pose, ending when it arrives.
    */
   public Command driveToPose(Pose2d pose)
@@ -121,7 +121,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
    * rotation PID controllers from the {@link SwerveDriveConfig}. No path planning, so nothing steers it around
    * obstacles; it runs until canceled.
    *
-   * @param pose {@link Pose2d} to drive to. Field relative, blue-origin where 0deg is facing towards RED alliance.
+   * @param pose {@link Pose2d} to drive to. Field relative, origin at the field's center, 0deg facing the blue alliance (+X).
    * @return {@link Command} that drives to the pose.
    */
   public Command driveToPoseYAMS(Pose2d pose)
@@ -130,7 +130,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
   }
 
   /**
-   * Zero the odometry heading, so the way the robot faces becomes field-relative "forward" (0deg, red alliance side).
+   * Zero the odometry heading, so the way the robot faces becomes field-relative "forward" (0deg, toward the blue alliance).
    * The gyro is not changed.
    *
    * @return {@link Command} that zeroes the odometry heading.
@@ -213,7 +213,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
   /**
    * Reset the pose estimator (and, in simulation, the ground truth pose) to the given pose.
    *
-   * @param pose Pose to reset to. Field relative, blue-origin.
+   * @param pose Pose to reset to. Field relative, origin at the field's center.
    */
   public void resetOdometry(Pose2d pose)
   {
@@ -236,7 +236,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
    * Fuse a vision-derived pose measurement, e.g. from {@link first.robot.subsystems.vision.LimelightVisionSubsystem}, into the
    * drive's pose estimator.
    *
-   * @param visionPose        Vision-measured {@link Pose2d}, field relative, blue-origin.
+   * @param visionPose        Vision-measured {@link Pose2d}, field relative, origin at the field's center.
    * @param timestampSeconds  Timestamp the measurement was taken at, matching {@link org.wpilib.system.Timer#getTimestamp()}.
    */
   public void addVisionMeasurement(Pose2d visionPose, double timestampSeconds)

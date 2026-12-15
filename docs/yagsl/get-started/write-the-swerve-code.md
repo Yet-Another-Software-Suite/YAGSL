@@ -319,7 +319,7 @@ Build the project, and make sure it compiles.
 
 [^8]: Stick values under 5% count as 0.
 
-[^9]: On the red alliance, turns the sticks around so forward is still away from you.
+[^9]: On the blue alliance, turns the sticks around so forward is still away from you.
 
 [^10]: 3m toward the scoring table.
 

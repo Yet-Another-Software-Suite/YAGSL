@@ -67,7 +67,7 @@ driveStream = SwerveInputStream.of(robot.swerve.getDrive(), () -> -hid.getLeftY(
 
 * Every axis is negated, since Xbox sticks read negative when pushed forward or left.
 * Keep `withDeadband`. With the heading stick centered, the deadband stops the robot from turning. Without one, a centered stick turns the robot to 0°.
-* `withAllianceRelativeControl()` flips the left stick and the heading stick on the red alliance. A heading is field relative: 0° faces the blue alliance (+X).
+* `withAllianceRelativeControl()` flips the left stick and the heading stick on the blue alliance, so up always faces away from your driver station. A heading is field relative: 0° faces the blue alliance (+X), so a blue driver's "up" is 180°.
 
 **Check it:** the code builds.
 {% endstep %}
@@ -123,7 +123,7 @@ driverXbox.a().onTrue(Commands.runOnce(() -> headingControlEnabled = !headingCon
 ## If it didn't work
 
 * **The robot turns the wrong way, or faces the opposite way:** check `gyroInvert` in [swervedrive.json](../reference/json-schema/swervedrive-json.md), then reset the heading while facing away from your driver station.
-* **Wrong only on the red alliance:** the stream is missing `withAllianceRelativeControl()`.
+* **Wrong only on the blue alliance:** the stream is missing `withAllianceRelativeControl()`.
 * **It overshoots or wobbles around the heading:** lower the rotation controller's kP.
 * **It stops a few degrees short:** raise kP. YAMS stops modules below 0.1m/s, so a low kP can't close a small gap.
 * **"Attempting to enter HEADING mode without a heading":** the stream has `withHeadingControl` but no `withControllerHeadingAxis` or `withHeading`.
