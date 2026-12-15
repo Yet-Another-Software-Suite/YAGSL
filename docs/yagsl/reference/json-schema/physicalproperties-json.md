@@ -67,4 +67,4 @@ Several fields that existed before 2026.8.05 are gone: `friction`, `steerRotatio
 
     **Type:** whole number, in amps
 
-[^11]: Usually `20` to `40`.
+[^11]: Usually `20` to `40`, or `40` to `80` for a Kraken.
