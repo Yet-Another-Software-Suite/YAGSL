@@ -42,7 +42,7 @@ swerve.setDefaultCommand(swerve.driveFieldRelative(driveDirectAngle));
 `withControllerHeadingAxis(headingX, headingY)` plus `withHeadingControl(() -> true)` makes the robot turn to face wherever the right stick points instead of spinning at an angular velocity, the same "point the stick where you want the robot to face" behavior the old `SwerveController.getTargetSpeeds()` heading-hold path provided. Heading control needs a rotation controller on the drive (`SwerveDriveConfig.withRotationController(...)`). If you leave `withHeadingControl` off and drive with the angular-velocity stream instead, the steps below are identical; only the exact symptom description changes slightly.
 
 {% hint style="info" %}
-A stick heading is field relative, not alliance relative. If you're testing from the red alliance wall, flip both heading axes (multiply them by `-1`), as the `commands2` example's `RobotContainer` does.
+A stick heading is field relative, not alliance relative: the stick pointed up asks for 0°, which faces the blue alliance (+X). If you're testing from the blue alliance wall, flip both heading axes (multiply them by `-1`).
 {% endhint %}
 
 ## The eight steps
