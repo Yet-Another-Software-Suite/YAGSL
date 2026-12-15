@@ -127,9 +127,7 @@ There is no per-module `useCosineCompensator` toggle anymore. Cosine compensatio
 
     **Type:** number, in inches
 
-[^16]: `12.0` is 12 inches.
-
-    `front` is a little less than half the frame's length in inches, and `left` a little less than half its width.
+[^16]: 12in
 
 [^17]: How many inches the module's center is toward the left of the robot, from the robot's center. Negative for a right module.
 
