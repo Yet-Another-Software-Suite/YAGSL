@@ -123,12 +123,14 @@ There is no per-module `useCosineCompensator` toggle anymore. Cosine compensatio
 
     See [Standard conversion factors](../standard-conversion-factors.md#inversions).
 
-[^15]: How far the module's center is toward the front of the robot, from the robot's center. Negative for a back module.
+[^15]: How many inches the module's center is toward the front of the robot, from the robot's center. Negative for a back module.
 
     **Type:** number, in inches
 
-[^16]: `front` is a little less than half the frame's length, and `left` a little less than half its width.
+[^16]: `12.0` is 12 inches.
 
-[^17]: How far the module's center is toward the left of the robot, from the robot's center. Negative for a right module.
+    `front` is a little less than half the frame's length in inches, and `left` a little less than half its width.
+
+[^17]: How many inches the module's center is toward the left of the robot, from the robot's center. Negative for a right module.
 
     **Type:** number, in inches
