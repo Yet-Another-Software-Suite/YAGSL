@@ -26,12 +26,12 @@ In `swervedrive.json` the gyro is one object plus two drive-wide settings. Click
 
 <pre class="language-json"><code class="lang-json">{
   "gyro": {
-    <a data-footnote-ref href="#user-content-fn-1" title="note">"type"</a>: <a data-footnote-ref href="#user-content-fn-2" title="note">"pigeon2_can"</a>,
-    <a data-footnote-ref href="#user-content-fn-3" title="note">"id"</a>: <a data-footnote-ref href="#user-content-fn-4" title="note">13</a>,
-    <a data-footnote-ref href="#user-content-fn-5" title="note">"canbus"</a>: <a data-footnote-ref href="#user-content-fn-6" title="note">"canivore"</a>
+    <a data-footnote-ref href="#user-content-fn-1">"type"</a>: <a data-footnote-ref href="#user-content-fn-2" title="note">"pigeon2_can"</a>,
+    <a data-footnote-ref href="#user-content-fn-3">"id"</a>: <a data-footnote-ref href="#user-content-fn-4" title="note">13</a>,
+    <a data-footnote-ref href="#user-content-fn-5">"canbus"</a>: <a data-footnote-ref href="#user-content-fn-6" title="note">"canivore"</a>
   },
-  <a data-footnote-ref href="#user-content-fn-7" title="note">"gyroAxis"</a>: <a data-footnote-ref href="#user-content-fn-8" title="note">"yaw"</a>,
-  <a data-footnote-ref href="#user-content-fn-9" title="note">"gyroInvert"</a>: true,
+  <a data-footnote-ref href="#user-content-fn-7">"gyroAxis"</a>: <a data-footnote-ref href="#user-content-fn-8" title="note">"yaw"</a>,
+  <a data-footnote-ref href="#user-content-fn-9">"gyroInvert"</a>: true,
   "modules": ["frontleft.json", "frontright.json", "backleft.json", "backright.json"]
 }
 </code></pre>
@@ -223,36 +223,20 @@ Communicates over CAN. Set `canbus` to `""` for `can_s0` or to the bus number of
 * Always keep the robot still for a few seconds after power-on if your device does an on-the-fly calibration; moving during that window produces a bad heading for the rest of the match.
 * If the robot's heading drifts over a match, see [Swerve Drive Drift Causes](../../fix-a-problem/swerve-drift-causes.md).
 
-[^1]: The gyro's model and how it connects, written `vendor_connection`.
+[^1]: The gyro and how it connects, as `vendor_connection`. **Type:** string
 
-    **Type:** string
+[^2]: A Pigeon 2 on CAN.
 
-    Use `custom` to build the gyro yourself. See [Custom gyro](gyroscopes.md#custom-gyro).
+[^3]: The gyro's CAN ID. **Type:** integer
 
-[^2]: A Pigeon 2 on CAN. See [Supported gyroscope types](#supported-gyroscope-types) for the rest.
+[^4]: Unique on its bus, 0 to 62.
 
-[^3]: The gyro's CAN ID.
+[^5]: The CAN bus. `""` is `can_s0`, `"1"` is `can_s1`. **Type:** string
 
-    **Type:** integer
+[^6]: A CANivore's name, which only a Pigeon 2 takes.
 
-    Ignored by gyros that aren't on CAN.
+[^7]: The sensor axis read as the heading. **Type:** string
 
-[^4]: 0 to 62, and unique among devices of the same kind on its bus.
+[^8]: Change it only if the gyro is mounted on its side.
 
-[^5]: The CAN bus the gyro is on.
-
-    **Type:** string
-
-    `""` is the SystemCore bus `can_s0`, and a bus number such as `"1"` is `can_s1`. See [Control system and CAN buses](../json-schema/#control-system-and-can-buses).
-
-[^6]: A CANivore's name, which only a Pigeon 2 takes. Most robots use `""`.
-
-[^7]: The sensor axis that points up through the robot, read as the heading.
-
-    **Type:** string: `yaw`, `pitch` or `roll`
-
-[^8]: The default. Only change it if the gyro is mounted on its edge or at an angle.
-
-[^9]: Inverts the heading reading.
-
-    If the robot spins out of control with no controller input, flip this.
+[^9]: Flip it if the robot spins with no controller input.

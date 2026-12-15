@@ -20,9 +20,9 @@ The live reading shows up on the dashboard under `Mechanisms/swerve/modules/<nam
 `absoluteEncoder` is a `DeviceJson`-shaped object, `"<encoder>_<connection>"`. Click a field for what it means:
 
 <pre class="language-json"><code class="lang-json">{
-  "absoluteEncoder": { <a data-footnote-ref href="#user-content-fn-1" title="note">"type"</a>: <a data-footnote-ref href="#user-content-fn-2" title="note">"cancoder_can"</a>, <a data-footnote-ref href="#user-content-fn-3" title="note">"id"</a>: 11, <a data-footnote-ref href="#user-content-fn-4" title="note">"channel"</a>: 0, <a data-footnote-ref href="#user-content-fn-5" title="note">"canbus"</a>: "" },
-  <a data-footnote-ref href="#user-content-fn-6" title="note">"absoluteEncoderOffset"</a>: <a data-footnote-ref href="#user-content-fn-7" title="note">-18.281</a>,
-  <a data-footnote-ref href="#user-content-fn-8" title="note">"absoluteEncoderInverted"</a>: false
+  "absoluteEncoder": { <a data-footnote-ref href="#user-content-fn-1">"type"</a>: <a data-footnote-ref href="#user-content-fn-2" title="note">"cancoder_can"</a>, <a data-footnote-ref href="#user-content-fn-3">"id"</a>: 11, <a data-footnote-ref href="#user-content-fn-4">"channel"</a>: 0, <a data-footnote-ref href="#user-content-fn-5">"canbus"</a>: "" },
+  <a data-footnote-ref href="#user-content-fn-6">"absoluteEncoderOffset"</a>: <a data-footnote-ref href="#user-content-fn-7" title="note">-18.281</a>,
+  <a data-footnote-ref href="#user-content-fn-8">"absoluteEncoderInverted"</a>: false
 }
 </code></pre>
 
@@ -109,38 +109,20 @@ Which `_attached` types work depends on the angle motor controller:
 * Re-check offsets any time a module is disassembled. Even a "put it back the same way" rebuild can shift the magnet by a few degrees, and swerve is unforgiving of small offset errors at low speed.
 * If you swap a module between corners, its encoder wiring moves with it. The offset value does not automatically follow. See [Verify Module Locations](../../fix-a-problem/verify-module-locations.md).
 
-[^1]: The encoder's model and how it connects, written `encoder_connection`.
-
-    **Type:** string
-
-    The connection decides which of `id`, `channel` and `canbus` are used. See [Supported absolute encoder types](#supported-absolute-encoder-types).
+[^1]: The encoder and how it connects, as `encoder_connection`. **Type:** string
 
 [^2]: A CANcoder on CAN.
 
-[^3]: The encoder's CAN ID, for `_can` encoders.
+[^3]: The CAN ID, for `_can` encoders. **Type:** integer
 
-    **Type:** integer
+[^4]: The SmartIO channel, for `_dio` and `_analog` encoders. **Type:** integer
 
-[^4]: The SmartIO channel, for `_dio` and `_analog` encoders.
+[^5]: The CAN bus, for `_can` encoders. `""` is `can_s0`. **Type:** string
 
-    **Type:** integer
+[^6]: Added so the wheel reads 0° facing forward. **Units:** degrees
 
-    `_attached` encoders use none of `id`, `channel` and `canbus`: they're read through the module's angle motor controller.
+    config.yagsl.com works it out for you.
 
-[^5]: The CAN bus, for `_can` encoders.
+[^7]: Each module has its own.
 
-    **Type:** string
-
-    `""` is the SystemCore bus `can_s0`, and a bus number such as `"1"` is `can_s1`. A CANcoder also takes a CANivore's name. See [Control system and CAN buses](../json-schema/#control-system-and-can-buses).
-
-[^6]: Added to the reading so the wheel reads `0°` facing forward, with the bevel gear to the left.
-
-    **Units:** degrees
-
-    Square the wheel up by hand, read `Raw Absolute Encoder` on the dashboard, and enter the negative of it. config.yagsl.com does this for you.
-
-[^7]: Anywhere from -360 to 360. Each module has its own.
-
-[^8]: Inverts the encoder's reading.
-
-    Should rarely, if ever, need to be `true`.
+[^8]: Inverts the reading. Rarely needed.
