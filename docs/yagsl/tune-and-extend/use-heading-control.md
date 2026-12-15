@@ -67,7 +67,7 @@ driveStream = SwerveInputStream.of(robot.swerve.getDrive(), () -> -hid.getLeftY(
 
 * Every axis is negated, since Xbox sticks read negative when pushed forward or left.
 * Keep `withDeadband`. With the heading stick centered, the deadband stops the robot from turning. Without one, a centered stick turns the robot to 0°.
-* `withAllianceRelativeControl()` flips the left stick and the heading stick on the red alliance, so up always faces away from your driver station. A heading is field relative: 0° faces the red alliance wall, wherever the field's (0, 0) is.
+* `withAllianceRelativeControl()` flips the left stick and the heading stick on the red alliance. A heading is field relative: 0° faces the blue alliance (+X).
 
 **Check it:** the code builds.
 {% endstep %}
