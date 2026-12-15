@@ -17,21 +17,14 @@ The live reading shows up on the dashboard under `Mechanisms/swerve/modules/<nam
 
 ## Configure an absolute encoder
 
-`absoluteEncoder` is a `DeviceJson`-shaped object, `"<encoder>_<connection>"`:
+`absoluteEncoder` is a `DeviceJson`-shaped object, `"<encoder>_<connection>"`. Click a field for what it means:
 
-```json
-{
-  "absoluteEncoder": { "type": "cancoder_can", "id": 11, "channel": 0, "canbus": "" },
-  "absoluteEncoderOffset": -18.281,
-  "absoluteEncoderInverted": false
+<pre class="language-json"><code class="lang-json">{
+  "absoluteEncoder": { <a data-footnote-ref href="#user-content-fn-1">"type"</a>: <a data-footnote-ref href="#user-content-fn-2" title="note">"cancoder_can"</a>, <a data-footnote-ref href="#user-content-fn-3">"id"</a>: 11, <a data-footnote-ref href="#user-content-fn-4">"channel"</a>: 0, <a data-footnote-ref href="#user-content-fn-5">"canbus"</a>: "" },
+  <a data-footnote-ref href="#user-content-fn-6">"absoluteEncoderOffset"</a>: <a data-footnote-ref href="#user-content-fn-7" title="note">-18.281</a>,
+  <a data-footnote-ref href="#user-content-fn-8">"absoluteEncoderInverted"</a>: false
 }
-```
-
-* `absoluteEncoderOffset`: degrees to add so the wheel reads `0°` when facing forward with the bevel gear to the left. Read this off `Raw Absolute Encoder` on the dashboard with the wheel manually squared up, then enter the negative of that raw value (config.yagsl.com does this arithmetic for you).
-* `absoluteEncoderInverted`: should rarely, if ever, need to be `true`.
-* For `_can` encoders, set `id` and `canbus`. `canbus` is `""` for the SystemCore bus `can_s0`, or the bus number, such as `"1"` for `can_s1`; a CANcoder also takes a CANivore's name. See [Control system and CAN buses](../json-schema/#control-system-and-can-buses).
-* For encoders wired to a SystemCore SmartIO port (`_dio` and `_analog`), set `channel` to the SmartIO channel instead of `id`/`canbus`.
-* For `_attached` encoders, `id`, `channel` and `canbus` are all unused: the encoder is read through the module's angle motor controller.
+</code></pre>
 
 {% hint style="warning" %}
 If a module spins continuously without settling, try inverting its angle motor before suspecting the absolute encoder.
@@ -115,3 +108,21 @@ Which `_attached` types work depends on the angle motor controller:
 * Set the offset with the wheel physically squared to the robot, not by eyeballing degrees on the dashboard from an arbitrary position.
 * Re-check offsets any time a module is disassembled. Even a "put it back the same way" rebuild can shift the magnet by a few degrees, and swerve is unforgiving of small offset errors at low speed.
 * If you swap a module between corners, its encoder wiring moves with it. The offset value does not automatically follow. See [Verify Module Locations](../../fix-a-problem/verify-module-locations.md).
+
+[^1]: The encoder and how it connects, as `encoder_connection`. **Type:** string
+
+[^2]: A CANcoder on CAN.
+
+[^3]: The CAN ID, for `_can` encoders. **Type:** integer
+
+[^4]: The SmartIO channel, for `_dio` and `_analog` encoders. **Type:** integer
+
+[^5]: The CAN bus, for `_can` encoders. `""` is `can_s0`. **Type:** string
+
+[^6]: Added so the wheel reads 0° facing forward. **Units:** degrees
+
+    config.yagsl.com works it out for you.
+
+[^7]: Each module has its own.
+
+[^8]: Inverts the reading. Rarely needed.

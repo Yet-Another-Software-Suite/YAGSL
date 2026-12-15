@@ -4,7 +4,7 @@ Wire YAGSL into your robot code. `SwerveParser` reads your `swerve/base` config 
 
 ## Create a swerve subsystem
 
-Click an ⓘ in the code for what it means.
+Click an ⓘ or underlined name in the code for what it means.
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -72,7 +72,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
   @Override
   public void simulationPeriodic()
   {
-    drive.<a data-footnote-ref href="#user-content-fn-7" title="note">simIterate</a>();
+    drive.<a data-footnote-ref href="#user-content-fn-7">simIterate</a>();
   }
 }
 </code></pre>
@@ -225,7 +225,7 @@ public class RobotContainer
                 () -&gt; -driverXbox.getLeftX(),
                 () -&gt; -driverXbox.getRightX())
             .withDeadband(<a data-footnote-ref href="#user-content-fn-8" title="note">0.05</a>)
-            .<a data-footnote-ref href="#user-content-fn-9" title="note">withAllianceRelativeControl</a>();
+            .<a data-footnote-ref href="#user-content-fn-9">withAllianceRelativeControl</a>();
 
   public RobotContainer()
   {
@@ -275,7 +275,7 @@ public class AngularVelocityTeleop implements OpMode
     driveStream = SwerveInputStream.of(robot.swerve.getDrive(), () -&gt; -hid.getLeftY(), () -&gt; -hid.getLeftX())
         .withControllerRotationAxis(() -&gt; -hid.getRightX())
         .withDeadband(<a data-footnote-ref href="#user-content-fn-8" title="note">0.05</a>)
-        .<a data-footnote-ref href="#user-content-fn-9" title="note">withAllianceRelativeControl</a>();
+        .<a data-footnote-ref href="#user-content-fn-9">withAllianceRelativeControl</a>();
 
     Command driveCommand = robot.swerve.run(coroutine -&gt; {
       while (true)
@@ -303,34 +303,24 @@ Complete projects for both are in the [YAGSL examples](../../../examples).
 
 Build the project, and make sure it compiles.
 
-[^1]: Where the robot starts on the field: `x` and `y` in meters, then its heading as a `Rotation2d`.
+[^1]: 3 m toward the blue alliance, 3 m toward the scoring table, facing 0°.
 
-    In 2027 the field's origin is its center, +X points toward the blue alliance and +Y toward the scoring table. So here the robot is 3 m toward the blue alliance and 3 m toward the scoring table, facing 0°, toward the blue alliance. Odometry starts from this pose.
+    The field's origin is its center.
 
-[^2]: `kP` of the drive-to-pose translation controller.
+[^2]: kP, in meters per second per meter from the target.
 
-    **Units:** meters per second of speed per meter from the target
+    Live tuning needs both controllers set.
 
-    Live tuning only shows up when both drive-to-pose controllers are set, even if you only tune the modules. See [Drive to a pose](../tune-and-extend/drive-to-a-pose.md).
+[^3]: kP, in radians per second per radian. Heading control uses it too.
 
-[^3]: `kP` of the drive-to-pose rotation controller, which heading control uses too.
+[^4]: Publishes under `Mechanisms/swerve` in NetworkTables.
 
-    **Units:** radians per second of turn per radian of heading error
+[^5]: `HIGH` adds the live tuning values. `LOW` is enough for a swerve widget.
 
-[^4]: The drive's telemetry name. The drive publishes under `Mechanisms/swerve` in NetworkTables, where the next steps read it.
+[^6]: Must match where your JSON is: `src/main/deploy/swerve/base`.
 
-[^5]: How much the drive publishes: `LOW` is what a dashboard's swerve widget needs, `MID` adds the field-relative chassis speeds, and `HIGH` adds the live tuning values.
+[^7]: Steps the simulated drive. Only runs in simulation.
 
-    Live tuning needs `HIGH`. See [Telemetry](../how-it-works/telemetry-and-vision.md).
+[^8]: Stick values under 5% count as 0.
 
-[^6]: The config folder YAGSL reads, inside `src/main/deploy`. It must match where your JSON files are: `src/main/deploy/swerve/base`.
-
-    See [Directory layout](../reference/json-schema/README.md#directory-layout).
-
-[^7]: Steps the simulated swerve drive. `simulationPeriodic()` only runs in simulation, so this never runs on the real robot.
-
-[^8]: How far a stick has to move before it counts, as a fraction of its full travel.
-
-    `0.05` is 5%, so a stick resting a little off center doesn't creep the robot.
-
-[^9]: On the blue alliance, turns the sticks around 180° so pushing forward still drives away from your driver station. The field's +X points toward the blue alliance, so a blue driver looks toward -X.
+[^9]: On the blue alliance, turns the sticks around so forward is still away from you.

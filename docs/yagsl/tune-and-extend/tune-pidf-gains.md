@@ -73,32 +73,27 @@ Tuning position, like the steering/angle/azimuth motors!
 The schema changed in YAGSL 2026.8.05; `f` and `iz` (integral zone) and the old `output` clamp are gone. Feedforward is now expressed as `s`/`v`/`a` (`kS`/`kV`/`kA`, matching WPILib's `SimpleMotorFeedforward`). See the [schema changes reference](../upgrading/schema-changes.md) if you're migrating an older config by hand.
 {% endhint %}
 
-For example:
+For example, with the generator's starting gains for SparkMAX NEO modules. Click a field for what it means:
 
-```json
-{
+<pre class="language-json"><code class="lang-json">{
   "drive": {
-    "p": 1,
+    <a data-footnote-ref href="#user-content-fn-1">"p"</a>: 1,
     "i": 0,
     "d": 0,
     "s": 0,
-    "v": 0,
+    <a data-footnote-ref href="#user-content-fn-2">"v"</a>: 0,
     "a": 0
   },
   "angle": {
-    "p": 40,
+    <a data-footnote-ref href="#user-content-fn-3">"p"</a>: 40,
     "i": 0,
-    "d": 0.3,
+    <a data-footnote-ref href="#user-content-fn-4">"d"</a>: 0.3,
     "s": 0,
     "v": 0,
     "a": 0
   }
 }
-```
-
-These are the generator's starting gains for SparkMAX NEO modules.
-
-If you leave drive `v` (kV) at `0`, YAGSL auto-derives it from the drive motor's free speed and your gearing, so a reasonable feedforward exists even before you've tuned anything by hand.
+</code></pre>
 
 You can also add a `pidfproperties_sim.json` alongside it. YAGSL loads that one instead when running in simulation (`RobotBase.isSimulation()`), so you can use looser gains in sim without touching your competition robot's config.
 
@@ -216,3 +211,11 @@ Then tune the azimuth, then the drive. [Practice in simulation](../get-started/p
 {% hint style="info" %}
 The example README lists one known issue for this release: dashboard auto-align only drives correctly while the robot faces 0° (toward the blue alliance). Zero the heading facing 0° before enabling `autoalign/enabled`. The `driveToPose` commands themselves are not affected.
 {% endhint %}
+
+[^1]: The drive's kP, in volts per wheel rotation per second of error.
+
+[^2]: The drive's kV. At `0`, YAGSL works it out from the motor and gearing.
+
+[^3]: The angle's kP, in volts per rotation of error.
+
+[^4]: The angle's kD. Damps overshoot.
