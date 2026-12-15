@@ -45,7 +45,9 @@ Several fields that existed before 2026.8.05 are gone: `friction`, `steerRotatio
 
     **Type:** number, in inches
 
-[^5]: `4` for most modules, `3` for a REV MAXSwerve. Measure your own wheels for the best odometry.
+[^5]: `4.0` is 4 in. Most modules have 4 in wheels, and a REV MAXSwerve has 3 in.
+
+    Measure your own wheels for the best odometry.
 
 [^6]: The angle (steering) motor's reduction: motor turns per module turn, as the `X` in `X:1`.
 
