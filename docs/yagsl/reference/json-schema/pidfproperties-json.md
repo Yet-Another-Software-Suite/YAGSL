@@ -38,7 +38,13 @@ There is no more `f` (feedforward) or `iz` (integral zone) field, and no more `o
 
 [^1]: The drive's kP. **Type:** number, in volts per wheel rotation per second of error
 
-[^2]: `1` to `4` for most drive motors.
+[^2]: A starting drive `p` by motor:
+
+    | Motor | `p` |
+    | ----- | --- |
+    | Kraken X60 (TalonFX) | 1 |
+    | NEO (SparkMAX) | 1 |
+    | NEO 550 (SparkMAX) | 4 |
 
 [^3]: The drive's kI. Leave it at `0`.
 
@@ -46,10 +52,21 @@ There is no more `f` (feedforward) or `iz` (integral zone) field, and no more `o
 
 [^5]: The angle's kP. **Type:** number, in volts per rotation of error
 
-[^6]: The SparkMAX NEO start. Most use `8` to `40`.
+[^6]: The NEO on a SparkMAX. A starting angle `p` by motor:
+
+    | Motor | `p` |
+    | ----- | --- |
+    | Kraken X60 (TalonFX) | 15 |
+    | NEO (SparkMAX) | 40 |
+    | NEO 550 (SparkMAX) | 12 |
 
 [^7]: The angle's kI. Leave it at `0`.
 
 [^8]: The angle's kD. **Type:** number, in volts per rotation per second
 
-[^9]: `0.3` to `0.6` for most angle motors.
+[^9]: A starting angle `d` by motor:
+
+    | Motor | `d` |
+    | ----- | --- |
+    | Most motors | 0.3 |
+    | NEO 550 | 0.6 |
