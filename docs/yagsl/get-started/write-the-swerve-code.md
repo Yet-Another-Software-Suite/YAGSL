@@ -303,7 +303,7 @@ Complete projects for both are in the [YAGSL examples](../../../examples).
 
 Build the project, and make sure it compiles.
 
-[^1]: 3 m toward the blue alliance, 3 m toward the scoring table, facing 0°.
+[^1]: 3m toward the blue alliance, 3m toward the scoring table, facing 0°.
 
     The field's origin is its center.
 

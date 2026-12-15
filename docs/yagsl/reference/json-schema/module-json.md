@@ -65,13 +65,32 @@ There is no per-module `useCosineCompensator` toggle anymore. Cosine compensatio
 
 [^10]: The CAN bus. `""` is `can_s0`, `"1"` is `can_s1`. **Type:** string
 
-[^11]: Inverts the drive motor. `true` for most SDS, Thrifty and WCP modules.
+[^11]: Inverts the drive motor.
 
-[^12]: Inverts the angle motor. `true` for an MK4i, MK4n, X2i or X2c.
+    | Module | `drive` |
+    | ------ | ------- |
+    | SDS MK4, MK4i, MK4n | `true` |
+    | Thrifty Swerve | `true` |
+    | WCP X2 | `true` |
+    | REV MAXSwerve | `false` |
+
+[^12]: Inverts the angle motor.
+
+    | Module | `angle` |
+    | ------ | ------- |
+    | SDS MK4 | `false` |
+    | SDS MK4i, MK4n | `true` |
+    | WCP X2i, X2c | `true` |
+    | REV MAXSwerve | `false` |
 
 [^13]: The encoder's reading with the wheel forward. **Type:** number, in degrees
 
-[^14]: Optional. Inverts the encoder. `true` for a REV MAXSwerve.
+[^14]: Optional. Inverts the encoder.
+
+    | Module | Value |
+    | ------ | ----- |
+    | Most modules | `false` |
+    | REV MAXSwerve, WCP X2S, WCP XS | `true` |
 
 [^15]: Inches toward the front from the robot's center. **Type:** number
 
