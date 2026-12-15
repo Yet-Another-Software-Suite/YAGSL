@@ -156,7 +156,7 @@ public class SwerveDriveMechanism implements Mechanism
 
 Call `periodic()` from your robot class, before the scheduler runs.
 
-In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond. On the real robot the motor controllers close their loops every millisecond, so this matches them much better than one 20 ms step per loop. The `Notifier` runs on its own thread, and the YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time:
+In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond. On the real robot the motor controllers close their loops every millisecond, so this matches them much better than one 20ms step per loop. The `Notifier` runs on its own thread, and the YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time:
 
 ```java
 package first.robot;
@@ -305,11 +305,7 @@ Build the project, and make sure it compiles.
 
 [^1]: 3m toward the blue alliance, 3m toward the scoring table, facing 0°.
 
-    The field's origin is its center.
-
 [^2]: kP, in meters per second per meter from the target.
-
-    Live tuning needs both controllers set.
 
 [^3]: kP, in radians per second per radian. Heading control uses it too.
 

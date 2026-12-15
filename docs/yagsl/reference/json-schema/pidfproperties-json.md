@@ -40,11 +40,7 @@ There is no more `f` (feedforward) or `iz` (integral zone) field, and no more `o
 
 [^2]: A starting drive `p` by motor:
 
-    | Motor | `p` |
-    | ----- | --- |
-    | Kraken X60 (TalonFX) | 1 |
-    | NEO (SparkMAX) | 1 |
-    | NEO 550 (SparkMAX) | 4 |
+    Kraken X60 (TalonFX): 1, NEO (SparkMAX): 1, NEO 550 (SparkMAX): 4.
 
 [^3]: The drive's kI. Leave it at `0`.
 
@@ -54,11 +50,7 @@ There is no more `f` (feedforward) or `iz` (integral zone) field, and no more `o
 
 [^6]: The NEO on a SparkMAX. A starting angle `p` by motor:
 
-    | Motor | `p` |
-    | ----- | --- |
-    | Kraken X60 (TalonFX) | 15 |
-    | NEO (SparkMAX) | 40 |
-    | NEO 550 (SparkMAX) | 12 |
+    Kraken X60 (TalonFX): 15, NEO (SparkMAX): 40, NEO 550 (SparkMAX): 12.
 
 [^7]: The angle's kI. Leave it at `0`.
 
@@ -66,7 +58,4 @@ There is no more `f` (feedforward) or `iz` (integral zone) field, and no more `o
 
 [^9]: A starting angle `d` by motor:
 
-    | Motor | `d` |
-    | ----- | --- |
-    | Most motors | 0.3 |
-    | NEO 550 | 0.6 |
+    Most motors: 0.3, NEO 550: 0.6.

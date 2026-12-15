@@ -59,7 +59,7 @@ SwerveInputStream headingStream = angularVelocityStream.clone()
 ```
 
 {% hint style="info" %}
-YAMS stops any module asked for less than its velocity deadband (0.1 m/s by default), so a weak rotation gain leaves a small heading error the controller can never close. The YAGSL examples use a rotation `kP` of `3` and a translation `kP` of `4` for that reason.
+YAMS stops any module asked for less than its velocity deadband (0.1m/s by default), so a weak rotation gain leaves a small heading error the controller can never close. The YAGSL examples use a rotation `kP` of `3` and a translation `kP` of `4` for that reason.
 {% endhint %}
 
 Heading control is composed per `SwerveInputStream`, so you can have several drive modes with different heading behavior.

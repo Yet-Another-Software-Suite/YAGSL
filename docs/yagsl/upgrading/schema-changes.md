@@ -217,8 +217,8 @@ For example:
 
 * **`conversionFactors: {drive: {gearRatio, diameter, factor}, angle: {gearRatio, factor}}`** → **`gearing: {drive: {gearRatio, diameter}, angle: {gearRatio}}`.** Renamed and simplified. The precomputed `factor` override is gone: YAMS works out the conversion from `gearRatio` and `diameter`.
 * **`currentLimit: {drive, angle}`** → **`statorCurrentLimit: {drive, angle}`.** Renamed. The defaults are still `40` and `20` A, but it's now a stator limit on every motor controller. It used to be a supply limit on a TalonFX or TalonFXS, and the smart current limit on a SPARK.
-* **`rampRate: {drive, angle}`:** removed. No ramp is applied. The old default was 0.25 s.
-* **`optimalVoltage`:** removed. No voltage compensation is applied. The old default was 12 V, which was also used for the default drive feedforward.
+* **`rampRate: {drive, angle}`:** removed. No ramp is applied. The old default was 0.25s.
+* **`optimalVoltage`:** removed. No voltage compensation is applied. The old default was 12V, which was also used for the default drive feedforward.
 * **`friction: {drive, angle}`, `steerRotationalInertia`, `robotMass` and `wheelGripCoefficientOfFriction`:** removed. They configured the MapleSim simulation, which is gone.
 
 **Old:**
@@ -321,7 +321,7 @@ If you're on old gyro/motor hardware that's no longer supported, budget time to 
 * **Cosine compensation** used to be toggleable per-module (`useCosineCompensator`, default `true`). It's now one setting for the whole drive: `cosineCompensation` in `swervedrive.json`, default `true`. Robot code can still turn it off for one module with `module.getConfig().withCosineCompensation(false)`.
 * **Creating the drive** changed from `new SwerveParser(dir).createSwerveDrive(maximumSpeed)` to `SwerveParser.createSwerveDrive(dir, new SwerveDriveConfig()...)`. See [Deploy and Drive](../get-started/05-deploy-and-drive.md).
 * **No odometry thread.** The old drive updated its odometry on its own thread. Now the pose only updates when you call `drive.updateTelemetry()`, so call it every loop.
-* **Maximum speed.** The old `maximumSpeed` argument is gone. YAGSL works out the maximum module speed from the drive motor's free speed and gearing, but doesn't set a maximum chassis speed. Without `SwerveDriveConfig.withMaximumChassisSpeed(...)`, `SwerveInputStream` scales the joysticks to 4 m/s and 1 rotation per second.
+* **Maximum speed.** The old `maximumSpeed` argument is gone. YAGSL works out the maximum module speed from the drive motor's free speed and gearing, but doesn't set a maximum chassis speed. Without `SwerveDriveConfig.withMaximumChassisSpeed(...)`, `SwerveInputStream` scales the joysticks to 4m/s and 1 rotation per second.
 * **Heading correction** was a JSON-configured PID run inside `SwerveDrive.drive()`. It's removed, and the drive no longer holds its heading on its own. To hold it while the rotation stick is at rest, use `SwerveInputStream.withTranslationOnly(...)`, with gains from `SwerveDriveConfig.withRotationController(PIDController)`. See [Heading correction](upgrading-from-2026-to-2027.md#heading-correction).
 * **Module encoder auto-synchronization**, `SwerveDrive.setModuleEncoderAutoSynchronize(boolean, double)`, is now set per motor controller with `SmartMotorControllerConfig.withFeedbackSynchronizationThreshold(Angle)`.
 * **`SwerveDrive.pushOffsetsToEncoders()` and `SwerveDrive.restoreInternalOffset()`** are removed. The parser picks external or internal feedback for you. See [Module behaviors](../how-it-works/module-behaviors.md#offset-offloading-external-vs.-internal-feedback-sensor).

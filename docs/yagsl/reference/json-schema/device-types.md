@@ -39,7 +39,7 @@ The motor suffix selects the `DCMotor` model used for feedforward and simulation
 * **`neo550`:** `DCMotor.getNeo550(1)`
 * **`vortex`:** `DCMotor.getNeoVortex(1)`
 * **`minion`:** `DCMotor.getMinion(1)`
-* **`pulsar`:** ThriftyBot Pulsar (12 V, 3.1 N·m stall, 189 A stall, 7500 RPM free speed)
+* **`pulsar`:** ThriftyBot Pulsar (12V, 3.1N·m stall, 189A stall, 7500RPM free speed)
 * **`krakenx44`:** `DCMotor.getKrakenX44(1)`
 * **`krakenx60`:** `DCMotor.getKrakenX60(1)`
 * **`falcon`, `falcon500`:** `DCMotor.getFalcon500(1)`
@@ -85,15 +85,15 @@ Used in [module json](module-json.md)'s `absoluteEncoder.type`. Format is `<enco
 * **`andymarkhexbore_attached`:** AndyMark Hex Bore Encoder, plugged into the angle motor controller
 * **`thrifty_analog`:** Thrifty absolute encoder, wired to a SystemCore SmartIO port as an analog input
 * **`thrifty_attached`:** Thrifty 10 pin absolute encoder, plugged into a Thrifty Nova angle motor controller
-* **`analog_attached`:** Generic analog encoder (3.3 V on a Spark), plugged into the angle motor controller
-* **`analog5v_attached`:** Generic 5 V analog encoder, plugged into a SparkMAX/SparkFlex angle motor controller
+* **`analog_attached`:** Generic analog encoder (3.3V on a Spark), plugged into the angle motor controller
+* **`analog5v_attached`:** Generic 5V analog encoder, plugged into a SparkMAX/SparkFlex angle motor controller
 * **`dutycycle_attached`:** Generic duty-cycle encoder, plugged into the angle motor controller
 
 Which `_attached` types work depends on the angle motor controller:
 
 * **SparkMAX / SparkFlex:**
   * `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore` and `dutycycle`, all read as a duty cycle encoder
-  * `analog` (3.3 V per rotation) and `analog5v` (5 V per rotation), which the module reads instead of the SPARK
+  * `analog` (3.3V per rotation) and `analog5v` (5V per rotation), which the module reads instead of the SPARK
   * not `thrifty_attached`
 * **Thrifty Nova:** `thrifty`, `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore`, `dutycycle`, `analog`. Not `analog5v_attached`.
 * **TalonFX / TalonFXS:** None. Use a `_can`, `_dio` or `_analog` encoder.
