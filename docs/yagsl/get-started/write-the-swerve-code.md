@@ -333,4 +333,4 @@ Build the project, and make sure it compiles.
 
     `0.05` is 5%, so a stick resting a little off center doesn't creep the robot.
 
-[^9]: On the red alliance, turns the sticks around 180° so pushing forward still drives away from your driver station.
+[^9]: On the blue alliance, turns the sticks around 180° so pushing forward still drives away from your driver station. The field's +X points toward the blue alliance, so a blue driver looks toward -X.

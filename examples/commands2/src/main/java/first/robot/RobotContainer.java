@@ -54,7 +54,7 @@ public class RobotContainer
   //  - translation: left stick forward drives away from the driver station, left drives left.
   //  - angular velocity: right stick right spins clockwise (YAMS' positive rotation is counter-clockwise).
   //  - heading: the right stick points the direction to face, so up faces away from the driver station.
-  // Translation and the heading stick are alliance relative (flipped on red) by YAMS.
+  // Translation and the heading stick are alliance relative (flipped on blue) by YAMS.
   private final SwerveInputStream driveStream = swerve.getAngularVelocityStream(() -> -driverXbox.getLeftY(),
                                                                                  () -> -driverXbox.getLeftX(),
                                                                                  () -> -driverXbox.getRightX())

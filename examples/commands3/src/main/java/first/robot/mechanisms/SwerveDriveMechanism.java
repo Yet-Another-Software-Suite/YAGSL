@@ -150,7 +150,7 @@ public class SwerveDriveMechanism implements Mechanism
    * translation and rotation PID controllers from the {@link SwerveDriveConfig}. There is no path planning (Commands
    * v3 has no PathPlanner support), so nothing steers it around obstacles.
    *
-   * @param pose {@link Pose2d} to drive to. Field relative, blue-origin where 0deg is facing towards RED alliance.
+   * @param pose {@link Pose2d} to drive to. Field relative, origin at the field's center, 0deg facing the blue alliance (+X).
    * @return {@link Command} that drives to the pose, ending once it is within 2in and 5deg of it.
    */
   public Command driveToPose(Pose2d pose)
@@ -159,7 +159,7 @@ public class SwerveDriveMechanism implements Mechanism
   }
 
   /**
-   * Zero the odometry heading, so the way the robot faces becomes field-relative "forward" (0deg, red alliance side).
+   * Zero the odometry heading, so the way the robot faces becomes field-relative "forward" (0deg, toward the blue alliance).
    * The gyro is not changed.
    *
    * @return {@link Command} that zeroes the odometry heading.
@@ -192,7 +192,7 @@ public class SwerveDriveMechanism implements Mechanism
   /**
    * Reset the pose estimator (and, in simulation, the ground truth pose) to the given pose.
    *
-   * @param pose Pose to reset to. Field relative, blue-origin.
+   * @param pose Pose to reset to. Field relative, origin at the field's center.
    */
   public void resetOdometry(Pose2d pose)
   {
@@ -202,7 +202,7 @@ public class SwerveDriveMechanism implements Mechanism
   /**
    * Fuse a vision-derived pose measurement.
    *
-   * @param visionPose       Vision-measured {@link Pose2d}, field relative, blue-origin.
+   * @param visionPose       Vision-measured {@link Pose2d}, field relative, origin at the field's center.
    * @param timestampSeconds Timestamp the measurement was taken at, matching
    *                         {@link org.wpilib.system.Timer#getTimestamp()}.
    */
