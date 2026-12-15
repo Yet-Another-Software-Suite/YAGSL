@@ -35,7 +35,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
   public SwerveDriveSubsystem()
   {
     var cfg = new SwerveDriveConfig()
-        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-1" title="note">3, 3, Rotation2d.ZERO</a>))
+        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-1" title="note">3</a>, <a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotation2d.ZERO</a>))
         .withSubsystem(this)
         // Live tuning (steps 5 and 7) needs both drive-to-pose controllers.
         .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-2" title="note">4</a>, 0, 0))
@@ -109,7 +109,7 @@ public class SwerveDriveMechanism implements Mechanism
   public SwerveDriveMechanism()
   {
     var cfg = new SwerveDriveConfig()
-        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-1" title="note">3, 3, Rotation2d.ZERO</a>))
+        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-1" title="note">3</a>, <a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotation2d.ZERO</a>))
         .withMechanism(this)
         // Live tuning (steps 5 and 7) needs both drive-to-pose controllers.
         .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-2" title="note">4</a>, 0, 0))
@@ -303,7 +303,7 @@ Complete projects for both are in the [YAGSL examples](../../../examples).
 
 Build the project, and make sure it compiles.
 
-[^1]: 3m toward the blue alliance, 3m toward the scoring table, facing 0°.
+[^1]: 3m toward the blue alliance, from the field's center.
 
 [^2]: kP, in meters per second per meter from the target.
 
@@ -320,3 +320,7 @@ Build the project, and make sure it compiles.
 [^8]: Stick values under 5% count as 0.
 
 [^9]: On the red alliance, turns the sticks around so forward is still away from you.
+
+[^10]: 3m toward the scoring table.
+
+[^11]: Facing 0°, toward the blue alliance.
