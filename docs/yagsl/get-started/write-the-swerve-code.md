@@ -4,7 +4,7 @@ Wire YAGSL into your robot code. `SwerveParser` reads your `swerve/base` config 
 
 ## Create a swerve subsystem
 
-Click an ⓘ in the code for what it means.
+Click an ⓘ or underlined name in the code for what it means.
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -35,7 +35,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
   public SwerveDriveSubsystem()
   {
     var cfg = new SwerveDriveConfig()
-        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-1" title="note">3, 3, Rotation2d.ZERO</a>))
+        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-1" title="note">3</a>, <a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotation2d.ZERO</a>))
         .withSubsystem(this)
         // Live tuning (steps 5 and 7) needs both drive-to-pose controllers.
         .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-2" title="note">4</a>, 0, 0))
@@ -72,7 +72,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
   @Override
   public void simulationPeriodic()
   {
-    drive.<a data-footnote-ref href="#user-content-fn-7" title="note">simIterate</a>();
+    drive.<a data-footnote-ref href="#user-content-fn-7">simIterate</a>();
   }
 }
 </code></pre>
@@ -109,7 +109,7 @@ public class SwerveDriveMechanism implements Mechanism
   public SwerveDriveMechanism()
   {
     var cfg = new SwerveDriveConfig()
-        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-1" title="note">3, 3, Rotation2d.ZERO</a>))
+        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-1" title="note">3</a>, <a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotation2d.ZERO</a>))
         .withMechanism(this)
         // Live tuning (steps 5 and 7) needs both drive-to-pose controllers.
         .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-2" title="note">4</a>, 0, 0))
@@ -156,7 +156,7 @@ public class SwerveDriveMechanism implements Mechanism
 
 Call `periodic()` from your robot class, before the scheduler runs.
 
-In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond. On the real robot the motor controllers close their loops every millisecond, so this matches them much better than one 20 ms step per loop. The `Notifier` runs on its own thread, and the YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time:
+In simulation, a `Notifier` started in `simulationInit()` calls `simIterate()` every millisecond. On the real robot the motor controllers close their loops every millisecond, so this matches them much better than one 20ms step per loop. The `Notifier` runs on its own thread, and the YAMS `SwerveDrive` holds its own lock, so the robot loop can use the drive at the same time:
 
 ```java
 package first.robot;
@@ -225,7 +225,7 @@ public class RobotContainer
                 () -&gt; -driverXbox.getLeftX(),
                 () -&gt; -driverXbox.getRightX())
             .withDeadband(<a data-footnote-ref href="#user-content-fn-8" title="note">0.05</a>)
-            .<a data-footnote-ref href="#user-content-fn-9" title="note">withAllianceRelativeControl</a>();
+            .<a data-footnote-ref href="#user-content-fn-9">withAllianceRelativeControl</a>();
 
   public RobotContainer()
   {
@@ -275,7 +275,7 @@ public class AngularVelocityTeleop implements OpMode
     driveStream = SwerveInputStream.of(robot.swerve.getDrive(), () -&gt; -hid.getLeftY(), () -&gt; -hid.getLeftX())
         .withControllerRotationAxis(() -&gt; -hid.getRightX())
         .withDeadband(<a data-footnote-ref href="#user-content-fn-8" title="note">0.05</a>)
-        .<a data-footnote-ref href="#user-content-fn-9" title="note">withAllianceRelativeControl</a>();
+        .<a data-footnote-ref href="#user-content-fn-9">withAllianceRelativeControl</a>();
 
     Command driveCommand = robot.swerve.run(coroutine -&gt; {
       while (true)
@@ -303,34 +303,24 @@ Complete projects for both are in the [YAGSL examples](../../../examples).
 
 Build the project, and make sure it compiles.
 
-[^1]: Where the robot starts on the field: `x` and `y` in meters, then its heading as a `Rotation2d`.
+[^1]: 3m toward the blue alliance, from the field's center.
 
-    In 2027 the field's origin is its center, +X points toward the blue alliance and +Y toward the scoring table. So here the robot is 3 m toward the blue alliance and 3 m toward the scoring table, facing 0°, toward the blue alliance. Odometry starts from this pose.
+[^2]: kP, in meters per second per meter from the target.
 
-[^2]: `kP` of the drive-to-pose translation controller.
+[^3]: kP, in radians per second per radian. Heading control uses it too.
 
-    **Units:** meters per second of speed per meter from the target
+[^4]: Publishes under `Mechanisms/swerve` in NetworkTables.
 
-    Live tuning only shows up when both drive-to-pose controllers are set, even if you only tune the modules. See [Drive to a pose](../tune-and-extend/drive-to-a-pose.md).
+[^5]: `HIGH` adds the live tuning values. `LOW` is enough for a swerve widget.
 
-[^3]: `kP` of the drive-to-pose rotation controller, which heading control uses too.
+[^6]: Must match where your JSON is: `src/main/deploy/swerve/base`.
 
-    **Units:** radians per second of turn per radian of heading error
+[^7]: Steps the simulated drive. Only runs in simulation.
 
-[^4]: The drive's telemetry name. The drive publishes under `Mechanisms/swerve` in NetworkTables, where the next steps read it.
+[^8]: Stick values under 5% count as 0.
 
-[^5]: How much the drive publishes: `LOW` is what a dashboard's swerve widget needs, `MID` adds the field-relative chassis speeds, and `HIGH` adds the live tuning values.
+[^9]: On the red alliance, turns the sticks around so forward is still away from you.
 
-    Live tuning needs `HIGH`. See [Telemetry](../how-it-works/telemetry-and-vision.md).
+[^10]: 3m toward the scoring table.
 
-[^6]: The config folder YAGSL reads, inside `src/main/deploy`. It must match where your JSON files are: `src/main/deploy/swerve/base`.
-
-    See [Directory layout](../reference/json-schema/README.md#directory-layout).
-
-[^7]: Steps the simulated swerve drive. `simulationPeriodic()` only runs in simulation, so this never runs on the real robot.
-
-[^8]: How far a stick has to move before it counts, as a fraction of its full travel.
-
-    `0.05` is 5%, so a stick resting a little off center doesn't creep the robot.
-
-[^9]: On the red alliance, turns the sticks around 180° so pushing forward still drives away from your driver station.
+[^11]: Facing 0°, toward the blue alliance.

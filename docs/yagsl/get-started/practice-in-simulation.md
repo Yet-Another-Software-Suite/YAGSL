@@ -53,7 +53,7 @@ The config generator's [Quick Start Guide](https://config.yagsl.com/guide#sim-tu
 
 1. Turn on **Live**, pick **Address** and connect to `localhost`, the simulator. On the real robot, use the guide's [Tune Real Robot](https://config.yagsl.com/guide#robot-tune) step and your team number.
 2. Pick **Drive**, press **Start drive tuning**, tick the safety checks and press **Everything is clear, start**.
-3. Turn on **Switch between 0 and 1 m/s every 2 seconds**.
+3. Turn on **Switch between 0 and 1m/s every 2 seconds**.
 4. Type `feedforward/v`, then click away. Raise it until the speed lands on the setpoint.
 5. Type `feedback/p`, then click away, so it gets there faster and holds.
 

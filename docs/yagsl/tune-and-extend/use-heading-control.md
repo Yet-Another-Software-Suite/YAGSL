@@ -125,7 +125,7 @@ driverXbox.a().onTrue(Commands.runOnce(() -> headingControlEnabled = !headingCon
 * **The robot turns the wrong way, or faces the opposite way:** check `gyroInvert` in [swervedrive.json](../reference/json-schema/swervedrive-json.md), then reset the heading while facing away from your driver station.
 * **Wrong only on the red alliance:** the stream is missing `withAllianceRelativeControl()`.
 * **It overshoots or wobbles around the heading:** lower the rotation controller's kP.
-* **It stops a few degrees short:** raise kP. YAMS stops modules below 0.1 m/s, so a low kP can't close a small gap.
+* **It stops a few degrees short:** raise kP. YAMS stops modules below 0.1m/s, so a low kP can't close a small gap.
 * **"Attempting to enter HEADING mode without a heading":** the stream has `withHeadingControl` but no `withControllerHeadingAxis` or `withHeading`.
 
 ## Read more

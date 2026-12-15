@@ -349,7 +349,7 @@ SwerveDriveConfig cfg = new SwerveDriveConfig()
 SwerveDrive drive = SwerveParser.createSwerveDrive(directory, cfg);
 ```
 
-* Set the maximum chassis speed yourself. YAGSL works out the maximum module speed, but without `withMaximumChassisSpeed`, `SwerveInputStream` scales the joysticks to 4 m/s and 1 rotation per second.
+* Set the maximum chassis speed yourself. YAGSL works out the maximum module speed, but without `withMaximumChassisSpeed`, `SwerveInputStream` scales the joysticks to 4m/s and 1 rotation per second.
 * Don't set the modules, the gyro or the discretization time: the parser does.
 * Telemetry is set on the config. `SwerveDriveTelemetry.verbosity` still compiles, but does nothing. The levels are `LOW`, `MID` and `HIGH`, replacing `NONE`, `LOW`, `INFO`, `POSE`, `HIGH` and `MACHINE`, and the drive publishes under `Mechanisms/<telemetry name>`.
 * PathPlanner works with Commands v2 only. On Commands v3, use [`driveToPose(...)`](#drive-to-a-pose).
@@ -483,8 +483,8 @@ for (SwerveModule module : drive.getModules()) {
 ### Other behavior changes
 
 * **Current limits.** `statorCurrentLimit` is a stator limit on every motor controller. In 2026 `currentLimit` was a supply limit on a TalonFX or TalonFXS, and the smart current limit on a SPARK.
-* **No ramp and no voltage compensation.** The old 0.25 s ramp and 12 V compensation are gone.
-* **Drive feedforward.** When the drive's `v` is `0`, kV is 12 V divided by the wheel's speed at the motor's free speed. In 2026 it was 12 V divided by the maximum speed you passed in. The angle motor gets no automatic feedforward.
+* **No ramp and no voltage compensation.** The old 0.25s ramp and 12V compensation are gone.
+* **Drive feedforward.** When the drive's `v` is `0`, kV is 12V divided by the wheel's speed at the motor's free speed. In 2026 it was 12V divided by the maximum speed you passed in. The angle motor gets no automatic feedforward.
 * **Idle modes.** Drive motors coast and angle motors brake.
 * **Absolute encoder feedback.** An absolute encoder attached to the angle motor controller, or a CANcoder with a TalonFX or TalonFXS angle motor, becomes the motor controller's feedback sensor. The exception is `analog_attached` or `analog5v_attached` on a SPARK, which YAMS can't use as feedback. Other encoders are read by the module.
 * **Simulation.** MapleSim is gone. YAMS simulates each motor with its vendor's simulation, and the examples add a simulated battery.
@@ -531,7 +531,7 @@ for (SwerveModule module : drive.getModules()) {
 * `setAngularVelocityCompensation(...)` → `withGyroAngularVelocityScaleFactor(...)`
 * `setModuleStateOptimization(...)` → `withModuleStateOptimization(...)`
 * `setHeadingCorrection(...)` → `withRotationController(...)`, with `SwerveInputStream.withTranslationOnly(...)`. See [Heading correction](#heading-correction).
-* `setChassisDiscretization(...)`: the parser sets 20 ms
+* `setChassisDiscretization(...)`: the parser sets 20ms
 
 **Set on each motor instead**
 
