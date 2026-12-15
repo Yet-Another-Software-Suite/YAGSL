@@ -43,7 +43,7 @@ var cfg = new SwerveDriveConfig()
     .withSimDiscretizationTime(Seconds.of(0.02)); // optionally different for simulation
 ```
 
-You don't need to write this when you use YAGSL. `SwerveParser.createSwerveDrive(...)` sets both the real and the simulation discretization time to 20 ms, the default robot loop period, on the `SwerveDriveConfig` you give it. It replaces any value you set before. The builder calls above only matter if you build a `SwerveDriveConfig` without `SwerveParser`: then no correction is applied unless you set a time.
+You don't need to write this when you use YAGSL. `SwerveParser.createSwerveDrive(...)` sets both the real and the simulation discretization time to 20ms, the default robot loop period, on the `SwerveDriveConfig` you give it. It replaces any value you set before. The builder calls above only matter if you build a `SwerveDriveConfig` without `SwerveParser`: then no correction is applied unless you set a time.
 
 ## Lock pose
 

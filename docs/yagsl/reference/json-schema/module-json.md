@@ -67,30 +67,17 @@ There is no per-module `useCosineCompensator` toggle anymore. Cosine compensatio
 
 [^11]: Inverts the drive motor.
 
-    | Module | `drive` |
-    | ------ | ------- |
-    | SDS MK4, MK4i, MK4n | `true` |
-    | Thrifty Swerve | `true` |
-    | WCP X2 | `true` |
-    | REV MAXSwerve | `false` |
+    `true` for SDS MK4/MK4i/MK4n, Thrifty Swerve and WCP X2. `false` for REV MAXSwerve.
 
 [^12]: Inverts the angle motor.
 
-    | Module | `angle` |
-    | ------ | ------- |
-    | SDS MK4 | `false` |
-    | SDS MK4i, MK4n | `true` |
-    | WCP X2i, X2c | `true` |
-    | REV MAXSwerve | `false` |
+    `true` for SDS MK4i/MK4n and WCP X2i/X2c. `false` for SDS MK4 and REV MAXSwerve.
 
 [^13]: The encoder's reading with the wheel forward. **Type:** number, in degrees
 
 [^14]: Optional. Inverts the encoder.
 
-    | Module | Value |
-    | ------ | ----- |
-    | Most modules | `false` |
-    | REV MAXSwerve, WCP X2S, WCP XS | `true` |
+    `true` for REV MAXSwerve and WCP X2S/XS. `false` for most others.
 
 [^15]: Inches toward the front from the robot's center. **Type:** number
 

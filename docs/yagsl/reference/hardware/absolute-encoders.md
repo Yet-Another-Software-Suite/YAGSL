@@ -79,10 +79,10 @@ If a module spins continuously without settling, try inverting its angle motor b
   * Connection: SystemCore SmartIO (analog input)
 * **Generic analog (5V)**
   * `type`: `analog5v_attached`
-  * Connection: Plugged into a SparkMAX/SparkFlex angle motor controller's analog port, 5 V range
+  * Connection: Plugged into a SparkMAX/SparkFlex angle motor controller's analog port, 5V range
 * **Generic analog**
   * `type`: `analog_attached`
-  * Connection: Plugged into the angle motor controller's analog port (3.3 V range on a Spark)
+  * Connection: Plugged into the angle motor controller's analog port (3.3V range on a Spark)
 * **Generic duty-cycle**
   * `type`: `dutycycle_attached`
   * Connection: Plugged into the angle motor controller's duty-cycle port
@@ -97,7 +97,7 @@ The `_attached` connection means the encoder is wired directly into the module's
 
 Which `_attached` types work depends on the angle motor controller:
 
-* **SparkMAX / SparkFlex:** `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore` and `dutycycle` (all read from the duty-cycle absolute encoder input), `analog` (3.3 V) and `analog5v` (5 V) from the analog input. Not `thrifty_attached`.
+* **SparkMAX / SparkFlex:** `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore` and `dutycycle` (all read from the duty-cycle absolute encoder input), `analog` (3.3V) and `analog5v` (5V) from the analog input. Not `thrifty_attached`.
 * **Thrifty Nova:** `thrifty`, `revthroughbore`, `canandmag`, `srxmag`, `andymarkhexbore`, `dutycycle` and `analog`. The Nova is told which encoder is on its data port from the type string. Not `analog5v_attached`.
 * **TalonFX / TalonFXS:** None. Use a `_can`, `_dio` or `_analog` encoder instead.
 
@@ -120,8 +120,6 @@ Which `_attached` types work depends on the angle motor controller:
 [^5]: The CAN bus, for `_can` encoders. `""` is `can_s0`. **Type:** string
 
 [^6]: Added so the wheel reads 0° facing forward. **Units:** degrees
-
-    config.yagsl.com works it out for you.
 
 [^7]: Each module has its own.
 

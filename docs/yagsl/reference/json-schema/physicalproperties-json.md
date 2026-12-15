@@ -33,12 +33,7 @@ Several fields that existed before 2026.8.05 are gone: `friction`, `steerRotatio
 
 [^3]: An SDS MK4i L2. Other common drive ratios:
 
-    | Module | Ratio |
-    | ------ | ----- |
-    | SDS L1 | 8.14 |
-    | SDS L2 | 6.75 |
-    | SDS L3 | 6.12 |
-    | REV MAXSwerve High | 4.71 |
+    SDS L1: 8.14, SDS L2: 6.75, SDS L3: 6.12, REV MAXSwerve High: 4.71.
 
 [^4]: The wheel diameter. **Type:** number, in inches
 
@@ -48,13 +43,7 @@ Several fields that existed before 2026.8.05 are gone: `friction`, `steerRotatio
 
 [^7]: An SDS MK4. Other common angle ratios:
 
-    | Module | Ratio |
-    | ------ | ----- |
-    | SDS MK4 | 12.8 |
-    | SDS MK4n | 18.75 |
-    | SDS MK4i | 21.43 |
-    | Thrifty Swerve | 25 |
-    | REV MAXSwerve | 46.42 |
+    SDS MK4: 12.8, SDS MK4n: 18.75, SDS MK4i: 21.43, Thrifty Swerve: 25, REV MAXSwerve: 46.42.
 
 [^8]: Optional, default `40`. The drive's stator limit. **Type:** whole number, in amps
 

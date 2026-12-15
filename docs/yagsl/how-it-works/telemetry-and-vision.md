@@ -113,9 +113,9 @@ public void simulationPeriodic()
 }
 ```
 
-Each `simIterate()` simulates 20 ms by default, so the motors only move once per robot loop. On the real robot the motor controllers close their loops every millisecond. So a high gain that works on the robot can ring or buzz in a 20 ms simulation.
+Each `simIterate()` simulates 20ms by default, so the motors only move once per robot loop. On the real robot the motor controllers close their loops every millisecond. So a high gain that works on the robot can ring or buzz in a 20ms simulation.
 
-To simulate in 1 ms steps:
+To simulate in 1ms steps:
 
 1. Give the parser a base motor config with `withSimulationPeriod(...)`. Every drive and azimuth motor starts from it.
 2. Call `simIterate()` that often from a `Notifier`.
