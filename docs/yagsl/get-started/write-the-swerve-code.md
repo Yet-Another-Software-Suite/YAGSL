@@ -4,12 +4,13 @@ Wire YAGSL into your robot code. `SwerveParser` reads your `swerve/base` config 
 
 ## Create a swerve subsystem
 
+Click an ⓘ in the code for what it means.
+
 {% tabs %}
 {% tab title="Commands v2" %}
 The complete file:
 
-```java
-package first.robot.subsystems.swervedrive;
+<pre class="language-java"><code class="lang-java">package first.robot.subsystems.swervedrive;
 
 import java.io.File;
 import java.util.function.DoubleSupplier;
@@ -34,14 +35,14 @@ public class SwerveDriveSubsystem extends SubsystemBase
   public SwerveDriveSubsystem()
   {
     var cfg = new SwerveDriveConfig()
-        .withStartingPose(new Pose2d(3, 3, Rotation2d.ZERO))
+        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-1" title="note">3, 3, Rotation2d.ZERO</a>))
         .withSubsystem(this)
         // Live tuning (steps 5 and 7) needs both drive-to-pose controllers.
-        .withTranslationController(new PIDController(4, 0, 0))
-        .withRotationController(new PIDController(3, 0, 0))
-        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
+        .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-2" title="note">4</a>, 0, 0))
+        .withRotationController(new PIDController(<a data-footnote-ref href="#user-content-fn-3" title="note">3</a>, 0, 0))
+        .withTelemetry(<a data-footnote-ref href="#user-content-fn-4" title="note">"swerve"</a>, <a data-footnote-ref href="#user-content-fn-5" title="note">TelemetryVerbosity.HIGH</a>);
 
-    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg);
+    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), <a data-footnote-ref href="#user-content-fn-6" title="note">"swerve/base"</a>), cfg);
   }
 
   public SwerveInputStream getAngularVelocityStream(DoubleSupplier x, DoubleSupplier y,
@@ -53,7 +54,7 @@ public class SwerveDriveSubsystem extends SubsystemBase
   /** Drive with a field relative SwerveInputStream. */
   public Command driveFieldRelative(SwerveInputStream stream)
   {
-    return run(() -> drive.setFieldRelativeChassisSpeeds(stream.get())).withName("Drive Field Relative");
+    return run(() -&gt; drive.setFieldRelativeChassisSpeeds(stream.get())).withName("Drive Field Relative");
   }
 
   /** Zero the odometry heading. Bind this to a button combo for field recovery. */
@@ -71,15 +72,14 @@ public class SwerveDriveSubsystem extends SubsystemBase
   @Override
   public void simulationPeriodic()
   {
-    drive.simIterate();
+    drive.<a data-footnote-ref href="#user-content-fn-7" title="note">simIterate</a>();
   }
 }
-```
+</code></pre>
 {% endtab %}
 
 {% tab title="Commands v3" %}
-```java
-package first.robot.mechanisms;
+<pre class="language-java"><code class="lang-java">package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Milliseconds;
 
@@ -109,16 +109,16 @@ public class SwerveDriveMechanism implements Mechanism
   public SwerveDriveMechanism()
   {
     var cfg = new SwerveDriveConfig()
-        .withStartingPose(new Pose2d(3, 3, Rotation2d.ZERO))
+        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-1" title="note">3, 3, Rotation2d.ZERO</a>))
         .withMechanism(this)
         // Live tuning (steps 5 and 7) needs both drive-to-pose controllers.
-        .withTranslationController(new PIDController(4, 0, 0))
-        .withRotationController(new PIDController(3, 0, 0))
-        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
+        .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-2" title="note">4</a>, 0, 0))
+        .withRotationController(new PIDController(<a data-footnote-ref href="#user-content-fn-3" title="note">3</a>, 0, 0))
+        .withTelemetry(<a data-footnote-ref href="#user-content-fn-4" title="note">"swerve"</a>, <a data-footnote-ref href="#user-content-fn-5" title="note">TelemetryVerbosity.HIGH</a>);
 
     // Every drive and azimuth motor's config starts from a copy of this one, then YAGSL applies the JSON on top.
     var motorConfig = new SmartMotorControllerConfig(this).withSimulationPeriod(SIMULATION_PERIOD);
-    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), cfg,
+    drive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), <a data-footnote-ref href="#user-content-fn-6" title="note">"swerve/base"</a>), cfg,
                                            motorConfig);
   }
 
@@ -137,7 +137,7 @@ public class SwerveDriveMechanism implements Mechanism
   /** Zero the odometry heading. Bind this to a button combo for field recovery. */
   public Command zeroOdometryHeading()
   {
-    return run(coroutine -> drive.zeroOdometryHeading()).named("Zero Odometry Heading");
+    return run(coroutine -&gt; drive.zeroOdometryHeading()).named("Zero Odometry Heading");
   }
 
   /** Call every loop. Commands v3 mechanisms have no periodic() hook of their own. */
@@ -152,7 +152,7 @@ public class SwerveDriveMechanism implements Mechanism
     drive.simIterate();
   }
 }
-```
+</code></pre>
 
 Call `periodic()` from your robot class, before the scheduler runs.
 
@@ -202,8 +202,7 @@ The drive publishes its telemetry under `Mechanisms/swerve`, which the next step
 {% tab title="Commands v2" %}
 The complete file:
 
-```java
-package first.robot;
+<pre class="language-java"><code class="lang-java">package first.robot;
 
 import first.robot.subsystems.swervedrive.SwerveDriveSubsystem;
 import org.wpilib.command2.Commands;
@@ -222,11 +221,11 @@ public class RobotContainer
   // left stick forward drives away from the driver station, right stick right spins clockwise.
   private final SwerveInputStream driveAngularVelocity =
       swerve.getAngularVelocityStream(
-                () -> -driverXbox.getLeftY(),
-                () -> -driverXbox.getLeftX(),
-                () -> -driverXbox.getRightX())
-            .withDeadband(0.05)
-            .withAllianceRelativeControl();
+                () -&gt; -driverXbox.getLeftY(),
+                () -&gt; -driverXbox.getLeftX(),
+                () -&gt; -driverXbox.getRightX())
+            .withDeadband(<a data-footnote-ref href="#user-content-fn-8" title="note">0.05</a>)
+            .<a data-footnote-ref href="#user-content-fn-9" title="note">withAllianceRelativeControl</a>();
 
   public RobotContainer()
   {
@@ -245,14 +244,13 @@ public class RobotContainer
     driverXbox.menu().and(driverXbox.view()).onTrue(swerve.zeroOdometryHeading());
   }
 }
-```
+</code></pre>
 {% endtab %}
 
 {% tab title="Commands v3" %}
 In Commands v3 the bindings live in a teleop opmode:
 
-```java
-package first.robot.opmodes.teleop;
+<pre class="language-java"><code class="lang-java">package first.robot.opmodes.teleop;
 
 import first.robot.Robot;
 import org.wpilib.command3.Command;
@@ -274,12 +272,12 @@ public class AngularVelocityTeleop implements OpMode
   {
     // Xbox sticks read negative when pushed forward/left, so every axis is negated.
     XboxController hid = driverXbox.getController();
-    driveStream = SwerveInputStream.of(robot.swerve.getDrive(), () -> -hid.getLeftY(), () -> -hid.getLeftX())
-        .withControllerRotationAxis(() -> -hid.getRightX())
-        .withDeadband(0.05)
-        .withAllianceRelativeControl();
+    driveStream = SwerveInputStream.of(robot.swerve.getDrive(), () -&gt; -hid.getLeftY(), () -&gt; -hid.getLeftX())
+        .withControllerRotationAxis(() -&gt; -hid.getRightX())
+        .withDeadband(<a data-footnote-ref href="#user-content-fn-8" title="note">0.05</a>)
+        .<a data-footnote-ref href="#user-content-fn-9" title="note">withAllianceRelativeControl</a>();
 
-    Command driveCommand = robot.swerve.run(coroutine -> {
+    Command driveCommand = robot.swerve.run(coroutine -&gt; {
       while (true)
       {
         robot.swerve.drive(driveStream.get());
@@ -293,7 +291,7 @@ public class AngularVelocityTeleop implements OpMode
     driverXbox.menu().and(driverXbox.view()).onTrue(robot.swerve.zeroOdometryHeading());
   }
 }
-```
+</code></pre>
 {% endtab %}
 {% endtabs %}
 
@@ -304,3 +302,35 @@ public class AngularVelocityTeleop implements OpMode
 Complete projects for both are in the [YAGSL examples](../../../examples).
 
 Build the project, and make sure it compiles.
+
+[^1]: Where the robot starts on the field: `x` and `y` in meters, then its heading as a `Rotation2d`.
+
+    Here it's 3 m and 3 m from the field's origin at the blue alliance wall, facing 0°, toward the red alliance wall. Odometry starts from this pose.
+
+[^2]: `kP` of the drive-to-pose translation controller.
+
+    **Units:** meters per second of speed per meter from the target
+
+    Live tuning only shows up when both drive-to-pose controllers are set, even if you only tune the modules. See [Drive to a pose](../tune-and-extend/drive-to-a-pose.md).
+
+[^3]: `kP` of the drive-to-pose rotation controller, which heading control uses too.
+
+    **Units:** radians per second of turn per radian of heading error
+
+[^4]: The drive's telemetry name. The drive publishes under `Mechanisms/swerve` in NetworkTables, where the next steps read it.
+
+[^5]: How much the drive publishes: `LOW` is what a dashboard's swerve widget needs, `MID` adds the field-relative chassis speeds, and `HIGH` adds the live tuning values.
+
+    Live tuning needs `HIGH`. See [Telemetry](../how-it-works/telemetry-and-vision.md).
+
+[^6]: The config folder YAGSL reads, inside `src/main/deploy`. It must match where your JSON files are: `src/main/deploy/swerve/base`.
+
+    See [Directory layout](../reference/json-schema/README.md#directory-layout).
+
+[^7]: Steps the simulated swerve drive. `simulationPeriodic()` only runs in simulation, so this never runs on the real robot.
+
+[^8]: How far a stick has to move before it counts, as a fraction of its full travel.
+
+    `0.05` is 5%, so a stick resting a little off center doesn't creep the robot.
+
+[^9]: On the red alliance, turns the sticks around 180° so pushing forward still drives away from your driver station.
