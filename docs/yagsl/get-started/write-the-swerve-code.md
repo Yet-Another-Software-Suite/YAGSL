@@ -305,7 +305,7 @@ Build the project, and make sure it compiles.
 
 [^1]: Where the robot starts on the field: `x` and `y` in meters, then its heading as a `Rotation2d`.
 
-    Here it's 3 m and 3 m from the field's origin at the blue alliance wall, facing 0°, toward the red alliance wall. Odometry starts from this pose.
+    In 2027 the field's origin is its center, so here it's 3 m toward the red alliance wall and 3 m to the left (as seen from the blue driver station), facing 0°, toward the red alliance wall. Odometry starts from this pose.
 
 [^2]: `kP` of the drive-to-pose translation controller.
 
