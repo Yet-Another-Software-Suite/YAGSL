@@ -5,7 +5,6 @@ import static org.wpilib.units.Units.Radians;
 import first.robot.Robot;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.button.CommandXboxController;
-import org.wpilib.command3.button.RobotModeTriggers;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.XboxController;
 import org.wpilib.math.geometry.Rotation2d;
@@ -52,7 +51,9 @@ public class HeadingTeleop implements OpMode
       }
     }).named("Drive Heading");
 
-    RobotModeTriggers.teleop().whileTrue(driveCommand);
+    // The default command runs whenever nothing else drives, so driving comes back after a button's command ends,
+    // such as letting go of X or Y. Set in the constructor, it only applies while this opmode is selected.
+    robot.swerve.setDefaultCommand(driveCommand);
     DriverButtons.bind(robot, driverXbox, driveStream);
   }
 }
