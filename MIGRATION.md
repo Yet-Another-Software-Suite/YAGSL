@@ -102,7 +102,7 @@ A missing one fails when the device is created, with a message naming the librar
 | REVLib | `2027.0.0-alpha-9` | `https://software-metadata.revrobotics.com/REVLib-2027.json` |
 | ReduxLib | `2027.0.0-alpha-7p1` | `https://frcsdk.reduxrobotics.com/ReduxLib_2027.json` |
 | StudicaLib | `2027.0.0-alpha-1` | `https://dev.studica.com/maven/release/2027/json/StudicaLib.json` |
-| ThriftyLib | `2027.0.0-alpha-6` | `https://software.thethriftybot.com/frcvendor/ThriftyLib-2027.json` |
+| ThriftyLib | `2027.0.0-alpha-7` | `https://software.thethriftybot.com/frcvendor/ThriftyLib-2027.json` |
 
 Phoenix 5 is gone: no 2027 device uses it. Delete its vendordep.
 
