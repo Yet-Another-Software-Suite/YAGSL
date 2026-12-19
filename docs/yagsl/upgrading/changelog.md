@@ -41,7 +41,9 @@ They replace the YAGSL and YAMS vendordeps you have, and show up with **- dev bu
 Only the newest dev build is kept. If a build says it cannot find a dev version of YAGSL or YAMS, install the dev URLs again to get the newest ones. Use a release at competitions.
 {% endhint %}
 
-* Uses YAMS `2026.12.03`.
+* Uses YAMS `2026.12.18`.
+* Alliance relative driving turns the heading stick 180° on the red alliance too, not just the translation. Before, pushing the heading stick up turned a red driver's robot to face their own driver station.
+* Change a module's absolute encoder offset while the robot runs, from the `absoluteEncoderOffset` entry in its tuning table at `HIGH` verbosity, or with `getAbsoluteEncoderOffset()` and `setAbsoluteEncoderOffset(Angle)` on the module.
 * `withTelemetry(name, TelemetryVerbosity)` gives the modules that verbosity and logs the drive, every module and every motor to the DataLog under `Swerve`, the same as a `SwerveDriveTelemetryConfig` with `withDataLogName("Swerve")`. Before, only the drive itself was logged. The examples used a `SwerveDriveTelemetryConfig` at `HIGH`, which left their modules publishing at `LOW`. The examples and docs use this shorter form. A `SwerveDriveTelemetryConfig` still works, for choosing the DataLog name or the fields; its modules publish at `LOW`.
 * **Breaking: `SwerveDriveDevices` is gone.** `SwerveParser.createSwerveDriveDevices(...)`, `SwerveDriveDevices` and `SwerveModuleDevices` were removed. Call `createSwerveDrive(...)` and ask the drive for the vendor objects: `drive.getGyro()` for the gyro, a module's `getAbsoluteEncoder()` for its absolute encoder, and `getDriveMotorController().getMotorController()` or `getAzimuthMotorController().getMotorController()` for its motors. See [Access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
 
