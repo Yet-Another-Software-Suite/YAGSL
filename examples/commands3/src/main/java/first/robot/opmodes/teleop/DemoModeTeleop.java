@@ -3,7 +3,6 @@ package first.robot.opmodes.teleop;
 import first.robot.Robot;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.button.CommandXboxController;
-import org.wpilib.command3.button.RobotModeTriggers;
 import org.wpilib.driverstation.XboxController;
 import org.wpilib.opmode.OpMode;
 import org.wpilib.opmode.Teleop;
@@ -47,7 +46,9 @@ public class DemoModeTeleop implements OpMode
       }
     }).named("Drive Demo Mode");
 
-    RobotModeTriggers.teleop().whileTrue(driveCommand);
+    // The default command runs whenever nothing else drives, so driving comes back after a button's command ends,
+    // such as letting go of X or Y. Set in the constructor, it only applies while this opmode is selected.
+    robot.swerve.setDefaultCommand(driveCommand);
     DriverButtons.bind(robot, driverXbox);
   }
 }

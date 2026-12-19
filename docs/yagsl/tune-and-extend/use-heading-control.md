@@ -96,7 +96,7 @@ Command driveCommand = robot.swerve.run(coroutine -> {
   }
 }).named("Drive Heading");
 
-RobotModeTriggers.teleop().whileTrue(driveCommand);
+robot.swerve.setDefaultCommand(driveCommand);
 ```
 {% endtab %}
 {% endtabs %}

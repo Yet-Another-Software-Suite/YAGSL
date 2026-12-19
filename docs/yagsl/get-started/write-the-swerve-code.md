@@ -255,7 +255,6 @@ In Commands v3 the bindings live in a teleop opmode:
 import first.robot.Robot;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.button.CommandXboxController;
-import org.wpilib.command3.button.RobotModeTriggers;
 import org.wpilib.driverstation.XboxController;
 import org.wpilib.opmode.OpMode;
 import org.wpilib.opmode.Teleop;
@@ -285,7 +284,8 @@ public class AngularVelocityTeleop implements OpMode
       }
     }).named("Drive Angular Velocity");
 
-    RobotModeTriggers.teleop().whileTrue(driveCommand);
+    // Drive whenever no other command uses the drive, such as after a button's command ends.
+    robot.swerve.setDefaultCommand(driveCommand);
 
     // Zero the heading with Menu + View. Use this if the field-relative heading drifts.
     driverXbox.menu().and(driverXbox.view()).onTrue(robot.swerve.zeroOdometryHeading());
