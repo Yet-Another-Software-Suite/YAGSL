@@ -1,0 +1,12 @@
+{
+  "drive": {
+    "systemOrder": "FIRST",
+    "settlingTime": 0.2,
+    "momentOfInertia": 0.002
+  },
+  "angle": {
+    "systemOrder": "POSITION",
+    "settlingTime": 0.15,
+    "momentOfInertia": 0.005
+  }
+}

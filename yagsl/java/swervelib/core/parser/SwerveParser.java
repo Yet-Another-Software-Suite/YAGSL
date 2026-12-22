@@ -3,12 +3,14 @@ package swervelib.core.parser;
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Inches;
+import static org.wpilib.units.Units.KilogramSquareMeters;
 import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.Millisecond;
 import static org.wpilib.units.Units.Radians;
 import static org.wpilib.units.Units.RadiansPerSecond;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.RotationsPerSecond;
+import static org.wpilib.units.Units.Seconds;
 
 import org.wpilib.util.Pair;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
@@ -21,9 +23,12 @@ import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.function.Supplier;
+import swervelib.core.parser.json.ADRCLoopJson;
+import swervelib.core.parser.json.ADRCPropertiesJson;
 import swervelib.core.parser.json.DeviceJson.VENDOR;
 import swervelib.core.parser.json.ModuleJson;
 import swervelib.core.parser.json.PIDFPropertiesJson;
@@ -32,6 +37,7 @@ import swervelib.core.parser.json.SwerveDriveJson;
 import swervelib.core.parser.json.modules.AngleGearingJson;
 import swervelib.core.parser.json.modules.DriveGearingJson;
 import yams.core.gearing.GearBox;
+import yams.core.math.ADRCConfig;
 import yams.core.mechanisms.config.SwerveDriveConfig;
 import yams.core.mechanisms.config.SwerveModuleConfig;
 import yams.core.mechanisms.config.enums.GyroAxis;
@@ -74,6 +80,11 @@ public class SwerveParser {
    */
   public static PIDFPropertiesJson pidfPropertiesJson;
   /**
+   * Parsed modules/adrcproperties.json, or {@code null} when the directory has no ADRC settings and
+   * every loop keeps the PID and feedforward gains from {@link #pidfPropertiesJson}.
+   */
+  public static ADRCPropertiesJson adrcPropertiesJson;
+  /**
    * Parsed modules/physicalproperties.json
    */
   public static PhysicalPropertiesJson physicalPropertiesJson;
@@ -107,6 +118,9 @@ public class SwerveParser {
         pidfFile = simPidfFile;
       }
       pidfPropertiesJson = readJson(pidfFile, PIDFPropertiesJson.class);
+      // Optional: a loop with a section here runs ADRC instead of the PID and feedforward gains.
+      var adrcFile = new File(directory, "modules/adrcproperties.json");
+      adrcPropertiesJson = adrcFile.exists() ? readJson(adrcFile, ADRCPropertiesJson.class) : null;
       physicalPropertiesJson = readJson(new File(directory, "modules/physicalproperties.json"),
           PhysicalPropertiesJson.class);
       moduleJsons = new ModuleJson[swerveDriveJson.modules.length];
@@ -199,10 +213,13 @@ public class SwerveParser {
 
       ModuleGearings gearings = resolveGearings(moduleJson);
 
-      C driveConfig = createDriveMotorConfig(driveMotorConfigSupplier.get(), swerveDriveConfig, moduleJson, gearings.drive, i);
+      ADRCLoopJson driveAdrc = adrcPropertiesJson == null ? null : adrcPropertiesJson.drive;
+      ADRCLoopJson azimuthAdrc = adrcPropertiesJson == null ? null : adrcPropertiesJson.angle;
+
+      C driveConfig = createDriveMotorConfig(driveMotorConfigSupplier.get(), swerveDriveConfig, moduleJson, gearings.drive, i, driveAdrc);
 
       C azimuthConfig = createAzimuthMotorConfig(azimuthMotorConfigSupplier.get(), swerveDriveConfig, moduleJson,
-          gearings.azimuth, i);
+          gearings.azimuth, i, azimuthAdrc);
 
       ModuleHardware hardware = createModuleHardware(moduleJson, azimuthConfig, driveConfig, swerveDriveConfig);
 
@@ -212,8 +229,10 @@ public class SwerveParser {
         maxModuleSpeed = moduleMaxSpeed;
       }
 
-      // Automatic theorhetical feedforward for drive motors.
-      if ((pidfPropertiesJson.drive.v) == 0) {
+      // Automatic theorhetical feedforward for drive motors. A drive motor running ADRC gets
+      // neither the feedforward nor the motor's own: ADRC's observer estimates the disturbance
+      // feedforward models, so keeping both would double-count the plant gain.
+      if ((pidfPropertiesJson.drive.v) == 0 && driveAdrc == null) {
         var sff = new SimpleMotorFeedforward(
             pidfPropertiesJson.drive.s,
             12.0 / driveConfig.convertToMechanism(moduleMaxSpeed)
@@ -272,7 +291,8 @@ public class SwerveParser {
       SwerveDriveConfig<?> swerveDriveConfig,
       ModuleJson moduleJson,
       DriveGearingJson driveGearing,
-      int moduleIndex) {
+      int moduleIndex,
+      ADRCLoopJson adrc) {
     SmartMotorControllerTelemetryConfig driveTelemetryConfig = new SmartMotorControllerTelemetryConfig()
         .withCustom(SmartMotorControllerTelemetry.BooleanTelemetryField.SimpleMotorFeedForward, false)
         .withCustom(new SmartMotorControllerTelemetry.DoubleTelemetryField[]{
@@ -291,19 +311,27 @@ public class SwerveParser {
                      .ifPresent(driveDataLogName -> driveTelemetryConfig.withDataLogName(
                          driveDataLogName + "/modules/" + getModuleName(moduleIndex) + "/drive"));
 
-    return motorConfig
+    var config = motorConfig
         .withMotorInverted(moduleJson.inverted.drive)
         .withControlMode(ControlMode.CLOSED_LOOP)
         .withWheelDiameter(Inches.of(driveGearing.diameter))
-        .withGearing(driveGearing.gearRatio)
-        .withClosedLoopController(
-            pidfPropertiesJson.drive.p,
-            pidfPropertiesJson.drive.i,
-            pidfPropertiesJson.drive.d)
-        .withFeedforward(new SimpleMotorFeedforward(
-            pidfPropertiesJson.drive.s,
-            pidfPropertiesJson.drive.v,
-            pidfPropertiesJson.drive.a))
+        .withGearing(driveGearing.gearRatio);
+    if (adrc != null) {
+      // ADRC replaces the drive motor's PID and feedforward: its observer estimates the disturbance
+      // the feedforward models, so keeping both would double-count the plant gain.
+      config = applyADRC(config, adrc);
+    } else {
+      config = config
+          .withClosedLoopController(
+              pidfPropertiesJson.drive.p,
+              pidfPropertiesJson.drive.i,
+              pidfPropertiesJson.drive.d)
+          .withFeedforward(new SimpleMotorFeedforward(
+              pidfPropertiesJson.drive.s,
+              pidfPropertiesJson.drive.v,
+              pidfPropertiesJson.drive.a));
+    }
+    return config
         .withZeroPower(MotorMode.COAST)
         .withStatorCurrentLimit(
             Amps.of(physicalPropertiesJson.statorCurrentLimit.drive))
@@ -315,7 +343,8 @@ public class SwerveParser {
       SwerveDriveConfig<?> swerveDriveConfig,
       ModuleJson moduleJson,
       AngleGearingJson azimuthGearing,
-      int moduleIndex) {
+      int moduleIndex,
+      ADRCLoopJson adrc) {
     SmartMotorControllerTelemetryConfig azimuthTelemetryConfig = new SmartMotorControllerTelemetryConfig()
         .withCustom(SmartMotorControllerTelemetry.BooleanTelemetryField.SimpleMotorFeedForward, false)
         .withCustom(new SmartMotorControllerTelemetry.DoubleTelemetryField[]{
@@ -335,18 +364,27 @@ public class SwerveParser {
                      .ifPresent(driveDataLogName -> azimuthTelemetryConfig.withDataLogName(
                          driveDataLogName + "/modules/" + getModuleName(moduleIndex) + "/azimuth"));
 
-    return motorConfig
+    var config = motorConfig
         .withMotorInverted(moduleJson.inverted.angle)
         .withControlMode(ControlMode.CLOSED_LOOP)
-        .withGearing(azimuthGearing.gearRatio)
-        .withClosedLoopController(
-            pidfPropertiesJson.angle.p,
-            pidfPropertiesJson.angle.i,
-            pidfPropertiesJson.angle.d)
-        .withFeedforward(new SimpleMotorFeedforward(
-            pidfPropertiesJson.angle.s,
-            pidfPropertiesJson.angle.v,
-            pidfPropertiesJson.angle.a))
+        .withGearing(azimuthGearing.gearRatio);
+    if (adrc != null) {
+      // ADRC replaces the angle motor's PID and feedforward the same way it does the drive motor's.
+      // The continuous wrapping below still applies: SmartMotorController wraps the setpoint and the
+      // measurement to the short way round before the controller runs, ADRC included.
+      config = applyADRC(config, adrc);
+    } else {
+      config = config
+          .withClosedLoopController(
+              pidfPropertiesJson.angle.p,
+              pidfPropertiesJson.angle.i,
+              pidfPropertiesJson.angle.d)
+          .withFeedforward(new SimpleMotorFeedforward(
+              pidfPropertiesJson.angle.s,
+              pidfPropertiesJson.angle.v,
+              pidfPropertiesJson.angle.a));
+    }
+    return config
         .withContinuousWrapping(
             Rotations.of(-0.5),
             Rotations.of(0.5))
@@ -479,6 +517,79 @@ public class SwerveParser {
       return GyroAxis.YAW;
     }
     return GyroAxis.valueOf(rawAxis.trim().toUpperCase(Locale.ROOT));
+  }
+
+  /**
+   * Apply one loop's ADRC settings to a motor config: the moment of inertia the input gain
+   * derivation needs when {@code b0} is unset, then the controller itself, which clears the slot's
+   * PID and feedforward because ADRC's observer estimates the disturbance they model.
+   *
+   * @param motorConfig Motor config to apply the ADRC settings to.
+   * @param adrc        The loop's parsed adrcproperties.json section, never {@code null}.
+   * @param <C>         {@link SmartMotorControllerConfig} type of the command framework.
+   * @return The configured motor config.
+   */
+  static <C extends SmartMotorControllerConfig<C>> C applyADRC(
+      C motorConfig,
+      ADRCLoopJson adrc) {
+    if (adrc.momentOfInertia != null) {
+      motorConfig = motorConfig.withMomentOfInertia(
+          KilogramSquareMeters.of(adrc.momentOfInertia));
+    }
+    return motorConfig.withADRCController(buildADRCController(adrc));
+  }
+
+  /**
+   * Build the ADRC config one loop's adrcproperties.json section describes. Every value the section
+   * leaves out stays unset, and {@link ADRCConfig} fills it with its default when the controller is
+   * built; {@code systemOrder} has no default, so it is required.
+   *
+   * @param adrc The loop's parsed adrcproperties.json section.
+   * @return The ADRC config to hand to {@link SmartMotorControllerConfig#withADRCController(ADRCConfig)}.
+   */
+  static ADRCConfig buildADRCController(ADRCLoopJson adrc) {
+    var config = new ADRCConfig().withSystemOrder(parseSystemOrder(adrc.systemOrder));
+    if (adrc.settlingTime != null) {
+      config.withSettlingTime(Seconds.of(adrc.settlingTime));
+    }
+    if (adrc.b0 != null) {
+      config.withB0(adrc.b0);
+    }
+    if (adrc.bandwidthScale != null) {
+      config.withBandwidthScale(adrc.bandwidthScale);
+    }
+    if (adrc.inputDelay != null) {
+      config.withInputDelay(Seconds.of(adrc.inputDelay));
+    }
+    if (adrc.cascaded != null) {
+      config.withCascaded(adrc.cascaded);
+    }
+    return config;
+  }
+
+  /**
+   * Parse a loop's {@code systemOrder}, matched case-insensitively like the gyro axis. Unlike the
+   * gyro axis there is no default to fall back to: a controller with no plant order throws when it
+   * is built, so a missing or unknown value fails here, naming the file the value came from.
+   *
+   * @param rawOrder The raw systemOrder string from adrcproperties.json.
+   * @return The matching {@link ADRCConfig.SystemOrder}.
+   * @throws IllegalArgumentException if the value is missing or not a system order.
+   */
+  static ADRCConfig.SystemOrder parseSystemOrder(String rawOrder) {
+    if (rawOrder == null || rawOrder.isBlank()) {
+      throw new IllegalArgumentException(
+          "adrcproperties.json: every ADRC loop needs a systemOrder, the plant the loop commands "
+              + "and measures, like FIRST for the drive motor's velocity loop or POSITION for the "
+              + "angle motor's position loop.");
+    }
+    try {
+      return ADRCConfig.SystemOrder.valueOf(rawOrder.trim().toUpperCase(Locale.ROOT));
+    } catch (IllegalArgumentException e) {
+      throw new IllegalArgumentException(
+          "adrcproperties.json: unknown systemOrder '" + rawOrder.trim() + "', expected one of "
+              + Arrays.toString(ADRCConfig.SystemOrder.values()) + ".", e);
+    }
   }
 
   record ModuleGearings(

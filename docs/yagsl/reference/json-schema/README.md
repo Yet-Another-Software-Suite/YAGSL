@@ -22,15 +22,17 @@ src/main/deploy
             ├── backright.json     <- module filenames are arbitrary, referenced by swervedrive.json
             ├── physicalproperties.json
             ├── pidfproperties.json
-            └── pidfproperties_sim.json   (optional)
+            ├── pidfproperties_sim.json   (optional)
+            └── adrcproperties.json       (optional)
 ```
 
 `SwerveParser.createSwerveDrive(directory, config)` reads, in order:
 
 1. `swervedrive.json`: top-level drive config, the gyro plus the list of module files.
 2. `modules/pidfproperties.json`: default PID + feedforward gains shared by every module. If `modules/pidfproperties_sim.json` also exists, it's used instead whenever `RobotBase.isSimulation()` is `true`, so you can tune sim and real gains independently.
-3. `modules/physicalproperties.json`: default gearing and current limits shared by every module.
-4. Each file listed in `swervedrive.json`'s `modules` array: one per swerve module, describing that module's hardware, wiring, and location. A module file may override the gearing from `physicalproperties.json` with its own `gearing` object.
+3. `modules/adrcproperties.json` (optional): ADRC settings for the drive and angle loops. A loop with a section here runs ADRC instead of the PID and feedforward gains.
+4. `modules/physicalproperties.json`: default gearing and current limits shared by every module.
+5. Each file listed in `swervedrive.json`'s `modules` array: one per swerve module, describing that module's hardware, wiring, and location. A module file may override the gearing from `physicalproperties.json` with its own `gearing` object.
 
 The JSON is read with WPILib's JSON library (avaje-jsonb).
 
@@ -47,6 +49,7 @@ Device `type` strings are **not** checked while the files are read. An invalid o
 * [module json (per-module file)](module-json.md)
 * [physicalproperties.json](physicalproperties-json.md)
 * [pidfproperties.json / pidfproperties\_sim.json](pidfproperties-json.md)
+* [adrcproperties.json](adrcproperties-json.md): ADRC settings that replace a loop's PID and feedforward.
 * [Device type strings](device-types.md): every valid `type` value for gyros, motor controllers, and absolute encoders.
 
 {% hint style="warning" %}
