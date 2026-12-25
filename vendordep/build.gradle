@@ -3,15 +3,19 @@ plugins {
     id 'java'
     id 'idea'
     id 'org.wpilib.WPILibRepositoriesPlugin' version '2027.0.0'
-    id 'org.wpilib.NativeUtils' version '2027.14.3'
+    id 'org.wpilib.NativeUtils' version '2027.16.4'
     id 'org.wpilib.GradleJni' version '2027.0.0'
     id 'org.wpilib.GradleVsCode' version '2027.0.0'
-    id 'org.wpilib.GradleRIO' version '2027.0.0-alpha-7'
+    id 'org.wpilib.GradleRIO' version '2027.1-1.0-beta'
     id 'com.diffplug.spotless' version '8.0.0'
 }
 
 // WPILib Version
-ext.wpilibVersion = "2027.0.0-alpha-7"
+ext.wpilibVersion = "2027.1-1.0-beta"
+// vendordep/vendordeps/CommandsV2.json and CommandsV3.json omit conflictsWith so this
+// library build can compile both command layers. Robot projects still install only one.
+// ThriftyLib and StudicaLib have no 2027 beta yet; their vendordep JSONs keep the alpha
+// artifacts with wpilibYear rewritten to wpilibVersion so beta GradleRIO will load them.
 ext.releasePath = "$buildDir/maven"
 ext.pubVersion = System.getenv("releaseVersion") ?: System.getenv("releaseName") ?: "test"
 

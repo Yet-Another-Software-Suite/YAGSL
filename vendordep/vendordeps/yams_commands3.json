@@ -2,7 +2,7 @@
     "fileName": "yams_commands3.json",
     "name": "Yet Another Mechanism System (Commands v3)",
     "version": "2026.12.18",
-    "wpilibYear": "2027_alpha7",
+    "wpilibVersion": "2027.1-1",
     "uuid": "9eadd383-6bdc-4107-957a-b50cd3146f17",
     "mavenUrls": [
         "https://cdn.yassrobotics.com/"
