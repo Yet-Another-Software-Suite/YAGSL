@@ -84,7 +84,7 @@ class SwerveParserNovaTest {
         SwerveParser.createSwerveDrive(dir, new SwerveDriveConfig().withSubsystem(subsystem));
 
     assertNotNull(drive);
-    DCMotor neo = DCMotor.getNEO(1);
+    DCMotor neo = DCMotor.getNeo(1);
     DCMotor minion = DCMotor.getMinion(1);
     for (String name : MODULES) {
       SwerveModule module = drive.getModule(name).orElseThrow();

@@ -35,7 +35,7 @@ class DeviceJsonTest {
     DCMotor neo = DeviceJson.getDCMotor("neo");
     DCMotor neo2 = DeviceJson.getDCMotor("neo2");
     assertNotNull(neo2);
-    // Both resolve to DCMotor.getNEO(1); stall torque must match.
+    // Both resolve to DCMotor.getNeo(1); stall torque must match.
     assertEquals(neo.stallTorque, neo2.stallTorque, 1e-9);
     assertEquals(neo.freeSpeed, neo2.freeSpeed, 1e-9);
   }

@@ -8,10 +8,11 @@ import com.revrobotics.encoder.SplineEncoder;
 import com.revrobotics.encoder.config.DetachedEncoderConfig;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.SparkBase;
+import com.revrobotics.spark.SparkExtended;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.config.SparkBaseConfig;
+import com.revrobotics.spark.config.SparkExtendedConfig;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import org.wpilib.util.Pair;
@@ -172,11 +173,10 @@ public class REVDevices
       case ANALOG5V:
         if (motorController instanceof SparkMax || motorController instanceof SparkFlex)
         {
-          SparkBase spark =
-              (motorController instanceof SparkMax) ? (SparkMax) motorController : (SparkFlex) motorController;
+          SparkExtended spark = (SparkExtended) motorController;
           // The module reads an analog encoder, so the SPARK's closed loop keeps the motor's own encoder as its
           // feedback sensor: YAMS can't use a SPARK's analog input as feedback.
-          SparkBaseConfig cfg = (motorController instanceof SparkMax) ? new SparkMaxConfig() : new SparkFlexConfig();
+          SparkExtendedConfig cfg = (motorController instanceof SparkMax) ? new SparkMaxConfig() : new SparkFlexConfig();
           cfg.signals
               .analogVoltageAlwaysOn(true)
               .analogVoltagePeriodMs(20);
@@ -193,9 +193,8 @@ public class REVDevices
       case DUTYCYCLE:
         if (motorController instanceof SparkMax || motorController instanceof SparkFlex)
         {
-          SparkBase spark =
-              (motorController instanceof SparkMax) ? (SparkMax) motorController : (SparkFlex) motorController;
-          SparkBaseConfig cfg = (motorController instanceof SparkMax) ? new SparkMaxConfig() : new SparkFlexConfig();
+          SparkExtended spark = (SparkExtended) motorController;
+          SparkExtendedConfig cfg = (motorController instanceof SparkMax) ? new SparkMaxConfig() : new SparkFlexConfig();
           // Configure Duty Cycle Encoders CAN Frame
           cfg.signals
               .absoluteEncoderPositionAlwaysOn(true)

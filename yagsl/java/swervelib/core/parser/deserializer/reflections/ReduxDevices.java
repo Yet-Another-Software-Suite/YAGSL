@@ -3,6 +3,7 @@ package swervelib.core.parser.deserializer.reflections;
 
 import static org.wpilib.units.Units.Rotations;
 
+import com.reduxrobotics.canand.MessageBus;
 import com.reduxrobotics.canandgyro.Canandgyro;
 import com.reduxrobotics.canandmag.Canandmag;
 import org.wpilib.math.geometry.Rotation3d;
@@ -29,7 +30,7 @@ public class ReduxDevices
   {
     var gyro = CANBuses.getCANPort(canbus)
                        .map(port -> new Canandgyro(canid, port))
-                       .orElseGet(() -> new Canandgyro(canid, canbus.trim()));
+                       .orElseGet(() -> new Canandgyro(canid, MessageBus.byBusString(canbus.trim())));
     return Pair.of(gyro::getRotation3d, gyro);
   }
 
@@ -46,7 +47,7 @@ public class ReduxDevices
   {
     var encoder = CANBuses.getCANPort(canbus)
                           .map(port -> new Canandmag(canid, port))
-                          .orElseGet(() -> new Canandmag(canid, canbus.trim()));
+                          .orElseGet(() -> new Canandmag(canid, MessageBus.byBusString(canbus.trim())));
     encoder.setSettings(encoder.getSettings().setInvertDirection(inverted));
     return Pair.of(() -> Rotations.of(encoder.getAbsPosition()), encoder);
   }

@@ -58,7 +58,7 @@ public class DeviceJson
     {
       case "neo2":
       case "neo":
-        return DCMotor.getNEO(1);
+        return DCMotor.getNeo(1);
       case "neo550":
         return DCMotor.getNeo550(1);
       case "vortex":
