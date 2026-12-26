@@ -9,9 +9,11 @@ import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
@@ -32,6 +34,7 @@ import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
 import yams.core.mechanisms.swerve.SwerveModule;
 import yams.core.motorcontrollers.SmartMotorController;
+import yams.core.motorcontrollers.SmartMotorControllerConfig;
 
 /**
  * Builds a simulated swerve drive with every {@code _attached} absolute encoder type on one angle motor controller
@@ -147,6 +150,20 @@ abstract class AttachedEncoderTest {
     return null;
   }
 
+  /**
+   * The external encoder inversion set on the motor controller's config. Read from the field because
+   * {@code getExternalEncoderInverted()} always returns false for a set inversion in simulation, where these tests run.
+   */
+  static Optional<?> configuredEncoderInversion(SmartMotorController motorController) {
+    try {
+      Field field = SmartMotorControllerConfig.class.getDeclaredField("externalEncoderInverted");
+      field.setAccessible(true);
+      return (Optional<?>) field.get(motorController.getConfig());
+    } catch (ReflectiveOperationException e) {
+      throw new AssertionError("Couldn't read YAMS's externalEncoderInverted", e);
+    }
+  }
+
   /** Angle error, folded so that a module pointing the opposite way counts as on target. */
   static double foldedError(double degrees, double target) {
     double error = Math.IEEEremainder(degrees - target, 180);
@@ -192,6 +209,11 @@ abstract class AttachedEncoderTest {
                 + ": whether "
                 + module.getName()
                 + "'s encoder is its angle motor controller's feedback sensor");
+        // The module JSONs invert only the front left encoder.
+        assertEquals(
+            feedback ? Optional.of(module.getName().equals("fl")) : Optional.empty(),
+            configuredEncoderInversion(azimuth),
+            type + ": absoluteEncoderInverted passed to " + module.getName() + "'s angle motor");
         FeedbackSensor sensor = sparkFeedbackSensor(azimuth);
         if (sensor != null) {
           assertNotEquals(
