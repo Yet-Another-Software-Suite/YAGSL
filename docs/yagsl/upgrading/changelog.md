@@ -41,6 +41,8 @@ They replace the YAGSL and YAMS vendordeps you have, and show up with **- dev bu
 Only the newest dev build is kept. If a build says it cannot find a dev version of YAGSL or YAMS, install the dev URLs again to get the newest ones. Use a release at competitions.
 {% endhint %}
 
+Thank you to **Team 8243** for being the first to test the config generator's [Guided Setup beta](https://config.yagsl.com/beta) on a real robot, and for finding the external encoder zero bug!
+
 * Uses YAMS `2026.12.18`.
 * ThriftyLib `2027.0.0-alpha-7`. If your robot uses a Thrifty Nova, update ThriftyLib too: run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
 * Each module's azimuth motor publishes `azimuth/rotor/position`, the motor's own encoder in motor rotations. `azimuth/mechanism/position` is the absolute encoder's angle when the motor closes its loop on it, as with an `_attached` encoder or a CANcoder on a TalonFX. The config generator's Guided Setup uses the two to tell a wrong motor from a wrong encoder.
@@ -48,6 +50,7 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 * Change a module's absolute encoder offset while the robot runs, from the `absoluteEncoderOffset` entry in its tuning table at `HIGH` verbosity, or with `getAbsoluteEncoderOffset()` and `setAbsoluteEncoderOffset(Angle)` on the module.
 * `withTelemetry(name, TelemetryVerbosity)` gives the modules that verbosity and logs the drive, every module and every motor to the DataLog under `Swerve`, the same as a `SwerveDriveTelemetryConfig` with `withDataLogName("Swerve")`. Before, only the drive itself was logged. The examples used a `SwerveDriveTelemetryConfig` at `HIGH`, which left their modules publishing at `LOW`. The examples and docs use this shorter form. A `SwerveDriveTelemetryConfig` still works, for choosing the DataLog name or the fields; its modules publish at `LOW`.
 * **Breaking: `SwerveDriveDevices` is gone.** `SwerveParser.createSwerveDriveDevices(...)`, `SwerveDriveDevices` and `SwerveModuleDevices` were removed. Call `createSwerveDrive(...)` and ask the drive for the vendor objects: `drive.getGyro()` for the gyro, a module's `getAbsoluteEncoder()` for its absolute encoder, and `getDriveMotorController().getMotorController()` or `getAzimuthMotorController().getMotorController()` for its motors. See [Access raw hardware devices](../tune-and-extend/access-raw-hardware-devices.md).
+* `absoluteEncoderInverted` now reaches the angle motor controller when it closes its loop on the absolute encoder: an encoder plugged into it (an `_attached` type) or a CANcoder on a TalonFX. Before, the angle motor read an inverted encoder as if it weren't, while YAGSL's own reading was inverted. ([#147](https://github.com/Yet-Another-Software-Suite/YAGSL/pull/147))
 * Commands v3 example: driving came back only when teleop was enabled again, so after holding X or Y the robot couldn't drive. The teleop opmodes now make the drive the swerve mechanism's default command, which runs again whenever nothing else uses the drive. ([#135](https://github.com/Yet-Another-Software-Suite/YAGSL/issues/135))
 
 ## 2026.12.02.1
