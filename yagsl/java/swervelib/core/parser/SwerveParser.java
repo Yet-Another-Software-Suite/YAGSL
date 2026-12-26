@@ -304,7 +304,7 @@ public class SwerveParser {
             pidfPropertiesJson.drive.s,
             pidfPropertiesJson.drive.v,
             pidfPropertiesJson.drive.a))
-        .withZeroPower(MotorMode.COAST)
+        .withZeroPower(MotorMode.BRAKE)
         .withStatorCurrentLimit(
             Amps.of(physicalPropertiesJson.statorCurrentLimit.drive))
         .withTelemetry("drive", driveTelemetryConfig);
@@ -350,7 +350,7 @@ public class SwerveParser {
         .withContinuousWrapping(
             Rotations.of(-0.5),
             Rotations.of(0.5))
-        .withZeroPower(MotorMode.BRAKE)
+        .withZeroPower(MotorMode.COAST)
         .withStatorCurrentLimit(
             Amps.of(physicalPropertiesJson.statorCurrentLimit.angle))
         .withTelemetry("azimuth", azimuthTelemetryConfig);
