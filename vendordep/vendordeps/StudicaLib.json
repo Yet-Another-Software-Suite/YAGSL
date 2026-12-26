@@ -2,7 +2,7 @@
     "fileName": "StudicaLib.json",
     "name": "StudicaLib",
     "version": "2027.0.0-alpha-1",
-    "wpilibYear": "2027_alpha7",
+    "wpilibVersion": "2027.1-1",
     "uuid": "963ef341-8abd-4981-a969-c8ae3f592e82",
     "mavenUrls": [
         "https://dev.studica.com/maven/release/2027/"
