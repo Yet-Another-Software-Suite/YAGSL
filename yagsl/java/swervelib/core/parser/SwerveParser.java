@@ -376,8 +376,13 @@ public class SwerveParser {
 
     if (absoluteEncoderVendor == azimuthMotorVendor
         && swerveDriveConfig.useExternalFeedbackSensor()) {
+      // The constructor above already reset any leftover settings on the controller. Keep the
+      // data-port, signal-frame and encoder-type settings getAbsoluteEncoder just wrote to it, and
+      // record the inversion on the YAMS config too so any later applyConfig keeps it.
       azimuthConfig
+          .withResetPreviousConfig(false)
           .withExternalEncoder(absoluteEncoder.getSecond())
+          .withExternalEncoderInverted(moduleJson.absoluteEncoderInverted)
           .withExternalEncoderZeroOffset(Degrees.of(moduleJson.absoluteEncoderOffset))
           .withUseExternalFeedbackEncoder(true);
       if (!azimuthMotorController.applyConfig(azimuthConfig)) {

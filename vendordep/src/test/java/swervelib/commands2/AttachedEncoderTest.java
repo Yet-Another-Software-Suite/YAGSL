@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
@@ -147,6 +148,30 @@ abstract class AttachedEncoderTest {
     return null;
   }
 
+  /** Whether the SPARK's attached absolute encoder is inverted, or null for another motor controller. */
+  static Boolean sparkAbsoluteEncoderInverted(SmartMotorController motorController) {
+    Object spark = motorController.getMotorController();
+    if (spark instanceof SparkMax sparkMax) {
+      return sparkMax.configAccessor.absoluteEncoder.getInverted();
+    }
+    if (spark instanceof SparkFlex sparkFlex) {
+      return sparkFlex.configAccessor.absoluteEncoder.getInverted();
+    }
+    return null;
+  }
+
+  /** Whether the SPARK's absolute encoder position signal frame stays always-on, or null otherwise. */
+  static Boolean sparkAbsoluteEncoderPositionAlwaysOn(SmartMotorController motorController) {
+    Object spark = motorController.getMotorController();
+    if (spark instanceof SparkMax sparkMax) {
+      return sparkMax.configAccessor.signals.getAbsoluteEncoderPositionAlwaysOn();
+    }
+    if (spark instanceof SparkFlex sparkFlex) {
+      return sparkFlex.configAccessor.signals.getAbsoluteEncoderPositionAlwaysOn();
+    }
+    return null;
+  }
+
   /** Angle error, folded so that a module pointing the opposite way counts as on target. */
   static double foldedError(double degrees, double target) {
     double error = Math.IEEEremainder(degrees - target, 180);
@@ -198,6 +223,24 @@ abstract class AttachedEncoderTest {
               FeedbackSensor.kAnalogSensor,
               sensor,
               type + ": the SPARK's closed loop uses its analog input");
+        }
+        boolean expectedInverted = "fl".equals(module.getName());
+        assertEquals(
+            feedback ? Optional.of(expectedInverted) : Optional.empty(),
+            azimuth.getConfig().getExternalEncoderInverted(),
+            type
+                + ": "
+                + module.getName()
+                + "'s external encoder inversion on SmartMotorControllerConfig");
+        if (feedback && sensor != null) {
+          assertEquals(
+              expectedInverted,
+              sparkAbsoluteEncoderInverted(azimuth),
+              type + ": " + module.getName() + "'s SPARK absolute encoder inversion");
+          assertEquals(
+              Boolean.TRUE,
+              sparkAbsoluteEncoderPositionAlwaysOn(azimuth),
+              type + ": " + module.getName() + "'s SPARK absolute encoder position signal");
         }
       }
 
