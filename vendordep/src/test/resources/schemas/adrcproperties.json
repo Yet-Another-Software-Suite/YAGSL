@@ -1,7 +1,11 @@
 {
   "type": "object",
-  "description": "Active Disturbance Rejection Controller (ADRC) settings for the swerve drive's motors. Optional file: a loop with no section here runs the PID and feedforward gains from pidfproperties.json instead.",
+  "description": "Active Disturbance Rejection Controller (ADRC) settings for the swerve drive's motors. Optional file: a loop with no section here runs the PID and feedforward gains from pidfproperties.json instead. Unlike the other swerve config files, a field this file doesn't know is refused, not ignored: a misspelling would otherwise tune nothing in silence.",
   "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "The URL of this schema, the key the other YAGSL config files conventionally carry. YAGSL never fetches it."
+    },
     "drive": {
       "$ref": "#/definitions/adrcLoop"
     },
@@ -9,6 +13,7 @@
       "$ref": "#/definitions/adrcLoop"
     }
   },
+  "additionalProperties": false,
   "definitions": {
     "adrcLoop": {
       "type": "object",
@@ -31,7 +36,8 @@
         },
         "b0": {
           "type": "number",
-          "description": "The approximate input gain, how strongly one volt moves the measured quantity, in the loop's units. Optional: derived from the motor, the gearing and momentOfInertia when unset."
+          "exclusiveMinimum": 0,
+          "description": "The approximate input gain, how strongly one volt moves the measured quantity, in the loop's units. Must be positive: a zero or negative gain would drive the loop the wrong way or not at all. Optional: derived from the motor, the gearing and momentOfInertia when unset."
         },
         "settlingTime": {
           "type": "number",
@@ -41,7 +47,7 @@
         "momentOfInertia": {
           "type": "number",
           "exclusiveMinimum": 0,
-          "description": "The mechanism's moment of inertia in kg*m^2, about the axis the loop controls: the wheel for the drive motor's loop, the module for the angle motor's loop. Optional, but a loop with no b0 needs it, because the input gain derivation refuses a placeholder inertia."
+          "description": "The mechanism's moment of inertia in kg*m^2, about the axis the loop controls. Must be positive. The drive loop wants the wheel's inertia plus the robot mass the wheel pushes, reflected to the wheel; the angle loop wants the module's inertia about the azimuth axis. Optional, but a loop with no b0 needs it, because the input gain derivation refuses a placeholder inertia."
         },
         "bandwidthScale": {
           "type": "number",
@@ -60,7 +66,8 @@
       },
       "required": [
         "systemOrder"
-      ]
+      ],
+      "additionalProperties": false
     }
   }
 }

@@ -279,6 +279,42 @@ class SwerveDriveSchemaTest {
     assertFalse(errors.isEmpty(), "expected a negative momentOfInertia to be rejected");
   }
 
+  @Test
+  void adrcPropertiesSchema_rejectsNonPositiveB0() throws IOException {
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    ((ObjectNode) instance.get("drive")).put("b0", -50);
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertFalse(errors.isEmpty(), "expected a negative b0 to be rejected");
+  }
+
+  @Test
+  void adrcPropertiesSchema_acceptsTheSchemaKey() throws IOException {
+    // The $schema key the other YAGSL config files carry is allowed here too, and never fetched.
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    assertTrue(instance.has("$schema"), "the fixture should carry the $schema key");
+    instance.put("$schema", "https://config.yagsl.com/schemas/adrcproperties.json");
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertTrue(errors.isEmpty(), () -> "expected the $schema key to be valid, got " + errors);
+  }
+
+  @Test
+  void adrcPropertiesSchema_rejectsAnUnknownTopLevelField() throws IOException {
+    // Unlike the other config files, an unknown field here is refused: it would tune nothing in
+    // silence, so a misspelling fails at validation instead.
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    instance.put("angleProperties", 1);
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertFalse(errors.isEmpty(), "expected an unknown top-level field to be rejected");
+  }
+
+  @Test
+  void adrcPropertiesSchema_rejectsAMisspelledFieldInALoop() throws IOException {
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    ((ObjectNode) instance.get("drive")).put("settlngTime", 0.1);
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertFalse(errors.isEmpty(), "expected a misspelled settlingTime to be rejected");
+  }
+
   // -- Absolute encoders plugged into the angle motor controller ---------------
 
   /**

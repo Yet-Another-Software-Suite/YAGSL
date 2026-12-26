@@ -28,7 +28,8 @@ public class ADRCLoopJson
    * The approximate input gain, how strongly one volt moves the measured quantity, in the loop's own
    * units: a velocity change per second per volt for a velocity loop, and for a position loop the
    * quantity the chosen plant form uses. Optional: derived from the motor, gearing and
-   * {@link #momentOfInertia} when unset.
+   * {@link #momentOfInertia} when unset. Must be a positive number: YAGSL refuses a zero or negative
+   * gain, which would drive the loop the wrong way or not at all.
    */
   public Double b0;
   /**
@@ -39,7 +40,9 @@ public class ADRCLoopJson
   /**
    * The mechanism's moment of inertia in kg*m^2, about the axis the loop controls: the wheel for the
    * drive motor's loop, the module for the angle motor's loop. Optional, but a loop with no
-   * {@link #b0} needs it, because the input gain derivation refuses a placeholder inertia.
+   * {@link #b0} needs it, because the input gain derivation refuses a placeholder inertia. Must be a
+   * positive number: YAGSL refuses a zero or negative inertia, which would derive the wrong gain and
+   * make a {@code POSITION} loop choose its order from a time constant it can't use.
    */
   public Double momentOfInertia;
   /**

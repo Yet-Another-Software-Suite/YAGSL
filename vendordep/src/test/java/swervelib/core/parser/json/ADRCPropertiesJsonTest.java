@@ -64,6 +64,8 @@ class ADRCPropertiesJsonTest {
   @Test
   void testFullJsonDrive() throws Exception {
     ADRCPropertiesJson obj = mapper.type(ADRCPropertiesJson.class).fromJson(FULL_JSON);
+    // The $schema key is a property of the type, so the strict reader for this file accepts it.
+    assertEquals("https://config.yagsl.com/schemas/adrcproperties.json", obj.schema);
     assertEquals("FIRST", obj.drive.systemOrder);
     assertEquals(0.25, obj.drive.settlingTime, 0.001);
     assertEquals(1.5, obj.drive.b0, 0.001);

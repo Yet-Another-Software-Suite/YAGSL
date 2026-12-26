@@ -1,4 +1,5 @@
 {
+  "$schema": "https://config.yagsl.com/schemas/adrcproperties.json",
   "drive": {
     "systemOrder": "FIRST",
     "settlingTime": 0.2,

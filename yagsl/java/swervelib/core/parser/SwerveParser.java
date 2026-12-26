@@ -72,6 +72,14 @@ public class SwerveParser {
    */
   private static final Jsonb JSONB = Jsonb.builder().build();
   /**
+   * JSON reader for {@code modules/adrcproperties.json}. Unlike {@link #JSONB}, which ignores
+   * properties a type doesn't have, this one refuses them: a misspelled field in the file that holds
+   * every loop's ADRC settings, {@code settlngTime} for {@code settlingTime} say, would otherwise
+   * tune nothing in silence. The {@code $schema} key is a property of {@link ADRCPropertiesJson}, so
+   * it passes like any other.
+   */
+  private static final Jsonb STRICT_JSONB = Jsonb.builder().failOnUnknown(true).build();
+  /**
    * Parsed swervedrive.json
    */
   public static SwerveDriveJson swerveDriveJson;
@@ -119,8 +127,10 @@ public class SwerveParser {
       }
       pidfPropertiesJson = readJson(pidfFile, PIDFPropertiesJson.class);
       // Optional: a loop with a section here runs ADRC instead of the PID and feedforward gains.
+      // This is the one config file whose unknown fields are refused, not ignored: see
+      // readAdrcProperties.
       var adrcFile = new File(directory, "modules/adrcproperties.json");
-      adrcPropertiesJson = adrcFile.exists() ? readJson(adrcFile, ADRCPropertiesJson.class) : null;
+      adrcPropertiesJson = adrcFile.exists() ? readAdrcProperties(adrcFile) : null;
       physicalPropertiesJson = readJson(new File(directory, "modules/physicalproperties.json"),
           PhysicalPropertiesJson.class);
       moduleJsons = new ModuleJson[swerveDriveJson.modules.length];
@@ -147,6 +157,27 @@ public class SwerveParser {
    */
   public static <T> T readJson(File file, Class<T> type) throws IOException {
     return JSONB.type(type).fromJson(Files.readString(file.toPath()));
+  }
+
+  /**
+   * Read the optional {@code modules/adrcproperties.json}, refusing properties no loop section has,
+   * where {@link #readJson} ignores them. Every other config file keeps a field it doesn't know,
+   * because a field left over from an older config is harmless there. Here an unknown field is a
+   * misspelling YAGSL can't guess at: {@code settlngTime} would leave the loop at the default
+   * settling time with no error, so the file fails to parse instead, naming the property.
+   * Package-private so the parser tests can check what was read.
+   *
+   * @param file The {@code adrcproperties.json} file to read.
+   * @return The parsed settings.
+   * @throws IOException If the file can't be read.
+   * @throws IllegalArgumentException If the file has a property this type doesn't have.
+   */
+  static ADRCPropertiesJson readAdrcProperties(File file) throws IOException {
+    try {
+      return STRICT_JSONB.type(ADRCPropertiesJson.class).fromJson(Files.readString(file.toPath()));
+    } catch (RuntimeException e) {
+      throw new IllegalArgumentException("adrcproperties.json: " + e.getMessage(), e);
+    }
   }
 
   /**
@@ -528,11 +559,21 @@ public class SwerveParser {
    * @param adrc        The loop's parsed adrcproperties.json section, never {@code null}.
    * @param <C>         {@link SmartMotorControllerConfig} type of the command framework.
    * @return The configured motor config.
+   * @throws IllegalArgumentException if the section's momentOfInertia is not a positive number.
    */
   static <C extends SmartMotorControllerConfig<C>> C applyADRC(
       C motorConfig,
       ADRCLoopJson adrc) {
     if (adrc.momentOfInertia != null) {
+      // YAMS accepts any inertia, and a POSITION loop would read a zero or negative one as a
+      // first-order plant without a word, so the file's value is checked here instead.
+      if (!Double.isFinite(adrc.momentOfInertia) || adrc.momentOfInertia <= 0.0) {
+        throw new IllegalArgumentException(
+            "adrcproperties.json: momentOfInertia must be a positive number, got "
+                + adrc.momentOfInertia + ". The input gain is derived from it, and a POSITION loop "
+                + "chooses its order from it, so a zero or negative inertia would build the wrong "
+                + "controller or none.");
+      }
       motorConfig = motorConfig.withMomentOfInertia(
           KilogramSquareMeters.of(adrc.momentOfInertia));
     }
@@ -546,6 +587,8 @@ public class SwerveParser {
    *
    * @param adrc The loop's parsed adrcproperties.json section.
    * @return The ADRC config to hand to {@link SmartMotorControllerConfig#withADRCController(ADRCConfig)}.
+   * @throws IllegalArgumentException if the section's systemOrder is missing or unknown, or its b0
+   *                                 is not a positive number.
    */
   static ADRCConfig buildADRCController(ADRCLoopJson adrc) {
     var config = new ADRCConfig().withSystemOrder(parseSystemOrder(adrc.systemOrder));
@@ -553,6 +596,14 @@ public class SwerveParser {
       config.withSettlingTime(Seconds.of(adrc.settlingTime));
     }
     if (adrc.b0 != null) {
+      // YAMS only refuses a zero b0, and a negative one would drive the loop the wrong way, so the
+      // file's value is checked here.
+      if (!Double.isFinite(adrc.b0) || adrc.b0 <= 0.0) {
+        throw new IllegalArgumentException(
+            "adrcproperties.json: b0 must be a positive number, got " + adrc.b0
+                + ". The input gain is how strongly one volt moves the measured quantity; a zero or "
+                + "negative gain would drive the loop the wrong way or not at all.");
+      }
       config.withB0(adrc.b0);
     }
     if (adrc.bandwidthScale != null) {

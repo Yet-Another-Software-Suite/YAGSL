@@ -14,6 +14,14 @@ public class ADRCPropertiesJson
 {
 
   /**
+   * The URL of the JSON Schema this file validates against, from the {@code $schema} key. Optional,
+   * and unused: YAGSL never fetches it. It is a property of this type so that the strict reader for
+   * this file, which refuses properties a type doesn't have so a misspelled field can't tune nothing
+   * in silence, accepts the {@code $schema} key the other YAGSL config files conventionally carry.
+   */
+  @Json.Property("$schema")
+  public String schema;
+  /**
    * The ADRC settings used for the drive motor's velocity loop, or {@code null} when the drive motor
    * keeps its PID and feedforward gains.
    */
