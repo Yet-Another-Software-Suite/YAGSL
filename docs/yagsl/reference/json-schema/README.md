@@ -36,7 +36,7 @@ src/main/deploy
 
 The JSON is read with WPILib's JSON library (avaje-jsonb).
 
-* Fields YAGSL doesn't know, such as a `$schema` key or a field left over from an older config, are ignored, not rejected.
+* Fields YAGSL doesn't know, such as a `$schema` key or a field left over from an older config, are ignored, not rejected. The one exception is `adrcproperties.json`: a field it doesn't know is refused when the robot starts, because there a misspelling would silently tune nothing. Its `$schema` key is allowed.
 * Fields missing from a file keep the default listed on each page.
 
 {% hint style="warning" %}

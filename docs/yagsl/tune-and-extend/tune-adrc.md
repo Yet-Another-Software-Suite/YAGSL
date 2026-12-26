@@ -42,7 +42,7 @@ Leave it at `1.0` until the settling time feels right.
 
 Three optional fields in `adrcproperties.json`, for when the defaults still fight you. Each goes in `drive`, `angle` or both.
 
-* **`b0`**: set the input gain directly, instead of deriving it from `momentOfInertia`. It's how strongly one volt moves the measured quantity, in the loop's units: for a velocity loop, a velocity change per second per volt. Being 20 to 50 percent off usually still works. A `POSITION` loop still needs `momentOfInertia`, to choose its order.
+* **`b0`**: set the input gain directly, instead of deriving it from `momentOfInertia`. It's how strongly one volt moves the measured quantity, in the loop's units: for a velocity loop, a velocity change per second per volt. It must be positive. Being 20 to 50 percent off usually still works. A `POSITION` loop still needs `momentOfInertia`, to choose its order. A drive loop tuned on the floor can oscillate with the wheels in the air; an explicit mid-range `b0` is the compromise, as in [Standard inertias](../reference/standard-inertias.md).
 * **`inputDelay`**: a known delay between commanding the output and seeing its effect, in seconds. Default `0`, which disables the compensation.
 * **`cascaded`**: `true` runs the observer in cascaded form, which some higher-order plants track more accurately. Default `false`.
 

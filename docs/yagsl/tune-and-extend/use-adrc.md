@@ -48,12 +48,12 @@ The config generator at [config.yagsl.com](https://config.yagsl.com) doesn't wri
 {% step %}
 ### Replace the two placeholder inertias
 
-Put a real moment of inertia in each section. [Standard inertias](../reference/standard-inertias.md) lists common wheels and modules. If yours isn't there, weigh it and work out `I = 0.5 * mass * radius^2`, mass in kg, radius in meters:
+Put a real moment of inertia in each section. [Standard inertias](../reference/standard-inertias.md) lists common wheels and modules:
 
-* **drive:** the wheel alone, about its drive axis. The radius is half the wheel diameter.
-* **angle:** the whole module, about the azimuth axis.
+* **drive:** the wheel's inertia plus the robot's mass the wheel pushes, `J_wheel + (robot mass / 4) * radius^2`, mass in kg and radius in meters. The wheel pushes the whole robot, so the wheel alone is far too light: its drive loop settles in seconds instead of fractions of a second.
+* **angle:** the whole module, about the azimuth axis, estimated as `0.5 * mass * radius^2`.
 
-**Check it:** both `momentOfInertia` values are positive numbers.
+**Check it:** both `momentOfInertia` values are positive numbers, and the drive one includes your robot's mass.
 {% endstep %}
 
 {% step %}
@@ -67,7 +67,7 @@ Run **WPILib: Simulate Robot Code** and drive as you would any YAGSL robot. The 
 {% step %}
 ### Test on the robot
 
-Check it with the wheels off the ground first. The modules should point where you command and hold there, and each wheel should spin up to speed without hunting.
+Check it with the wheels off the ground first. The modules should point where you command and hold there. The drive wheels may hunt or oscillate in the air: with the wheels up, the drive loop sees close to the wheel alone, while its inertia includes the robot's mass. That is expected; judge the drive on the floor.
 
 **Check it:** a module holds a commanded angle against a hand on the tire.
 {% endstep %}

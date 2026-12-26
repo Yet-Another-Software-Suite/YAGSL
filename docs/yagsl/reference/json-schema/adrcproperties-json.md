@@ -22,6 +22,8 @@ An example `adrcproperties.json` for a Kraken X60 drive and a NEO angle motor. B
 
 A loop with no `drive` or `angle` section here keeps the PID and feedforward gains from [pidfproperties.json](pidfproperties-json.md). The file itself is optional: with no `adrcproperties.json`, every module runs PID and feedforward, exactly as before.
 
+Unlike the other config files, a field this file doesn't know is refused when the robot starts, not ignored: a misspelling like `settlngTime` would leave the loop at its default settling time with no error. The `$schema` key is allowed, and YAGSL never fetches it. A `b0` or `momentOfInertia` that is not a positive number is refused too, naming the field and the value.
+
 ## `systemOrder`, required in each section
 
 The plant the loop commands and measures: the number of integrators between the motor voltage and the measurement. Matched case-insensitively, so `"first"` and `"FIRST"` both work. The values are YAMS's `ADRCConfig.SystemOrder`:
@@ -37,8 +39,8 @@ The plant the loop commands and measures: the number of integrators between the 
 Each goes in `drive`, `angle` or both, and every one has a default. The basic setup uses `settlingTime` and `momentOfInertia`; [Tune ADRC further](../../tune-and-extend/tune-adrc.md) covers the rest:
 
 * **`settlingTime`** (number): how quickly the closed loop settles after a setpoint change, in seconds. Default `0.2`. Lower is faster and more aggressive, higher is gentler.
-* **`momentOfInertia`** (number): the mechanism's moment of inertia in kg*m^2, about the axis the loop controls. The **drive** loop wants the wheel's inertia about its drive axis; the **angle** loop wants the module's inertia about the azimuth axis. [Standard inertias](../standard-inertias.md) lists starting values.
-* **`b0`** (number): the approximate input gain, how strongly one volt moves the measured quantity, in the loop's own units: a velocity change per second per volt for a velocity loop. Being off by 20 to 50 percent usually still works.
+* **`momentOfInertia`** (number): the mechanism's moment of inertia in kg*m^2, about the axis the loop controls. The **drive** loop wants the wheel's inertia plus the robot's mass the wheel pushes, reflected to the wheel; the **angle** loop wants the module's inertia about the azimuth axis. Must be positive. [Standard inertias](../standard-inertias.md) lists starting values.
+* **`b0`** (number): the approximate input gain, how strongly one volt moves the measured quantity, in the loop's own units: a velocity change per second per volt for a velocity loop. Must be positive: a zero or negative gain would drive the loop the wrong way or not at all. Being off by 20 to 50 percent usually still works.
 * **`bandwidthScale`** (number): scales the closed-loop bandwidth and the observer bandwidth together. Default `1.0`. Above `1.0` is more aggressive, below `1.0` is more conservative. Leave it alone until the settling time is dialed in.
 * **`inputDelay`** (number): a known delay between commanding the output and seeing its effect, in seconds. Default `0`, which disables the compensation.
 * **`cascaded`** (boolean): runs the observer in cascaded form, which some higher-order plants track more accurately. Default `false`.
@@ -50,7 +52,7 @@ Each ADRC loop needs an input gain, `b0`, the approximate strength of one volt. 
 * Set **`momentOfInertia`** and let YAMS derive `b0` from the motor, the gearing and the inertia. A `POSITION` loop needs the inertia anyway, to choose its order.
 * Set **`b0`** yourself, in the loop's units. For a `SECOND` loop this works without an inertia; for a `POSITION` loop it does not, since the order choice needs the inertia.
 
-With neither, YAMS refuses to build the controller when `SwerveParser.createSwerveDrive(...)` runs, and says which loop is missing what. [Standard inertias](../standard-inertias.md) gets you a starting inertia for a wheel or a module, with the estimate `I = 0.5 * mass * radius^2`. Measure it if you can, start with it if you can't, and tune the settling time from there.
+With neither, YAMS refuses to build the controller when `SwerveParser.createSwerveDrive(...)` runs, and says which loop is missing what. [Standard inertias](../standard-inertias.md) gets you a starting inertia for a wheel or a module, with the estimate `I = 0.5 * mass * radius^2`; the drive loop's starting value adds the robot's reflected mass, `(robot mass / 4) * radius^2`. Measure it if you can, start with it if you can't, and tune the settling time from there.
 
 ## What ADRC replaces
 
@@ -64,9 +66,9 @@ Everything else still applies to an ADRC loop: the motor's inversion, gearing an
 
 [^3]: A starting settling time. **Type:** number, in seconds. `0.2` is YAMS's default and a good first try for both loops. Lower, such as `0.1`, settles faster and asks more of the motors. Higher, such as `0.4`, is gentler.
 
-[^4]: The drive's moment of inertia. **Type:** number, in kg*m^2, the wheel about its drive axis.
+[^4]: The drive's moment of inertia. **Type:** number, in kg*m^2, the wheel about its drive axis plus the robot's mass reflected to the wheel. Must be positive.
 
-[^5]: A placeholder drive inertia: about `0.0003` kg*m^2 for a 4 inch swerve wheel near a quarter kilogram. Replace it with your wheel's value from [Standard inertias](../standard-inertias.md), or measure it. The drive loop needs this or a `b0`.
+[^5]: A placeholder drive inertia: about `0.0003` kg*m^2 for a 4 inch swerve wheel near a quarter kilogram, the wheel alone. The drive loop wants the wheel plus the robot's mass reflected to the wheel, which is far more for a full robot. Replace it with your value from [Standard inertias](../standard-inertias.md). The drive loop needs this or a `b0`.
 
 [^6]: The angle's system order. **Type:** string. `POSITION` chooses first or second order from the motor's back-EMF time constant, which suits a heavily geared azimuth motor.
 
