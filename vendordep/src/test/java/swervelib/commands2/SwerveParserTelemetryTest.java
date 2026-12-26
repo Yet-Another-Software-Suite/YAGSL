@@ -115,6 +115,11 @@ class SwerveParserTelemetryTest {
       assertEquals(Optional.of(prefix + "/drive"), motorDataLogName(modules[i].getDriveMotorController()), MODULES[i] + " drive");
       assertEquals(Optional.of(prefix + "/azimuth"), motorDataLogName(modules[i].getAzimuthMotorController()), MODULES[i] + " azimuth");
       assertTrue(publishesState("TelemetryShortForm", MODULES[i]), MODULES[i] + " publishes its state at HIGH");
+      // The config generator's Guided Setup compares the azimuth motor's own encoder with the absolute encoder.
+      assertTrue(NetworkTableInstance.getDefault()
+                                     .getTopic("/Mechanisms/TelemetryShortForm/modules/" + MODULES[i] + "/azimuth/rotor/position")
+                                     .exists(),
+                 MODULES[i] + " publishes its azimuth motor's own encoder");
     }
   }
 

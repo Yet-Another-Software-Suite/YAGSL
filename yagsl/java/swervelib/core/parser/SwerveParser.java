@@ -323,6 +323,9 @@ public class SwerveParser {
             SmartMotorControllerTelemetry.DoubleTelemetryField.SupplyCurrent,
             SmartMotorControllerTelemetry.DoubleTelemetryField.MechanismPosition,
             SmartMotorControllerTelemetry.DoubleTelemetryField.MechanismVelocity,
+            // The motor's own encoder: the mechanism position is the absolute encoder's when the motor
+            // closes its loop on it. The config generator's Guided Setup compares the two.
+            SmartMotorControllerTelemetry.DoubleTelemetryField.RotorPosition,
             SmartMotorControllerTelemetry.DoubleTelemetryField.ExternalEncoderPosition,
             SmartMotorControllerTelemetry.DoubleTelemetryField.ExternalEncoderVelocity,
             // For the config generator's Auto gains: how often the closed loop runs, and how late the
