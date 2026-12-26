@@ -41,6 +41,8 @@ They replace the YAGSL and YAMS vendordeps you have, and show up with **- dev bu
 Only the newest dev build is kept. If a build says it cannot find a dev version of YAGSL or YAMS, install the dev URLs again to get the newest ones. Use a release at competitions.
 {% endhint %}
 
+Thank you to **Team 8243** for being the first to test the config generator's [Guided Setup beta](https://config.yagsl.com/beta) on a real robot, and for finding the external encoder zero bug!
+
 * Uses YAMS `2026.12.18`.
 * ThriftyLib `2027.0.0-alpha-7`. If your robot uses a Thrifty Nova, update ThriftyLib too: run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
 * Alliance relative driving turns the heading stick 180° on the red alliance too, not just the translation. Before, pushing the heading stick up turned a red driver's robot to face their own driver station.
