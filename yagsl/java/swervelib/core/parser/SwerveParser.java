@@ -379,7 +379,8 @@ public class SwerveParser {
       azimuthConfig
           .withExternalEncoder(absoluteEncoder.getSecond())
           .withExternalEncoderZeroOffset(Degrees.of(moduleJson.absoluteEncoderOffset))
-          .withUseExternalFeedbackEncoder(true);
+          .withUseExternalFeedbackEncoder(true)
+          .withExternalEncoderInverted(moduleJson.absoluteEncoderInverted);
       if (!azimuthMotorController.applyConfig(azimuthConfig)) {
         System.err.println("Failed to apply the external encoder configuration to the azimuth motor controller of "
                            + moduleJson.angle.type + " (CAN ID " + moduleJson.angle.id + ")");
