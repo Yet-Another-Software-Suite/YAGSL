@@ -65,6 +65,11 @@ class SwerveDriveSchemaTest {
     assertNotNull(getSchema("pidfproperties.json"));
   }
 
+  @Test
+  void adrcPropertiesSchema_isProcessable() throws IOException {
+    assertNotNull(getSchema("adrcproperties.json"));
+  }
+
   // -- Schemas validate the real bundled configuration ---------------------
 
   @Test
@@ -97,6 +102,13 @@ class SwerveDriveSchemaTest {
     assertTrue(errors.isEmpty(), () -> "unexpected validation errors: " + errors);
   }
 
+  @Test
+  void adrcPropertiesSchema_validatesRealAdrcPropertiesJson() throws IOException {
+    Set<ValidationMessage> errors =
+        getSchema("adrcproperties.json").validate(getInstance("modules/adrcproperties.json"));
+    assertTrue(errors.isEmpty(), () -> "unexpected validation errors: " + errors);
+  }
+
   // -- Schemas reject configuration missing required fields ----------------
 
   @Test
@@ -112,7 +124,8 @@ class SwerveDriveSchemaTest {
     ObjectNode instance = (ObjectNode) getInstance("swervedrive.json");
     instance.put("cosineCompensation", false);
     Set<ValidationMessage> errors = getSchema("swervedrive.json").validate(instance);
-    assertTrue(errors.isEmpty(), () -> "expected cosineCompensation false to be valid, got " + errors);
+    assertTrue(
+        errors.isEmpty(), () -> "expected cosineCompensation false to be valid, got " + errors);
   }
 
   @Test
@@ -223,6 +236,83 @@ class SwerveDriveSchemaTest {
     instance.remove("drive");
     Set<ValidationMessage> errors = getSchema("pidfproperties.json").validate(instance);
     assertFalse(errors.isEmpty(), "expected validation errors for missing 'drive' field");
+  }
+
+  @Test
+  void adrcPropertiesSchema_acceptsADriveSectionOnly() throws IOException {
+    // A loop with no section keeps its PID and feedforward gains, so one loop alone is valid.
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    instance.remove("angle");
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertTrue(errors.isEmpty(), () -> "expected a drive-only section to be valid, got " + errors);
+  }
+
+  @Test
+  void adrcPropertiesSchema_rejectsMissingSystemOrder() throws IOException {
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    ((ObjectNode) instance.get("drive")).remove("systemOrder");
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertFalse(errors.isEmpty(), "expected validation errors for missing 'systemOrder' field");
+  }
+
+  @Test
+  void adrcPropertiesSchema_rejectsUnknownSystemOrder() throws IOException {
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    ((ObjectNode) instance.get("drive")).put("systemOrder", "FIFTH");
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertFalse(errors.isEmpty(), "expected an unknown systemOrder to be rejected");
+  }
+
+  @Test
+  void adrcPropertiesSchema_rejectsNonPositiveSettlingTime() throws IOException {
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    ((ObjectNode) instance.get("drive")).put("settlingTime", 0);
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertFalse(errors.isEmpty(), "expected settlingTime 0 to be rejected");
+  }
+
+  @Test
+  void adrcPropertiesSchema_rejectsNonPositiveMomentOfInertia() throws IOException {
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    ((ObjectNode) instance.get("angle")).put("momentOfInertia", -1);
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertFalse(errors.isEmpty(), "expected a negative momentOfInertia to be rejected");
+  }
+
+  @Test
+  void adrcPropertiesSchema_rejectsNonPositiveB0() throws IOException {
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    ((ObjectNode) instance.get("drive")).put("b0", -50);
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertFalse(errors.isEmpty(), "expected a negative b0 to be rejected");
+  }
+
+  @Test
+  void adrcPropertiesSchema_acceptsTheSchemaKey() throws IOException {
+    // The $schema key the other YAGSL config files carry is allowed here too, and never fetched.
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    assertTrue(instance.has("$schema"), "the fixture should carry the $schema key");
+    instance.put("$schema", "https://config.yagsl.com/schemas/adrcproperties.json");
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertTrue(errors.isEmpty(), () -> "expected the $schema key to be valid, got " + errors);
+  }
+
+  @Test
+  void adrcPropertiesSchema_rejectsAnUnknownTopLevelField() throws IOException {
+    // Unlike the other config files, an unknown field here is refused: it would tune nothing in
+    // silence, so a misspelling fails at validation instead.
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    instance.put("angleProperties", 1);
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertFalse(errors.isEmpty(), "expected an unknown top-level field to be rejected");
+  }
+
+  @Test
+  void adrcPropertiesSchema_rejectsAMisspelledFieldInALoop() throws IOException {
+    ObjectNode instance = (ObjectNode) getInstance("modules/adrcproperties.json");
+    ((ObjectNode) instance.get("drive")).put("settlngTime", 0.1);
+    Set<ValidationMessage> errors = getSchema("adrcproperties.json").validate(instance);
+    assertFalse(errors.isEmpty(), "expected a misspelled settlingTime to be rejected");
   }
 
   // -- Absolute encoders plugged into the angle motor controller ---------------

@@ -414,6 +414,36 @@ class SwerveParserTest {
     assertEquals(7, SwerveParser.moduleJsons[3].drive.id);
   }
 
+  // -- ADRC properties file ----------------------------------------------------
+
+  @Test
+  void testAdrcPropertiesWithSchemaKeyParse() throws IOException {
+    File dir = createTestConfigDir();
+    writeFile(
+        new File(dir, "modules/adrcproperties.json"),
+        "{\"$schema\":\"https://config.yagsl.com/schemas/adrcproperties.json\","
+            + "\"drive\":{\"systemOrder\":\"FIRST\",\"settlingTime\":0.1}}");
+    SwerveParser.parse(dir);
+    assertNotNull(SwerveParser.adrcPropertiesJson);
+    assertEquals(
+        "https://config.yagsl.com/schemas/adrcproperties.json",
+        SwerveParser.adrcPropertiesJson.schema);
+    assertEquals(0.1, SwerveParser.adrcPropertiesJson.drive.settlingTime, 1e-9);
+  }
+
+  @Test
+  void testAdrcPropertiesWithMisspelledFieldFailToParse() throws IOException {
+    // Unlike the other config files, an unknown field here is refused, not ignored: a misspelling
+    // would otherwise leave the loop at the default settling time with no error.
+    File dir = createTestConfigDir();
+    writeFile(
+        new File(dir, "modules/adrcproperties.json"),
+        "{\"drive\":{\"systemOrder\":\"FIRST\",\"settlngTime\":0.1}}");
+    IllegalArgumentException e =
+        assertThrows(IllegalArgumentException.class, () -> SwerveParser.parse(dir));
+    assertTrue(e.getMessage().contains("settlngTime"), e.getMessage());
+  }
+
   // -- Module gearing override ----------------------------------------------
 
   @Test

@@ -1,0 +1,73 @@
+{
+  "type": "object",
+  "description": "Active Disturbance Rejection Controller (ADRC) settings for the swerve drive's motors. Optional file: a loop with no section here runs the PID and feedforward gains from pidfproperties.json instead. Unlike the other swerve config files, a field this file doesn't know is refused, not ignored: a misspelling would otherwise tune nothing in silence.",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "The URL of this schema, the key the other YAGSL config files conventionally carry. YAGSL never fetches it."
+    },
+    "drive": {
+      "$ref": "#/definitions/adrcLoop"
+    },
+    "angle": {
+      "$ref": "#/definitions/adrcLoop"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "adrcLoop": {
+      "type": "object",
+      "description": "One motor loop's ADRC settings",
+      "properties": {
+        "systemOrder": {
+          "type": "string",
+          "description": "The plant the loop commands and measures: FIRST for a velocity loop like the drive motor's, POSITION for a position loop like the angle motor's, which chooses first or second order from the motor's back-EMF time constant. See YAMS's ADRC guide for every value.",
+          "enum": [
+            "FIRST",
+            "FLYWHEEL",
+            "SECOND",
+            "THIRD",
+            "FOURTH",
+            "POSITION",
+            "ARM",
+            "PIVOT",
+            "ELEVATOR"
+          ]
+        },
+        "b0": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The approximate input gain, how strongly one volt moves the measured quantity, in the loop's units. Must be positive: a zero or negative gain would drive the loop the wrong way or not at all. Optional: derived from the motor, the gearing and momentOfInertia when unset."
+        },
+        "settlingTime": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "How quickly the closed loop settles after a setpoint change, in seconds. Optional: 0.2 seconds when unset. Lower is faster and more aggressive, higher is gentler."
+        },
+        "momentOfInertia": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The mechanism's moment of inertia in kg*m^2, about the axis the loop controls. Must be positive. The drive loop wants the wheel's inertia plus the robot mass the wheel pushes, reflected to the wheel; the angle loop wants the module's inertia about the azimuth axis. Optional, but a loop with no b0 needs it, because the input gain derivation refuses a placeholder inertia."
+        },
+        "bandwidthScale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Scales the closed-loop bandwidth and the observer bandwidth together. Optional: 1.0 when unset. Above 1.0 is more aggressive, below 1.0 is more conservative."
+        },
+        "inputDelay": {
+          "type": "number",
+          "minimum": 0,
+          "description": "A known delay between commanding the output and seeing its effect, in seconds. Optional: 0 when unset, which disables the compensation."
+        },
+        "cascaded": {
+          "type": "boolean",
+          "description": "Runs the observer in cascaded form, which some higher-order plants track more accurately. Optional: false when unset."
+        }
+      },
+      "required": [
+        "systemOrder"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

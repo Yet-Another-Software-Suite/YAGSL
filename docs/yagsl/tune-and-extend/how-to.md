@@ -7,6 +7,8 @@ Code samples default to WPILib Commands v2 (`swervelib.commands2`, `yams.command
 ## Tune
 
 * [Tune PIDF gains](tune-pidf-gains.md), including live tuning from a dashboard
+* [Use ADRC instead of PIDF](use-adrc.md): one settling time per loop instead of six gains
+* [Tune ADRC further](tune-adrc.md): bandwidth, input gain and observer options once the basics run
 
 ## Drive
 

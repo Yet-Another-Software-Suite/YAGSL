@@ -31,6 +31,8 @@
 
 * [All guides](tune-and-extend/how-to.md)
 * [Tune PIDF gains](tune-and-extend/tune-pidf-gains.md)
+* [Use ADRC instead of PIDF](tune-and-extend/use-adrc.md)
+* [Tune ADRC further](tune-and-extend/tune-adrc.md)
 * [Use heading control](tune-and-extend/use-heading-control.md)
 * [Drive to a pose](tune-and-extend/drive-to-a-pose.md)
 * [Set up PathPlanner](tune-and-extend/setup-pathplanner.md)
@@ -48,12 +50,14 @@
   * [Module JSON](reference/json-schema/module-json.md)
   * [physicalproperties.json](reference/json-schema/physicalproperties-json.md)
   * [pidfproperties.json](reference/json-schema/pidfproperties-json.md)
+  * [adrcproperties.json](reference/json-schema/adrcproperties-json.md)
   * [Device type strings](reference/json-schema/device-types.md)
 * [Supported hardware](reference/hardware/README.md)
   * [Gyroscopes](reference/hardware/gyroscopes.md)
   * [Motor controllers](reference/hardware/motor-controllers.md)
   * [Absolute encoders](reference/hardware/absolute-encoders.md)
 * [Standard conversion factors](reference/standard-conversion-factors.md)
+* [Standard inertias](reference/standard-inertias.md)
 * [Vendordeps and offline install](reference/vendordep-installation.md)
 * [API reference](reference/api-reference.md)
 
