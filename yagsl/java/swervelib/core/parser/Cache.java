@@ -11,6 +11,11 @@ public class Cache<T>
 {
 
   /**
+   * Nanoseconds in a millisecond. {@link RobotController#getTime()} returns nanoseconds.
+   */
+  private static final long NANOSECONDS_PER_MILLISECOND = 1_000_000L;
+
+  /**
    * Cached value.
    */
   private T           value;
@@ -19,11 +24,11 @@ public class Cache<T>
    */
   private Supplier<T> supplier;
   /**
-   * Timestamp in microseconds.
+   * Timestamp in nanoseconds.
    */
   private long        timestamp;
   /**
-   * Validity period in microseconds.
+   * Validity period in nanoseconds.
    */
   private long        validityPeriod;
 
@@ -38,7 +43,7 @@ public class Cache<T>
     supplier = val;
     value = supplier.get();
     timestamp = RobotController.getTime();
-    this.validityPeriod = validityPeriod * 1000L;
+    this.validityPeriod = validityPeriod * NANOSECONDS_PER_MILLISECOND;
   }
 
   /**
@@ -84,7 +89,7 @@ public class Cache<T>
    */
   public Cache<T> updateValidityPeriod(long validityPeriod)
   {
-    this.validityPeriod = validityPeriod * 1000L;
+    this.validityPeriod = validityPeriod * NANOSECONDS_PER_MILLISECOND;
     update();
     return this;
   }
