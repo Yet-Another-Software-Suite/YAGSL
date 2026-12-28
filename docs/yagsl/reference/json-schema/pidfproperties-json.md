@@ -28,7 +28,7 @@ These aren't in the example. Each goes in `drive`, `angle` or both:
 * **`v`** (number): `kV`, the velocity feedforward. If it's `0` for the **drive** motor, the parser works it out from the motor's free speed.
 * **`a`** (number): `kA`, the acceleration feedforward.
 
-YAGSL uses no motion profile by default, so leave `drive.a`, `angle.v` and `angle.a` at `0`. See [Feedforward and motion profiles](../../tune-and-extend/tune-pidf-gains.md#feedforward-and-motion-profiles) for why, and how to add one.
+YAGSL configures no motion profile by default. The motor controller's standard control still uses `s` and drive `v`, but leave `drive.a`, `angle.v` and `angle.a` at `0`. See [Feedforward and motion profiles](../../tune-and-extend/tune-pidf-gains.md#feedforward-and-motion-profiles) for why, and how to add one.
 
 ## `pidfproperties_sim.json`
 

@@ -69,13 +69,28 @@ Tuning position, like the steering/angle/azimuth motors!
 
 ## Feedforward and motion profiles
 
-**By default, YAGSL uses no motion profile**, on the drive or the angle motor.
+**By default, YAGSL configures no motion profile**, on the drive or the angle motor. Each motor controller keeps its factory motion profile settings and runs its standard control: velocity for the drive, position for the angle.
 
-A motion profile plans a move: how fast to go at each moment, and how quickly to speed up. The feedforward (`s`, `v`, `a`) turns that plan into volts. Without one, it has less to work with:
+That way, the feedforward works without a motion profile:
 
+* **`s`** works on both motors.
 * **Drive `v`** works. It uses the wheel speed you ask for. At `0`, YAGSL fills it in for you.
-* **Drive `a`** needs an acceleration, and only a profile plans one. Leave it at `0`.
-* **Angle `v` and `a`** need a planned speed, and an angle on its own has none. Leave them at `0`.
+* **Drive `a`** needs a planned acceleration. Leave it at `0`.
+* **Angle `v` and `a`** need a planned speed and acceleration. Leave them at `0`.
+
+A motion profile is what plans those: how fast to go at each moment, and how quickly to speed up.
+
+### Example: SPARK MAX and SPARK Flex
+
+REV's motion profile is called MAXMotion. This is when a SPARK uses each gain:
+
+| Gain | Drive (velocity) | Angle (position) | With MAXMotion |
+| ---- | ---------------- | ---------------- | -------------- |
+| `s`  | ✅               | ✅               | ✅             |
+| `v`  | ✅               | ❌               | ✅             |
+| `a`  | ❌               | ❌               | ✅             |
+
+YAGSL doesn't use MAXMotion unless you [add a motion profile](#add-a-motion-profile). So a SPARK ignores the gains marked ❌, whatever number you give them. See [REV's feedforward page](https://docs.revrobotics.com/revlib/spark/closed-loop/feed-forward-control#feed-forward-constant-terms).
 
 {% hint style="success" %}
 **Most robots drive well with the default.** A profile makes the wheels speed up more gently, so they also answer the driver more slowly. Tune your PID and `v` first.
