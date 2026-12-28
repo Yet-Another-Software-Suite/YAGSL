@@ -47,7 +47,7 @@ In this recording, kP 100 alone is fast with no overshoot, so it needs no kD. To
 
 1. Leave `v` at `0`, so YAGSL works out a `v` from the motor's free speed and your gearing. Leave `i` and `d` at `0`.
 2. Raise `p` until the speed gets to the setpoint quickly and holds.
-3. For a closer fit, tune the feedforward: with `p` at `0`, raise `v` until the speed lands on the setpoint, then add `p` back. `s` and `a` are optional.
+3. For a closer fit, tune the feedforward: with `p` at `0`, raise `v` until the speed lands on the setpoint, then add `p` back. `s` is optional, and `a` needs a [motion profile](#feedforward-and-motion-profiles).
 
 If the speed stops short of the setpoint, raise `v`, not `i`.
 
@@ -66,6 +66,70 @@ Tuning velocity, like the drive motors!
 {% embed url="https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html" %}
 Tuning position, like the steering/angle/azimuth motors!
 {% endembed %}
+
+## Feedforward and motion profiles
+
+**By default, YAGSL uses no motion profile**, on the drive or the angle motor.
+
+A motion profile plans a move: how fast to go at each moment, and how quickly to speed up. The feedforward (`s`, `v`, `a`) turns that plan into volts. Without one, it has less to work with:
+
+* **Drive `v`** works. It uses the wheel speed you ask for. At `0`, YAGSL fills it in for you.
+* **Drive `a`** needs an acceleration, and only a profile plans one. Leave it at `0`.
+* **Angle `v` and `a`** need a planned speed, and an angle on its own has none. Leave them at `0`.
+
+{% hint style="success" %}
+**Most robots drive well with the default.** A profile makes the wheels speed up more gently, so they also answer the driver more slowly. Tune your PID and `v` first.
+{% endhint %}
+
+### Add a motion profile
+
+The profile isn't in `pidfproperties.json` or live tuning. Set it in your swerve subsystem, on the motor configs you give `createSwerveDrive`. YAGSL adds your JSON on top.
+
+Pick the motor controller on your **drive** motors:
+
+{% tabs %}
+{% tab title="TalonFX / TalonFXS / SPARK" %}
+```java
+var driveMotor = new SmartMotorControllerConfig(this)
+    // Max speed, max acceleration
+    .withTrapezoidalProfile(RotationsPerSecond.of(15), RotationsPerSecondPerSecond.of(10));
+var angleMotor = new SmartMotorControllerConfig(this); // No profile
+
+drive = SwerveParser.createSwerveDrive(directory, cfg, driveMotor, angleMotor);
+```
+
+Only the acceleration limits the drive. Set the speed to at least your wheels' top speed.
+{% endtab %}
+
+{% tab title="Nova" %}
+```java
+var driveMotor = new SmartMotorControllerConfig(this)
+    // Max acceleration, max jerk (how fast the acceleration changes)
+    .withTrapezoidalProfile(RotationsPerSecondPerSecond.of(10),
+                            RotationsPerSecondPerSecond.per(Second).of(100));
+var angleMotor = new SmartMotorControllerConfig(this); // No profile
+
+drive = SwerveParser.createSwerveDrive(directory, cfg, driveMotor, angleMotor);
+```
+{% endtab %}
+{% endtabs %}
+
+{% hint style="warning" %}
+**Use the tab for your controller.** The two forms aren't interchangeable. In simulation, the Nova form does nothing on a SPARK, and the other form stops a Nova short of its speed.
+{% endhint %}
+
+**Which number to use?** The limits are in **wheel** rotations. Divide the acceleration you want, in m/s², by your wheel's circumference in meters. A 4in wheel is 0.319m around, so `10` is about 3.2m/s². In simulation, that takes the wheels to 3m/s in about 1s, instead of 0.3s.
+
+**To profile the angle motor**, use max speed and max acceleration on every controller:
+
+```java
+var angleMotor = new SmartMotorControllerConfig(this)
+    .withTrapezoidalProfile(RotationsPerSecond.of(1), RotationsPerSecondPerSecond.of(4));
+```
+
+Keep these limits high. A slow angle motor points the wheels the wrong way for longer.
+
+**To go back to the default**, remove `withTrapezoidalProfile(...)`.
 
 ## The current `pidfproperties.json` shape
 
