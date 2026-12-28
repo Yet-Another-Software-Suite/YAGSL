@@ -80,6 +80,8 @@ That way, the feedforward works without a motion profile:
 
 A motion profile is what plans those: how fast to go at each moment, and how quickly to speed up.
 
+A Nova only applies a feedforward inside a motion profile. So on a Nova, the SystemCore runs the control and the feedforward instead.
+
 ### Example: SPARK MAX and SPARK Flex
 
 REV's motion profile is called MAXMotion. This is when a SPARK uses each gain:
