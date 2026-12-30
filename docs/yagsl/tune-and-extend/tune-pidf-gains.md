@@ -33,6 +33,10 @@ Raising each gain does this:
 
 Tune the angle motor first, so the wheels point where they're told while you tune the drive.
 
+{% hint style="info" %}
+The feedforward (`s`, `v` and `a`) may only work if a motion profile is configured. Without one, leave it at `0` and tune only the PID.
+{% endhint %}
+
 **Angle motor:**
 
 1. Set `p`, `i` and `d` to `0`.
@@ -47,7 +51,7 @@ In this recording, kP 100 alone is fast with no overshoot, so it needs no kD. To
 
 1. Leave `v` at `0`, so YAGSL works out a `v` from the motor's free speed and your gearing. Leave `i` and `d` at `0`.
 2. Raise `p` until the speed gets to the setpoint quickly and holds.
-3. For a closer fit, tune the feedforward: with `p` at `0`, raise `v` until the speed lands on the setpoint, then add `p` back. `s` and `a` are optional.
+3. With a motion profile, tune the feedforward for a closer fit: with `p` at `0`, raise `v` until the speed lands on the setpoint, then add `p` back. `s` and `a` are optional.
 
 If the speed stops short of the setpoint, raise `v`, not `i`.
 
