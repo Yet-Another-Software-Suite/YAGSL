@@ -28,6 +28,10 @@ These aren't in the example. Each goes in `drive`, `angle` or both:
 * **`v`** (number): `kV`, the velocity feedforward. If it's `0` for the **drive** motor, the parser works it out from the motor's free speed.
 * **`a`** (number): `kA`, the acceleration feedforward.
 
+{% hint style="info" %}
+The feedforward (`s`, `v` and `a`) may only work if a motion profile is configured. Without one, leave it at `0`.
+{% endhint %}
+
 ## `pidfproperties_sim.json`
 
 Optional. If present, `SwerveParser` uses it instead of `pidfproperties.json` whenever `RobotBase.isSimulation()` is `true`. It has the same shape as `pidfproperties.json`. Use it to tune simulation gains separately from your real robot's gains, without needing to swap files by hand.
