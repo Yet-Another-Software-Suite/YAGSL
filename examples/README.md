@@ -6,7 +6,7 @@ This directory contains complete, working example robot projects demonstrating h
 
 | Example | Framework | Description | Path Planning / Auto |
 | :--- | :--- | :--- | :--- |
-| **[commands2](./commands2)** | WPILib Commands v2 (`edu.wpi.first.wpilibj2.command`) | Standard command-based robot using subsystems, triggers, and PathPlanner integration. | PathPlanner + Named Commands |
+| **[commands2](./commands2)** | WPILib Commands v2 (`org.wpilib.command2`) | Standard command-based robot using subsystems, triggers, and PathPlanner integration. | PathPlanner + Named Commands |
 | **[commands3](./commands3)** | WPILib Commands v3 (`org.wpilib.command3`) & OpMode framework | Modern coroutine-driven mechanisms with OpMode-based autonomous and teleop routines. | Relative waypoints / `driveToPose` |
 
 ---
